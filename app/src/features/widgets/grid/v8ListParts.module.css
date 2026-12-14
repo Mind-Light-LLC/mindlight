@@ -1,0 +1,256 @@
+/* Shared styles for v8 list-card primitives and additive chart/table extensions */
+
+.source {
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1px solid var(--wg-line);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--wg-soft);
+}
+
+.rowAction {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(4px * var(--ws-scale, 1));
+  padding: calc(3.5px * var(--ws-scale, 1)) calc(10.5px * var(--ws-scale, 1));
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--wg-accent) 35%, transparent);
+  background: transparent;
+  font: inherit;
+  font-size: calc(11.5px * var(--ws-scale, 1));
+  font-weight: 700;
+  color: var(--wg-ink);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.rowAction:hover {
+  background: var(--wg-accent-soft);
+}
+
+.rowAction:focus-visible {
+  outline: 2px solid var(--wg-accent);
+  outline-offset: 2px;
+}
+
+.rowActionIcon {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+
+.avatars {
+  display: inline-flex;
+  align-items: center;
+}
+
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  border: 2px solid var(--wg-card);
+  margin-left: -6px;
+  flex: none;
+  color: var(--wg-ink);
+}
+
+.avatar:first-child {
+  margin-left: 0;
+}
+
+.av0 {
+  background: color-mix(in srgb, var(--wg-s1) 24%, var(--wg-card));
+}
+
+.av1 {
+  background: color-mix(in srgb, var(--wg-s2) 24%, var(--wg-card));
+}
+
+.av2 {
+  background: color-mix(in srgb, var(--wg-s3) 24%, var(--wg-card));
+}
+
+.av3 {
+  background: color-mix(in srgb, var(--wg-s4) 24%, var(--wg-card));
+}
+
+.av4 {
+  background: var(--wg-accent-soft);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.cellEnd {
+  text-align: right;
+  justify-self: end;
+}
+
+.cellWarn {
+  color: var(--wg-warn);
+  font-weight: 700;
+}
+
+.meterAxis {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--wg-soft);
+  margin-top: 2px;
+}
+
+.meterAxisMid {
+  text-align: center;
+}
+
+.barsWithTotals {
+  padding-top: 16px;
+}
+
+.bcPair {
+  position: relative;
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.bcPrior {
+  flex: 1;
+  min-height: 2px;
+  border-radius: 4px 4px 2px 2px;
+  background: var(--wg-line-2);
+}
+
+.bcCurr {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 1px;
+}
+
+.bcCurr b {
+  display: block;
+  min-height: 2px;
+  border-radius: 2px;
+}
+
+.bcCurr b:last-of-type {
+  border-radius: 4px 4px 2px 2px;
+}
+
+.bcTotal {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: 2px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--wg-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.axSubRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--wg-soft);
+}
+
+.axSubCol {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  text-align: center;
+}
+
+.axSub {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--wg-muted);
+}
+
+.swatchGhost {
+  background: var(--wg-line-2);
+}
+
+.swatchFuture {
+  background: transparent;
+  border: 1.5px dotted var(--wg-line-2);
+  box-sizing: border-box;
+}
+
+.donutValueGroup {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.donutOf {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--wg-soft);
+}
+
+.donutPaceRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+  margin-top: 2px;
+  border-top: 1px solid var(--wg-line);
+  font-size: 11.5px;
+  color: var(--wg-muted);
+}
+
+.donutPaceLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.donutPaceDash {
+  display: inline-block;
+  width: 12px;
+  border-top: 1.5px dashed var(--wg-ink);
+  opacity: 0.55;
+}
+
+.donutPaceVal {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  font-weight: 700;
+  color: var(--wg-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.ganttSubWarn {
+  color: var(--wg-warn);
+  font-weight: 600;
+}

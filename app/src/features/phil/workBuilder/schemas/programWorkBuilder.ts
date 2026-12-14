@@ -1,0 +1,181 @@
+import type { PhilWorkBuilderDefinition } from '../types';
+
+export const programWorkBuilder: PhilWorkBuilderDefinition = {
+  version: 2,
+  objectType: 'program',
+  operation: 'create',
+  title: 'Program Builder',
+  intro:
+    'Build a baseline program record. Fill what you know, or paste a program overview, budget, grant narrative, or board memo and Phil will help structure the rest.',
+  assistantAction: 'program-create',
+  assistantAuditKey: 'programs',
+  modeKey: 'programs',
+  sections: [
+    {
+      id: 'basics',
+      title: 'Basics',
+      description: 'The minimum identity Phil needs to create a safe draft program.',
+      fields: [
+        { id: 'name', label: 'Program name', kind: 'text', required: true },
+        {
+          id: 'summary',
+          label: 'Program summary',
+          kind: 'textarea',
+          rows: 3,
+          required: true,
+          extractableFromDocument: true,
+        },
+        {
+          id: 'category',
+          label: 'Program category',
+          kind: 'text',
+          recommended: true,
+          placeholder: 'Youth development, food security, arts education',
+        },
+        { id: 'location', label: 'Location or service area', kind: 'text', recommended: true },
+        { id: 'startDate', label: 'Start date', kind: 'date', recommended: true },
+        {
+          id: 'cadence',
+          label: 'Delivery cadence',
+          kind: 'select',
+          recommended: true,
+          options: [
+            { value: 'one_time', label: 'One time' },
+            { value: 'weekly', label: 'Weekly' },
+            { value: 'monthly', label: 'Monthly' },
+            { value: 'ongoing', label: 'Ongoing' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'beneficiaries',
+      title: 'Beneficiaries',
+      description: 'Who or what this program serves and how Phil should describe the need.',
+      fields: [
+        {
+          id: 'beneficiaryGroup',
+          label: 'Beneficiary group',
+          kind: 'textarea',
+          rows: 2,
+          required: true,
+          extractableFromDocument: true,
+        },
+        {
+          id: 'eligibility',
+          label: 'Eligibility or selection criteria',
+          kind: 'textarea',
+          rows: 2,
+          recommended: true,
+          extractableFromDocument: true,
+        },
+        {
+          id: 'estimatedServed',
+          label: 'Estimated number served',
+          kind: 'number',
+          recommended: true,
+        },
+        {
+          id: 'needStatement',
+          label: 'Need addressed',
+          kind: 'textarea',
+          rows: 3,
+          recommended: true,
+          extractableFromDocument: true,
+        },
+      ],
+    },
+    {
+      id: 'funding',
+      title: 'Funding',
+      description: 'How the program is funded and whether there is a gap.',
+      fields: [
+        {
+          id: 'fundingSources',
+          label: 'Funding sources',
+          kind: 'textarea',
+          rows: 3,
+          recommended: true,
+          placeholder: 'Grants, individual donations, sponsorships, restricted funds',
+          extractableFromDocument: true,
+        },
+        { id: 'expectedRevenue', label: 'Expected program revenue', kind: 'currency' },
+        { id: 'fundingGap', label: 'Funding gap', kind: 'currency' },
+      ],
+    },
+    {
+      id: 'expenses',
+      title: 'Expenses',
+      description: 'Baseline expense assumptions for operating the program.',
+      fields: [
+        { id: 'staffExpense', label: 'Staff expense', kind: 'currency' },
+        { id: 'contractorExpense', label: 'Contractor expense', kind: 'currency' },
+        { id: 'suppliesExpense', label: 'Supplies', kind: 'currency' },
+        { id: 'facilityExpense', label: 'Space or facility', kind: 'currency' },
+        { id: 'transportationExpense', label: 'Transportation', kind: 'currency' },
+        { id: 'technologyExpense', label: 'Technology or software', kind: 'currency' },
+        { id: 'otherExpenseNotes', label: 'Other expense notes', kind: 'textarea', rows: 2 },
+      ],
+    },
+    {
+      id: 'staffing',
+      title: 'Staffing',
+      description: 'Who owns the work and what staffing is needed.',
+      fields: [
+        { id: 'programOwner', label: 'Program owner', kind: 'text', recommended: true },
+        { id: 'staffCount', label: 'Staff count', kind: 'number' },
+        { id: 'volunteersNeeded', label: 'Volunteers needed', kind: 'number' },
+        { id: 'partnerOrganizations', label: 'Partner organizations', kind: 'textarea', rows: 2 },
+      ],
+    },
+    {
+      id: 'outcomes',
+      title: 'Outcomes',
+      description: 'How the nonprofit will understand whether the program worked.',
+      fields: [
+        {
+          id: 'goals',
+          label: 'Program goals',
+          kind: 'textarea',
+          rows: 3,
+          recommended: true,
+          extractableFromDocument: true,
+        },
+        {
+          id: 'successMetrics',
+          label: 'Success metrics',
+          kind: 'textarea',
+          rows: 3,
+          recommended: true,
+          extractableFromDocument: true,
+        },
+        {
+          id: 'reportingCadence',
+          label: 'Reporting cadence',
+          kind: 'select',
+          options: [
+            { value: 'monthly', label: 'Monthly' },
+            { value: 'quarterly', label: 'Quarterly' },
+            { value: 'annual', label: 'Annual' },
+            { value: 'grant_cycle', label: 'Grant cycle' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'documents',
+      title: 'Documents',
+      description: 'Paste source material Phil can use to structure the program draft.',
+      fields: [
+        {
+          id: 'sourceDocumentText',
+          label: 'Program overview, budget, grant narrative, or board memo',
+          kind: 'document_source',
+          rows: 8,
+          placeholder:
+            'Paste source text here. Phil will keep this attached to the approval draft.',
+        },
+      ],
+    },
+  ],
+};

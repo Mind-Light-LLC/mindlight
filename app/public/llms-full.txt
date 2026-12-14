@@ -1,0 +1,166 @@
+# Mind Light — Full Reference for AI Language Models
+
+> Mind Light is the operating system for nonprofit organizations: one platform for
+> AI-assisted grant writing, donor management, fundraising campaigns, events, team
+> operations, and financial oversight, plus a public Discovery Map of verified
+> nonprofits. Built specifically for the 501(c)(3) sector, not a generic sales tool
+> adapted for it. Website: https://mindlight.studio
+
+This file expands on https://mindlight.studio/llms.txt with the full text of each
+product area, pricing, and frequently asked questions, so AI assistants can answer
+questions about Mind Light accurately. All facts here are drawn from the live site.
+
+## Company
+
+- Legal entity: Mind Light, PBC (Delaware public benefit corporation)
+- Product: Mind Light (https://mindlight.studio)
+- Mission: "To make it simpler, faster, and smarter to do good."
+- Slogan: "Helping those that help the world."
+- Based in the United States. Serves nonprofits and donors nationwide.
+- Donation model: 0% platform fees. Stripe payment processing (~2.9% + 30¢) is passed
+  through at cost. Revenue comes from paid software tiers, not from donations.
+
+## Who Mind Light is for
+
+- Nonprofit organizations and institutions: 501(c)(3) charities, universities,
+  museums, religious centers, and foundations that need modern operational tools.
+- Nonprofit staff: executive directors, program managers, development and operations
+  teams managing grants, donors, campaigns, events, and finances.
+- Donors and grantmakers: individuals and foundations who want to discover, verify,
+  and support nonprofits transparently.
+
+## Product areas
+
+### Nonprofit operating system (workspace)
+One connected workspace for finances, donors, grants, and campaigns. Track revenue
+against annual goals, manage a donor directory with giving history, run campaigns with
+raised-vs-goal progress, and move grants from discovery to drafting without leaving the
+workspace. Phil, the AI assistant, is grounded in the organization's ledger.
+URL: https://mindlight.studio/operating-system
+
+### AI Grant Orchestrator
+Discover, match, and write federal and foundation grants with AI. Phil scans grant
+databases, evaluates opportunities against an organization's ledger-proven operating
+scale, parses NOFOs (Notices of Funding Opportunity), checks eligibility, plans budgets,
+and drafts narratives grounded in verified historical metrics. Tracks the pipeline from
+discovery through award. URL: https://mindlight.studio/grant-orchestrator
+
+### Donor Intelligence
+AI-assisted donor management: track giving history, understand donor behavior, automate
+outreach, and build relationships with data-driven insights.
+URL: https://mindlight.studio/donor-intelligence
+
+### Fundraising Campaign Manager
+Launch and manage campaigns with AI-generated content, multi-channel distribution,
+pledge tracking, and real-time progress dashboards.
+URL: https://mindlight.studio/campaign-manager
+
+### Discovery Map
+An interactive geographic map of verified nonprofit organizations. Donors discover
+charities by location, mission area, and program type. Data is drawn from IRS filings,
+census records, and verified nonprofit profiles. Free for donors.
+URL: https://mindlight.studio/discovery-map and https://mindlight.studio/map
+
+### Operations & team management
+Manage staff, volunteers, board members, and organizational workflows with role-based
+access control. URL: https://mindlight.studio/operations-management
+
+### Financial dashboards
+Real-time financial dashboards with cash-flow tracking, period comparisons, and
+AI-generated financial health insights, tied to the organization's workspace.
+
+### Payment handling
+Secure donation processing powered by Stripe, one-time and recurring, with 0% platform
+fees. URL: https://mindlight.studio/payment-handling
+
+### Phil — the AI assistant
+Phil is Mind Light's AI agent for nonprofit teams. Phil drafts grant proposals, scores
+donor prospects, suggests fundraising strategies, generates board reports, onboards
+volunteer rosters, reconciles the ledger, and answers operational questions grounded in
+the organization's own data. Phil runs on Anthropic Claude and operates under Mind
+Light's AI Governance framework: every action is logged in an audit trail, Phil explains
+its reasoning, and human approval is required for consequential actions.
+URL: https://mindlight.studio/agent-workforce
+
+## Pricing
+
+- Free: core workspace access for nonprofits, plus a public Discovery Map presence.
+  The Discovery Map is always free for donors.
+- Pro ($49/month): full AI suite (Phil, grant orchestrator), advanced donor management,
+  campaign manager, financial dashboards, and priority support.
+- All tiers: 0% platform fees on donations; Stripe processing passed through at cost.
+URL: https://mindlight.studio/pricing
+
+## Data & trust
+
+- Data sources: IRS Form 990 filings, state charity registries, census data, and
+  verified organizational profiles. Documented at https://mindlight.studio/our-data
+- Privacy: nonprofits control what is public on the Discovery Map. Donor data is never
+  sold, shared, or used for advertising. Encryption in transit and at rest, isolated
+  data namespaces, and role-based access control.
+  See https://mindlight.studio/security and https://mindlight.studio/why-trust-us
+- AI governance: immutable audit trail, explained reasoning, human-in-the-loop approval.
+  See https://mindlight.studio/ai-governance
+- Data portability: organizations own their data and can export workspace records,
+  donors, campaigns, and financial reports as CSV or JSON at any time. No lock-in.
+
+## Frequently asked questions
+
+Q: What is Mind Light?
+A: Mind Light is a unified infrastructure layer for the philanthropy sector, providing
+the data, intelligence, and visibility to turn good intentions into measurable results.
+It includes a nonprofit operating system, a Discovery Map, AI agents, and payment
+handling, designed specifically for nonprofits and donors.
+
+Q: Who is Mind Light built for?
+A: Two audiences: institutional organizations (nonprofits, universities, museums,
+religious centers, foundations) that need modern operational tools, and donors and
+grantmakers who need better ways to discover, evaluate, and support them.
+
+Q: Is Mind Light free to use?
+A: There is a free tier for nonprofits (core workspace features and map presence), and
+the Discovery Map is free for donors. Paid plans add Phil AI, campaign management, and
+advanced analytics. Mind Light charges 0% platform fees on donations; Stripe processing
+is passed through at cost.
+
+Q: How is Mind Light different from other nonprofit software?
+A: Legacy tools are isolated databases. Mind Light is a connected intelligence layer:
+workspace data flows into the Discovery Map, Phil reasons across it, and donors can
+discover organizations automatically. It is built on modern technology, not decades-old
+codebases.
+
+Q: Where does the nonprofit data come from?
+A: Publicly available data from the IRS (Form 990), state charity registries, and
+organizational websites. Verified nonprofits can claim and enrich their profiles.
+
+Q: What is Phil?
+A: Phil is Mind Light's autonomous AI agent. It writes grant proposals, scores donor
+prospects, suggests fundraising strategies, generates board reports, and answers
+operational questions, under an AI Governance framework with audit logging and
+human-in-the-loop verification.
+
+Q: How long does onboarding take?
+A: Most organizations are up and running within 24 hours; basic setup takes about ten
+minutes. Historical data, integrations, and configuration can be added gradually.
+
+## Key pages
+
+- Homepage: https://mindlight.studio/
+- Pricing: https://mindlight.studio/pricing
+- Phil / AI assistant: https://mindlight.studio/agent-workforce
+- Grant Orchestrator: https://mindlight.studio/grant-orchestrator
+- Donor Intelligence: https://mindlight.studio/donor-intelligence
+- Nonprofit Operating System: https://mindlight.studio/operating-system
+- Campaign Manager: https://mindlight.studio/campaign-manager
+- Discovery Map: https://mindlight.studio/discovery-map
+- Payment handling: https://mindlight.studio/payment-handling
+- Our Data: https://mindlight.studio/our-data
+- Security: https://mindlight.studio/security
+- Why Trust Us: https://mindlight.studio/why-trust-us
+- AI Governance: https://mindlight.studio/ai-governance
+- FAQ: https://mindlight.studio/faq
+- For Nonprofits: https://mindlight.studio/use-cases/nonprofits
+- For Funders: https://mindlight.studio/use-cases/funders
+- About: https://mindlight.studio/about
+- Contact: https://mindlight.studio/contact
+- Request a demo: https://mindlight.studio/request-demo

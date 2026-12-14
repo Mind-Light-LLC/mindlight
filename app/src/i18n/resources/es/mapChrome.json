@@ -1,0 +1,45 @@
+{
+  "searchPlaceholder": "¿Qué causas te preocupan?",
+  "searchAria": "Búsqueda en el mapa",
+  "askPhil": "Preguntar a Phil",
+  "askPhilAria": "Pregúntale esto a Phil",
+  "mode": {
+    "aria": "Modo de descubrimiento",
+    "discover": "Descubrir",
+    "events": "Eventos"
+  },
+  "sidebar": {
+    "aria": "Menú del mapa de descubrimiento",
+    "brand": "Red de Donaciones"
+  },
+  "filters": {
+    "exploreByType": "Explorar por tipo",
+    "exploreByCause": "Explorar por causa",
+    "organizationSize": "Tamaño de la organización",
+    "preferences": "Preferencias",
+    "all": "Todos",
+    "foundation": "Fundación",
+    "hospital": "Hospital",
+    "verifiedOnly": "Solo verificados",
+    "hasVideoStory": "Con historia en video"
+  },
+  "footer": {
+    "matches": "{{value}} coincidencias",
+    "reset": "Restablecer",
+    "shownHere": "{{shown}} de {{total}} mostrados aquí"
+  },
+  "hoverCard": {
+    "verified": "Verificado",
+    "clickToView": "Haz clic para ver"
+  },
+  "coverage": {
+    "globalTier": "Se muestran socios globales para explorar, los perfiles completos se ampliarán con el tiempo."
+  },
+  "addNonprofit": "Agregar una organización",
+  "clearSearch": "Borrar búsqueda",
+  "results": {
+    "aria": "Resultados de búsqueda",
+    "empty": "Todavía no hay organizaciones que coincidan.",
+    "more": "+{{count}} más en el mapa"
+  }
+}

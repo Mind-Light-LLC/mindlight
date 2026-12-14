@@ -1,0 +1,2261 @@
+.section {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  background: transparent;
+  color: #161411;
+  padding: clamp(64px, 9vh, 104px) clamp(18px, 4vw, 48px) clamp(24px, 3vh, 36px);
+  box-sizing: border-box;
+  font-family:
+    'Manrope',
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+}
+
+.inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(32px, 4.5vh, 48px);
+}
+
+.header {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.heading {
+  margin: 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(2.15rem, 3.8vw, 3.25rem);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.028em;
+  color: #161411;
+}
+
+.subhead {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.56;
+  color: #4f483e;
+}
+
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 22px);
+}
+
+.platformCard {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  min-height: 540px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 20px 54px rgba(24, 18, 9, 0.08);
+}
+
+.cardDark {
+  background-color: #161411;
+  background-image: linear-gradient(160deg, #1b1711 0%, #11100d 100%);
+  color: #fcfbf8;
+}
+
+.cardLightStone {
+  background-color: #b4aba0;
+  background-image:
+    radial-gradient(ellipse at 25% 15%, rgba(255, 250, 238, 0.34) 0%, transparent 56%),
+    linear-gradient(158deg, #bfb7a9 0%, #a9a091 54%, #958c7e 100%);
+  color: #fcfbf8;
+}
+
+.cardCommunity {
+  background-color: #3d3528;
+  background-image:
+    radial-gradient(ellipse at 72% 18%, rgba(212, 175, 55, 0.28) 0%, transparent 58%),
+    linear-gradient(160deg, #4b402d 0%, #342c20 58%, #221d15 100%);
+  color: #fcfbf8;
+}
+
+.cardBackdropImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.36;
+  pointer-events: none;
+  user-select: none;
+}
+
+.cardBackdropStone {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  user-select: none;
+}
+
+.cardBackdropCommunity {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.24;
+  pointer-events: none;
+  user-select: none;
+}
+
+.cardCopyBlock {
+  position: relative;
+  z-index: 2;
+  padding: clamp(28px, 3.6vw, 40px) clamp(26px, 3.4vw, 38px) 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.cardTitle {
+  margin: 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(1.6rem, 2.3vw, 2.05rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.cardDesc {
+  margin: 0;
+  max-width: 390px;
+  font-size: 0.92rem;
+  line-height: 1.54;
+  color: rgba(255, 252, 246, 0.86);
+}
+
+.cardOutlineBtn {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 0 15px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 252, 246, 0.42);
+  background: rgba(22, 18, 12, 0.22);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease;
+}
+
+.cardOutlineBtn:hover {
+  background: rgba(255, 252, 246, 0.16);
+  border-color: rgba(255, 252, 246, 0.78);
+}
+
+.cardOutlineBtn:focus-visible {
+  outline: 2px solid #f0ca63;
+  outline-offset: 2px;
+}
+
+/* Peeking UI window at bottom-right of each Harvey card */
+.peekStage {
+  position: relative;
+  z-index: 2;
+  padding-left: clamp(20px, 2.2vw, 28px);
+  margin-top: auto;
+}
+
+.peekWindow {
+  position: relative;
+  border-radius: 14px 0 0 0;
+  overflow: hidden;
+  background: #faf6ea;
+  color: #161411;
+  height: 300px;
+  box-shadow:
+    0 20px 54px rgba(10, 7, 3, 0.42),
+    0 0 0 1px rgba(255, 252, 246, 0.35);
+}
+
+.peekScaledWorkspace {
+  width: 240%;
+  height: 240%;
+  transform: scale(0.416);
+  transform-origin: top left;
+  pointer-events: none;
+}
+
+.peekPhoneStage {
+  position: relative;
+  z-index: 2;
+  height: 300px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  margin-top: auto;
+  pointer-events: none;
+}
+
+.peekPhoneScaler {
+  transform: scale(0.86);
+  transform-origin: top center;
+}
+
+.peekLoading {
+  width: 100%;
+  height: 100%;
+  background: #faf6ea;
+  display: grid;
+  place-items: center;
+  color: #6b645c;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* Integrations outer card with large borderless logos + Harvey-style dropdown */
+.integrationsCard {
+  width: 100%;
+  border-radius: 18px;
+  border: 1px solid #e5ddd0;
+  background: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(24, 18, 9, 0.04);
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.integrationsCard:hover {
+  border-color: #cfc1a8;
+  box-shadow: 0 14px 36px rgba(24, 18, 9, 0.06);
+}
+
+.integrationsBar {
+  width: 100%;
+  padding: 28px 32px;
+  border: none;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  cursor: pointer;
+  text-align: left;
+  color: #161411;
+}
+
+.integrationsBar:focus-visible {
+  outline: 2px solid #9a7424;
+  outline-offset: -3px;
+}
+
+.integrationsTopRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+}
+
+.integrationsBarTitle {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: #161411;
+}
+
+.integrationsBarSub {
+  margin-top: 3px;
+  font-size: 0.88rem;
+  color: #5e564c;
+}
+
+.integrationsLogoRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 16px;
+}
+
+.integrationIconTile {
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  transition: transform 180ms ease;
+}
+
+.integrationIconTile:hover {
+  animation: mlLogoWiggle 420ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes mlLogoWiggle {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    transform: rotate(-8deg) scale(1.1);
+  }
+  55% {
+    transform: rotate(7deg) scale(1.1);
+  }
+  80% {
+    transform: rotate(-3deg) scale(1.05);
+  }
+  100% {
+    transform: rotate(0deg) scale(1.04);
+  }
+}
+
+.integrationIconTile svg,
+.integrationIconTile img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  display: block;
+}
+
+.integrationsBarLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #8f6b21;
+}
+
+.chevronClosed {
+  transition: transform 200ms ease;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+  transition: transform 200ms ease;
+}
+
+/* Harvey-style editorial stack comparison dropdown */
+.comparisonDropdown {
+  border-top: 1px solid #e7dfd1;
+  background: #fcfbf8;
+  padding: 28px 32px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  animation: dropdownReveal 220ms ease-out;
+}
+
+@keyframes dropdownReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.comparisonPresetBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #ece5d8;
+}
+
+.comparisonPresetLabel {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #6b6358;
+}
+
+.comparisonPresetPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.comparisonPresetPill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid #e2d9c8;
+  background: #faf6ee;
+  color: #5b5349;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.comparisonPresetPill:hover {
+  border-color: #c8b691;
+  color: #161411;
+}
+
+.comparisonPresetPillActive {
+  background: #161411;
+  border-color: #161411;
+  color: #fffdf9;
+}
+
+.comparisonPresetPillActive:hover {
+  color: #fffdf9;
+}
+
+/* Centered Right-to-Left Organization Strip (Active Locked in Middle) */
+.orgCenteredViewport {
+  position: relative;
+  overflow: hidden;
+  padding: 6px 0 18px;
+  border-bottom: 1px solid #ece5d8;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+}
+
+.orgCenteredTrack {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+@keyframes orgTickerScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orgTickerTrack {
+    animation: none;
+  }
+}
+
+.orgTickerPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(214, 200, 175, 0.72);
+  background: rgba(255, 252, 245, 0.76);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #2f2a23;
+  white-space: nowrap;
+  transition:
+    background-color 360ms ease,
+    border-color 360ms ease,
+    color 360ms ease,
+    box-shadow 360ms ease;
+}
+
+.convArtGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr);
+  align-items: stretch;
+  gap: 0;
+  padding: 18px 0 6px;
+  pointer-events: none;
+  user-select: none;
+}
+
+.convUnifiedRightStage {
+  position: relative;
+  min-height: 360px;
+}
+
+.convFullSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+}
+
+.convPulseLineLong {
+  stroke-dasharray: 26 420;
+  stroke-dashoffset: 446;
+  animation: convPulseFlowLong 3.6s linear infinite;
+}
+
+@keyframes convPulseFlowLong {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .convPulseLineLong {
+    animation: none;
+    stroke-dasharray: none;
+  }
+}
+
+.convCoreGlassStage {
+  position: absolute;
+  left: 18.2%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  width: 64px;
+  height: 64px;
+  border-radius: 999px;
+  background: radial-gradient(
+    circle at 32% 28%,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(252, 248, 239, 0.88) 72%,
+    rgba(244, 234, 212, 0.8) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 12px 32px rgba(24, 18, 9, 0.1),
+    0 0 0 8px rgba(255, 252, 245, 0.45),
+    inset 0 2px 4px rgba(255, 255, 255, 0.95);
+  display: grid;
+  place-items: center;
+}
+
+.convFloatingCloudOverlay {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+}
+
+.convLeftColTight {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.convClusterRightAligned {
+  padding: 5px 0 5px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+}
+
+.convClusterLogosRight {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.convLogoTileStatic {
+  width: 36px;
+  height: 36px;
+  padding: 6px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    opacity 420ms ease,
+    filter 420ms ease,
+    border-color 420ms ease,
+    background-color 420ms ease,
+    box-shadow 420ms ease;
+}
+
+.convLogoTileStatic svg,
+.convLogoTileStatic img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  display: block;
+}
+
+.convCenterHubWide {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 360px;
+}
+
+.convCoreGlass {
+  position: absolute;
+  width: 66px;
+  height: 66px;
+  border-radius: 999px;
+  background: radial-gradient(
+    circle at 32% 28%,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(252, 248, 239, 0.86) 72%,
+    rgba(244, 234, 212, 0.78) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 12px 32px rgba(24, 18, 9, 0.1),
+    0 0 0 8px rgba(255, 252, 245, 0.45),
+    inset 0 2px 4px rgba(255, 255, 255, 0.95);
+  display: grid;
+  place-items: center;
+}
+
+.convCoreLogoClean {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  opacity: 0.92;
+}
+
+.convFloatingCloud {
+  position: relative;
+  min-height: 360px;
+  padding: 4px 0 4px 6px;
+}
+
+.convCloudCanvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 352px;
+}
+
+.convCloudItem {
+  position: absolute;
+}
+
+.convFloatingChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px 8px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(214, 200, 175, 0.48);
+  box-shadow:
+    0 8px 22px rgba(24, 18, 9, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.convChipIcon {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.convChipLabel {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #161411;
+  white-space: nowrap;
+}
+
+@media (max-width: 1023px) {
+  .convArtGrid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .convCenterHubWide {
+    display: none;
+  }
+
+  .convFloatingRow {
+    padding-left: 0 !important;
+  }
+}
+
+/* 3-Zone Live Convergence Canvas */
+.convTopBarCentered {
+  display: flex;
+  justify-content: center;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #ece5d8;
+}
+
+.orgGlassDockCentered {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.convCounterPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #faf6ee;
+  border: 1px solid #e5dcc9;
+  font-size: 0.76rem;
+  color: #5b5349;
+  font-variant-numeric: tabular-nums;
+}
+
+.convCounterPill strong {
+  color: #161411;
+}
+
+.convCounterTarget {
+  font-weight: 700;
+  color: #8f6b21;
+}
+
+.convGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) 136px minmax(0, 1.28fr);
+  align-items: stretch;
+  gap: 0;
+  padding: 18px 0 12px;
+}
+
+.convLeftCol {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.convCluster {
+  padding: 6px 10px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.convClusterHovered {
+  background: rgba(255, 253, 248, 0.9);
+  border-color: rgba(184, 142, 45, 0.35);
+}
+
+.convClusterLabel {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #847765;
+}
+
+.convClusterLogos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.convLogoTile {
+  width: 36px;
+  height: 36px;
+  padding: 6px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    opacity 220ms ease,
+    filter 220ms ease,
+    transform 180ms ease,
+    border-color 200ms ease,
+    background-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.convLogoTile svg,
+.convLogoTile img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  display: block;
+}
+
+.convLogoTile:hover {
+  animation: mlLogoWiggle 420ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.convLogoTileActive {
+  background: #ffffff;
+  border-color: rgba(184, 142, 45, 0.42);
+  box-shadow: 0 3px 10px rgba(24, 18, 9, 0.07);
+  opacity: 1;
+  filter: none;
+}
+
+.convLogoTileMuted {
+  opacity: 0.24;
+  filter: grayscale(0.75);
+}
+
+.convLogoTileMuted:hover {
+  opacity: 0.75;
+  filter: grayscale(0.15);
+}
+
+.convCenterHub {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.convSvg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.convPulseLine {
+  stroke-dasharray: 18 190;
+  stroke-dashoffset: 208;
+  animation: convPulseFlow 3.2s linear infinite;
+}
+
+@keyframes convPulseFlow {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .convPulseLine {
+    animation: none;
+    stroke-dasharray: none;
+  }
+}
+
+.convCoreMedallion {
+  position: absolute;
+  width: 54px;
+  height: 54px;
+  border-radius: 999px;
+  background: #161411;
+  border: 2px solid #d4af37;
+  box-shadow:
+    0 10px 26px rgba(22, 20, 17, 0.24),
+    0 0 0 6px rgba(212, 175, 55, 0.14);
+  display: grid;
+  place-items: center;
+}
+
+.convCoreLogo {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+.convRightPlate {
+  background: #fffdf8;
+  border: 1px solid #e4dccd;
+  border-radius: 18px;
+  padding: 14px 16px;
+  box-shadow: 0 12px 30px rgba(24, 18, 9, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.convPlateHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid #efe7d8;
+}
+
+.convPlateTitle {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.04rem;
+  font-weight: 500;
+  color: #161411;
+}
+
+.convUnifiedBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #eef8f1;
+  color: #15803d;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.convLanesList {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+  gap: 8px;
+}
+
+.convSimpleTaskRow {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #faf6ee;
+  border: 1px solid #ece4d6;
+  border-left: 3.5px solid #b88e2d;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.convTaskIconBadge {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.convSimpleTaskTitle {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #161411;
+  line-height: 1.3;
+}
+
+.convLaneRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: #faf6ee;
+  border: 1px solid #ece4d6;
+  border-left: 3px solid #b88e2d;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.convLaneRowActive {
+  background: #ffffff;
+  border-color: #d6c8af;
+  box-shadow: 0 4px 12px rgba(24, 18, 9, 0.06);
+}
+
+.convLaneLeft {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.convLaneHead {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.convLaneIconBadge {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.convAgentPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.convTaskText {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #161411;
+  line-height: 1.3;
+}
+
+.convLaneReadout {
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 1023px) {
+  .convGrid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .convCenterHub {
+    display: none;
+  }
+}
+
+/* Frosted glass org-example pill dock matching hero role pills */
+.orgGlassDock {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.orgGlassPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 6px 14px;
+  border-radius: 11px;
+  border: 1px solid rgba(214, 200, 175, 0.72);
+  background: rgba(255, 252, 245, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    0 2px 8px rgba(24, 18, 9, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #2f2a23;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.orgGlassPill:hover {
+  background: rgba(255, 253, 249, 0.92);
+  border-color: rgba(184, 142, 45, 0.55);
+  color: #161411;
+}
+
+.orgGlassPillActive {
+  background: rgba(24, 21, 17, 0.9);
+  border-color: rgba(212, 175, 55, 0.45);
+  color: #fcfbf8;
+  box-shadow:
+    0 6px 18px rgba(22, 20, 17, 0.16),
+    inset 0 1px 0 rgba(255, 248, 228, 0.18);
+}
+
+.orgGlassPillActive:hover {
+  background: rgba(24, 21, 17, 0.96);
+  color: #fcfbf8;
+}
+
+.orgGlassIcon {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: rgba(235, 226, 210, 0.62);
+  color: #5b5349;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.orgGlassPillActive .orgGlassIcon {
+  background: rgba(235, 201, 105, 0.22);
+  color: #f3d57a;
+}
+
+.comparisonColHeaders {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr);
+  align-items: end;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #e5ddd0;
+}
+
+.comparisonColLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.comparisonColLabel span {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8f6b21;
+}
+
+.comparisonColLabel strong {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.08rem;
+  font-weight: 400;
+  color: #161411;
+}
+
+.comparisonArrowSpacer {
+  width: 36px;
+}
+
+.comparisonRows {
+  display: flex;
+  flex-direction: column;
+}
+
+.comparisonRow {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) 36px minmax(0, 1.18fr);
+  align-items: center;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid #ece5d8;
+}
+
+.comparisonCellToday,
+.comparisonCellMindLight {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.comparisonCellMindLight {
+  padding: 15px 20px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #ffffff 0%, #fdfaf4 100%);
+  border: 1px solid #e7dfd0;
+  box-shadow: 0 4px 14px rgba(24, 18, 9, 0.035);
+}
+
+.comparisonRowHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.comparisonWorkflowTitle {
+  margin: 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.02rem;
+  font-weight: 400;
+  color: #3f3931;
+}
+
+.comparisonMindLightTitle {
+  margin: 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.06rem;
+  font-weight: 500;
+  color: #161411;
+}
+
+.comparisonTodayHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.comparisonLogoCluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.comparisonMiniLogoBtn {
+  width: 46px;
+  height: 46px;
+  padding: 7px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    opacity 220ms ease,
+    filter 220ms ease,
+    transform 180ms ease,
+    border-color 220ms ease,
+    background-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.comparisonMiniLogoBtn svg,
+.comparisonMiniLogoBtn img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  display: block;
+}
+
+.comparisonMiniLogoBtn:hover {
+  animation: mlLogoWiggle 420ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.comparisonMiniLogoActive {
+  background: #ffffff;
+  border-color: rgba(184, 142, 45, 0.45);
+  box-shadow: 0 3px 10px rgba(24, 18, 9, 0.07);
+  opacity: 1;
+  filter: none;
+}
+
+.comparisonMiniLogoMuted {
+  opacity: 0.32;
+  filter: grayscale(1);
+}
+
+.comparisonMiniLogoMuted:hover {
+  opacity: 0.72;
+  filter: grayscale(0.2);
+}
+
+.comparisonCountBadge {
+  margin-left: 2px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #7c7367;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid #e6decb;
+  background: #faf6ee;
+}
+
+.comparisonModeTag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #8f6b21;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #f8f2e4;
+  border: 1px solid #eadcbe;
+}
+
+.destBubbleGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding-top: 2px;
+}
+
+.destBubble {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: #faf6ee;
+  font-size: 0.76rem;
+  color: #161411;
+}
+
+.destBubble strong {
+  font-weight: 600;
+  color: #161411;
+}
+
+.destBubbleRose {
+  background: #fdf2f7;
+  border-color: rgba(190, 24, 93, 0.2);
+}
+
+.destBubbleGreen {
+  background: #eef8f1;
+  border-color: rgba(21, 128, 61, 0.24);
+}
+
+.destBubbleViolet {
+  background: #f5f1ff;
+  border-color: rgba(109, 40, 217, 0.2);
+}
+
+.destBubbleGold {
+  background: #fbf4e3;
+  border-color: rgba(184, 142, 45, 0.28);
+}
+
+.destBubbleAmber {
+  background: #fff5ed;
+  border-color: rgba(194, 65, 12, 0.2);
+}
+
+.destBubbleTeal {
+  background: #eef8f7;
+  border-color: rgba(15, 118, 110, 0.2);
+}
+
+.destBubbleCopy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.destBubbleCopy strong {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #161411;
+}
+
+.destBubbleCopy span {
+  font-size: 0.68rem;
+  color: #5b5349;
+}
+
+.destIconRose {
+  color: #be185d;
+  flex-shrink: 0;
+}
+
+.destIconGreen {
+  color: #15803d;
+  flex-shrink: 0;
+}
+
+.destIconViolet {
+  color: #6d28d9;
+  flex-shrink: 0;
+}
+
+.destIconGold {
+  color: #9e7216;
+  flex-shrink: 0;
+}
+
+.destIconAmber {
+  color: #c2410c;
+  flex-shrink: 0;
+}
+
+.destIconTeal {
+  color: #0f766e;
+  flex-shrink: 0;
+}
+
+.miniVisualPillOk {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: #ecfdf3;
+  color: #166534;
+  font-size: 0.73rem;
+  font-weight: 600;
+}
+
+.miniVisualPillSoft {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: #f5f1e8;
+  color: #4a4339;
+  font-size: 0.73rem;
+  font-weight: 600;
+}
+
+.miniVisualPillWarn {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 0.73rem;
+  font-weight: 600;
+}
+
+.miniWalletChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #161411;
+  color: #f3d57a;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.miniImsgChip {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: #22c55e;
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.comparisonMidArrow {
+  width: 32px;
+  height: 32px;
+  margin: 0 auto;
+  border-radius: 999px;
+  border: 1px solid #e4dccd;
+  background: #ffffff;
+  color: #8f6b21;
+  display: grid;
+  place-items: center;
+}
+
+.comparisonFooter {
+  padding-top: 18px;
+  font-size: 0.83rem;
+  color: #6b6358;
+  text-align: center;
+}
+
+@media (max-width: 1023px) {
+  .cardsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .platformCard {
+    min-height: 460px;
+  }
+
+  .comparisonPresetBar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #ece5d8;
+  }
+
+  .comparisonPresetLabel {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #6b6358;
+  }
+
+  .comparisonPresetPills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .comparisonPresetPill {
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid #e2d9c8;
+    background: #faf6ee;
+    color: #5b5349;
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease,
+      color 160ms ease;
+  }
+
+  .comparisonPresetPill:hover {
+    border-color: #c8b691;
+    color: #161411;
+  }
+
+  .comparisonPresetPillActive {
+    background: #161411;
+    border-color: #161411;
+    color: #fffdf9;
+  }
+
+  .comparisonPresetPillActive:hover {
+    color: #fffdf9;
+  }
+
+  /* Centered Right-to-Left Organization Strip (Active Locked in Middle) */
+  .orgCenteredViewport {
+    position: relative;
+    overflow: hidden;
+    padding: 6px 0 18px;
+    border-bottom: 1px solid #ece5d8;
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      #000 14%,
+      #000 86%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  }
+
+  .orgCenteredTrack {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  @keyframes orgTickerScroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .orgTickerTrack {
+      animation: none;
+    }
+  }
+
+  .orgTickerPill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 34px;
+    padding: 5px 13px;
+    border-radius: 999px;
+    border: 1px solid rgba(214, 200, 175, 0.72);
+    background: rgba(255, 252, 245, 0.76);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #2f2a23;
+    white-space: nowrap;
+    transition:
+      background-color 360ms ease,
+      border-color 360ms ease,
+      color 360ms ease,
+      box-shadow 360ms ease;
+  }
+
+  .convArtGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr);
+    align-items: stretch;
+    gap: 0;
+    padding: 18px 0 6px;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .convUnifiedRightStage {
+    position: relative;
+    min-height: 360px;
+  }
+
+  .convFullSvg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: 1;
+  }
+
+  .convPulseLineLong {
+    stroke-dasharray: 26 420;
+    stroke-dashoffset: 446;
+    animation: convPulseFlowLong 3.6s linear infinite;
+  }
+
+  @keyframes convPulseFlowLong {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .convPulseLineLong {
+      animation: none;
+      stroke-dasharray: none;
+    }
+  }
+
+  .convCoreGlassStage {
+    position: absolute;
+    left: 18.2%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+    width: 64px;
+    height: 64px;
+    border-radius: 999px;
+    background: radial-gradient(
+      circle at 32% 28%,
+      rgba(255, 255, 255, 0.96) 0%,
+      rgba(252, 248, 239, 0.88) 72%,
+      rgba(244, 234, 212, 0.8) 100%
+    );
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1.5px solid rgba(255, 255, 255, 0.95);
+    box-shadow:
+      0 12px 32px rgba(24, 18, 9, 0.1),
+      0 0 0 8px rgba(255, 252, 245, 0.45),
+      inset 0 2px 4px rgba(255, 255, 255, 0.95);
+    display: grid;
+    place-items: center;
+  }
+
+  .convFloatingCloudOverlay {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    min-height: 360px;
+  }
+
+  .convLeftColTight {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .convClusterRightAligned {
+    padding: 5px 0 5px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+  }
+
+  .convClusterLogosRight {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+
+  .convLogoTileStatic {
+    width: 36px;
+    height: 36px;
+    padding: 6px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+      opacity 420ms ease,
+      filter 420ms ease,
+      border-color 420ms ease,
+      background-color 420ms ease,
+      box-shadow 420ms ease;
+  }
+
+  .convLogoTileStatic svg,
+  .convLogoTileStatic img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    display: block;
+  }
+
+  .convCenterHubWide {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 360px;
+  }
+
+  .convCoreGlass {
+    position: absolute;
+    width: 66px;
+    height: 66px;
+    border-radius: 999px;
+    background: radial-gradient(
+      circle at 32% 28%,
+      rgba(255, 255, 255, 0.96) 0%,
+      rgba(252, 248, 239, 0.86) 72%,
+      rgba(244, 234, 212, 0.78) 100%
+    );
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1.5px solid rgba(255, 255, 255, 0.95);
+    box-shadow:
+      0 12px 32px rgba(24, 18, 9, 0.1),
+      0 0 0 8px rgba(255, 252, 245, 0.45),
+      inset 0 2px 4px rgba(255, 255, 255, 0.95);
+    display: grid;
+    place-items: center;
+  }
+
+  .convCoreLogoClean {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    opacity: 0.92;
+  }
+
+  .convFloatingCloud {
+    position: relative;
+    min-height: 360px;
+    padding: 4px 0 4px 6px;
+  }
+
+  .convCloudCanvas {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 352px;
+  }
+
+  .convCloudItem {
+    position: absolute;
+  }
+
+  .convFloatingChip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px 8px 9px;
+    border-radius: 999px;
+    border: 1px solid rgba(214, 200, 175, 0.48);
+    box-shadow:
+      0 8px 22px rgba(24, 18, 9, 0.06),
+      inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .convChipIcon {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .convChipLabel {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #161411;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 1023px) {
+    .convArtGrid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .convCenterHubWide {
+      display: none;
+    }
+
+    .convFloatingRow {
+      padding-left: 0 !important;
+    }
+  }
+
+  /* 3-Zone Live Convergence Canvas */
+  .convTopBarCentered {
+    display: flex;
+    justify-content: center;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #ece5d8;
+  }
+
+  .orgGlassDockCentered {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .convCounterPill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #faf6ee;
+    border: 1px solid #e5dcc9;
+    font-size: 0.76rem;
+    color: #5b5349;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .convCounterPill strong {
+    color: #161411;
+  }
+
+  .convCounterTarget {
+    font-weight: 700;
+    color: #8f6b21;
+  }
+
+  .convGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) 136px minmax(0, 1.28fr);
+    align-items: stretch;
+    gap: 0;
+    padding: 18px 0 12px;
+  }
+
+  .convLeftCol {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .convCluster {
+    padding: 6px 10px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease;
+  }
+
+  .convClusterHovered {
+    background: rgba(255, 253, 248, 0.9);
+    border-color: rgba(184, 142, 45, 0.35);
+  }
+
+  .convClusterLabel {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #847765;
+  }
+
+  .convClusterLogos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .convLogoTile {
+    width: 36px;
+    height: 36px;
+    padding: 6px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition:
+      opacity 220ms ease,
+      filter 220ms ease,
+      transform 180ms ease,
+      border-color 200ms ease,
+      background-color 200ms ease,
+      box-shadow 200ms ease;
+  }
+
+  .convLogoTile svg,
+  .convLogoTile img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    display: block;
+  }
+
+  .convLogoTile:hover {
+    animation: mlLogoWiggle 420ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  }
+
+  .convLogoTileActive {
+    background: #ffffff;
+    border-color: rgba(184, 142, 45, 0.42);
+    box-shadow: 0 3px 10px rgba(24, 18, 9, 0.07);
+    opacity: 1;
+    filter: none;
+  }
+
+  .convLogoTileMuted {
+    opacity: 0.24;
+    filter: grayscale(0.75);
+  }
+
+  .convLogoTileMuted:hover {
+    opacity: 0.75;
+    filter: grayscale(0.15);
+  }
+
+  .convCenterHub {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .convSvg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .convPulseLine {
+    stroke-dasharray: 18 190;
+    stroke-dashoffset: 208;
+    animation: convPulseFlow 3.2s linear infinite;
+  }
+
+  @keyframes convPulseFlow {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .convPulseLine {
+      animation: none;
+      stroke-dasharray: none;
+    }
+  }
+
+  .convCoreMedallion {
+    position: absolute;
+    width: 54px;
+    height: 54px;
+    border-radius: 999px;
+    background: #161411;
+    border: 2px solid #d4af37;
+    box-shadow:
+      0 10px 26px rgba(22, 20, 17, 0.24),
+      0 0 0 6px rgba(212, 175, 55, 0.14);
+    display: grid;
+    place-items: center;
+  }
+
+  .convCoreLogo {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+  }
+
+  .convRightPlate {
+    background: #fffdf8;
+    border: 1px solid #e4dccd;
+    border-radius: 18px;
+    padding: 14px 16px;
+    box-shadow: 0 12px 30px rgba(24, 18, 9, 0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .convPlateHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid #efe7d8;
+  }
+
+  .convPlateTitle {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 1.04rem;
+    font-weight: 500;
+    color: #161411;
+  }
+
+  .convUnifiedBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #eef8f1;
+    color: #15803d;
+    font-size: 0.68rem;
+    font-weight: 700;
+  }
+
+  .convLanesList {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    gap: 8px;
+  }
+
+  .convSimpleTaskRow {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #faf6ee;
+    border: 1px solid #ece4d6;
+    border-left: 3.5px solid #b88e2d;
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease,
+      box-shadow 160ms ease;
+  }
+
+  .convTaskIconBadge {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .convSimpleTaskTitle {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #161411;
+    line-height: 1.3;
+  }
+
+  .convLaneRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 11px;
+    border-radius: 10px;
+    background: #faf6ee;
+    border: 1px solid #ece4d6;
+    border-left: 3px solid #b88e2d;
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease,
+      box-shadow 160ms ease;
+  }
+
+  .convLaneRowActive {
+    background: #ffffff;
+    border-color: #d6c8af;
+    box-shadow: 0 4px 12px rgba(24, 18, 9, 0.06);
+  }
+
+  .convLaneLeft {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .convLaneHead {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .convLaneIconBadge {
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .convAgentPill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 700;
+  }
+
+  .convTaskText {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #161411;
+    line-height: 1.3;
+  }
+
+  .convLaneReadout {
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 1023px) {
+    .convGrid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .convCenterHub {
+      display: none;
+    }
+  }
+
+  /* Frosted glass org-example pill dock matching hero role pills */
+  .orgGlassDock {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  .orgGlassPill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 6px 14px;
+    border-radius: 11px;
+    border: 1px solid rgba(214, 200, 175, 0.72);
+    background: rgba(255, 252, 245, 0.65);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow:
+      0 2px 8px rgba(24, 18, 9, 0.04),
+      inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #2f2a23;
+    cursor: pointer;
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      color 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  .orgGlassPill:hover {
+    background: rgba(255, 253, 249, 0.92);
+    border-color: rgba(184, 142, 45, 0.55);
+    color: #161411;
+  }
+
+  .orgGlassPillActive {
+    background: rgba(24, 21, 17, 0.9);
+    border-color: rgba(212, 175, 55, 0.45);
+    color: #fcfbf8;
+    box-shadow:
+      0 6px 18px rgba(22, 20, 17, 0.16),
+      inset 0 1px 0 rgba(255, 248, 228, 0.18);
+  }
+
+  .orgGlassPillActive:hover {
+    background: rgba(24, 21, 17, 0.96);
+    color: #fcfbf8;
+  }
+
+  .orgGlassIcon {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    background: rgba(235, 226, 210, 0.62);
+    color: #5b5349;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .orgGlassPillActive .orgGlassIcon {
+    background: rgba(235, 201, 105, 0.22);
+    color: #f3d57a;
+  }
+
+  .comparisonColHeaders {
+    display: none;
+  }
+
+  .comparisonRow {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .comparisonMidArrow {
+    transform: rotate(90deg);
+  }
+}

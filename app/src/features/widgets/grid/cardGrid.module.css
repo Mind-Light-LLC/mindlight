@@ -1,0 +1,607 @@
+/*
+ * The card grid and the frame every card sits in (spec.md, "The card", "The grid").
+ * Columns, row height and gap are set inline from the model, so the drawing and the
+ * snap math cannot drift apart, and there is no breakpoint in this file.
+ */
+.grid {
+  position: relative;
+  display: grid;
+  grid-auto-flow: dense;
+}
+.cell {
+  min-width: 0;
+  min-height: 0;
+}
+/* A card dragged by the pointer leaves a ghost where it will land. A copy follows the pointer. */
+.cell[data-ghost] {
+  opacity: 0.32;
+}
+.lifted {
+  height: 100%;
+  transform: scale(1.02);
+  pointer-events: none;
+}
+.lifted .card,
+.stretch .card {
+  box-shadow: var(--ml-glass-overlay-shadow);
+}
+/*
+ * A copy is on the overlay tier, so it takes that tier's solid plate. In the evening a
+ * card's own ground is a wash over whatever is behind it, and a copy carried across other
+ * cards or the tray would show them through its face.
+ */
+.lifted .cardInner,
+.stretch .cardInner {
+  background: var(--ml-glass-overlay-bg-solid, var(--wg-card, #ffffff));
+}
+/*
+ * A card pulled by its corner. This copy follows the pointer freely, so the card grows
+ * and its words spread as it is pulled, while its place in the grid (faint, at the size
+ * it will take) steps between the few sizes the card has and the other cards make room.
+ * Let go, and the copy glides onto that place (`useCornerStretch`).
+ */
+.stretch {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+}
+.stretch[data-settling] {
+  transition:
+    left 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
+    top 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
+    width 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
+    height 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+/* The corner under the pointer. The real one waits in the grid, at the card's place. */
+.stretch::after {
+  content: '';
+  position: absolute;
+  right: 9px;
+  bottom: 9px;
+  width: 11px;
+  height: 11px;
+  border-right: 3px solid var(--ml-color-text-primary);
+  border-bottom: 3px solid var(--ml-color-text-primary);
+  border-radius: 0 0 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .stretch[data-settling] {
+    transition: none;
+  }
+}
+
+.card {
+  position: relative;
+  height: 100%;
+  min-width: 0;
+  border-radius: 24px;
+}
+/* Held by the keyboard, or being resized by its corner. */
+.card[data-busy] {
+  outline: 2px solid var(--ml-color-text-primary);
+  outline-offset: 2px;
+}
+/* Home's cards are warm paper on the sky, a step off the painted canvas (DR-011). */
+:global([data-page='home']) .cardInner {
+  background: var(--ml-color-surface-elevated, var(--wg-card));
+}
+.cardInner {
+  --card-glow-color: var(--wg-accent, var(--card-accent, #71717a));
+  box-sizing: border-box;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: calc(8px * var(--ws-scale, 1));
+  padding: calc(15px * var(--ws-scale, 1)) calc(18px * var(--ws-scale, 1));
+  border-radius: calc(24px * var(--ws-scale, 1));
+  border: 1px solid
+    color-mix(in oklab, var(--card-glow-color) 10%, var(--wg-line, var(--ml-color-border-subtle)));
+  background: var(--wg-card, var(--ml-color-surface-card, #ffffff));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 2px 10px -4px color-mix(in oklab, var(--card-glow-color) 8%, transparent),
+    0 1px 2px rgba(9, 9, 11, 0.04);
+  overflow: hidden;
+  container-type: inline-size;
+  transition:
+    box-shadow 0.22s ease,
+    border-color 0.22s ease;
+}
+:global([data-ml-scene='evening']) .cardInner {
+  border-color: color-mix(
+    in oklab,
+    var(--card-glow-color) 36%,
+    var(--wg-line, rgba(255, 255, 255, 0.09))
+  );
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--card-glow-color) 18%, rgba(255, 255, 255, 0.06)),
+    0 0 26px -4px color-mix(in oklab, var(--card-glow-color) 26%, transparent),
+    0 12px 32px -8px rgba(0, 0, 0, 0.52);
+}
+@media (hover: hover) {
+  .card:not([data-arranging]):hover .cardInner {
+    border-color: color-mix(
+      in oklab,
+      var(--card-glow-color) 24%,
+      var(--wg-line-2, var(--ml-color-border-strong))
+    );
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.85),
+      0 6px 18px -6px color-mix(in oklab, var(--card-glow-color) 12%, transparent),
+      0 2px 6px rgba(9, 9, 11, 0.06);
+  }
+  :global([data-ml-scene='evening']) .card:not([data-arranging]):hover .cardInner {
+    border-color: color-mix(
+      in oklab,
+      var(--card-glow-color) 56%,
+      var(--wg-line-2, rgba(255, 255, 255, 0.17))
+    );
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklab, var(--card-glow-color) 26%, rgba(255, 255, 255, 0.08)),
+      0 0 32px -2px color-mix(in oklab, var(--card-glow-color) 36%, transparent),
+      0 16px 38px -8px rgba(0, 0, 0, 0.6);
+  }
+}
+.header {
+  display: flex;
+  align-items: center;
+  gap: calc(0.4rem * var(--ws-scale, 1));
+  min-height: calc(28px * var(--ws-scale, 1));
+}
+/* On a phone index.css sets every h2 to this variable, so the title names its own size. */
+.title {
+  --adaptive-font-heading: calc(15.5px * var(--ws-scale, 1));
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-size: calc(15.5px * var(--ws-scale, 1));
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ml-color-text-primary);
+}
+/* The title is the handle a card is moved by. */
+.handle {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  border-radius: 9px;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.handle:focus-visible,
+.openButton:focus-visible,
+.popupControl:focus-visible {
+  outline: 2px solid var(--ml-color-text-primary);
+  outline-offset: 3px;
+}
+/*
+ * In Arrange mode the whole card is the handle: a press anywhere on it picks it up, and
+ * what is inside the card rests until Done, so a press never lands on a link in a face.
+ * Touch holds a card to pick it up, so a swipe across the cards still scrolls the page.
+ */
+.card[data-arranging] {
+  cursor: grab;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.card[data-arranging] .handle {
+  touch-action: none;
+}
+.card[data-arranging] .body {
+  pointer-events: none;
+}
+/* The tile carries the page's v8 soft tint and deep accent ink. */
+.tile {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: calc(28px * var(--ws-scale, 1));
+  height: calc(28px * var(--ws-scale, 1));
+  border-radius: calc(9px * var(--ws-scale, 1));
+  background: var(--wg-accent-soft, var(--card-tint));
+  color: var(--wg-accent-deep, var(--ml-color-text-primary));
+}
+/* Home keeps the page color on the tile and draws it smaller than the other workspaces. */
+:global([data-page='home']) .tile {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+}
+:global([data-page='home']) .tile :global(svg) {
+  width: 11px;
+  height: 11px;
+}
+:global([data-page='home']) .handle {
+  gap: 6px;
+}
+.pin {
+  display: none;
+  color: var(--wg-soft, var(--ml-color-text-muted));
+}
+.card[data-arranging] .pin {
+  display: inline-flex;
+}
+.name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  overflow: hidden;
+  color: var(--ml-color-text-primary);
+}
+/* Could not load, or nothing recorded: one sentence and the one door. */
+.notice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: auto 0;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--ml-color-text-muted);
+}
+.notice p {
+  margin: 0;
+}
+.viewOnly {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+/* A card that opens a pop-up reads as a door; its controls keep their own cursors. */
+.card[data-opens] {
+  cursor: pointer;
+}
+/* The card's Open arrow, and the pop-up's own Back and Close: quiet ink, a plate on hover. */
+.openButton,
+.popupControl {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: calc(26px * var(--ws-scale, 1));
+  height: calc(26px * var(--ws-scale, 1));
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: calc(8px * var(--ws-scale, 1));
+  background: transparent;
+  color: var(--ml-color-text-muted);
+  cursor: pointer;
+}
+.popupControl {
+  width: 32px;
+  height: 32px;
+}
+.openButton:hover,
+.openButton:focus-visible {
+  border-color: var(--ml-color-border-strong);
+  background: var(--ml-color-bg-elevated);
+  color: var(--ml-color-text-primary);
+}
+/* The pop-up is the top tier, so its hover plate lifts a step rather than sinking to elevated. */
+.popupControl:hover,
+.popupControl:focus-visible {
+  border-color: var(--ml-color-border-strong);
+  background: var(--ml-color-surface-muted);
+  color: var(--ml-color-text-primary);
+}
+
+/* The card page: one line about where the layout is kept, above the grid. */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+/* One quiet sentence: the page's notice, or where a pop-up's numbers come from. */
+.note {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--ml-color-text-muted);
+}
+
+/*
+ * The pop-up's plate: the theme contract's overlay tier, the top of the elevation ladder,
+ * so the pop-up follows the morning and evening scenes (DR-002). Modal's own card is white
+ * in both scenes; this plate covers it edge to edge. Its ink is the contract's text ink,
+ * which is measured against this tier and clears it in both scenes (DR-001).
+ */
+.popup {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  max-height: calc(100vh - 48px);
+  overflow: hidden;
+  border: 1px solid var(--ml-glass-overlay-border);
+  border-radius: 28px;
+  background: var(--ml-glass-overlay-bg-solid);
+  color: var(--ml-color-text-primary);
+}
+.popupActionStrip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.popupActionGroup {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: auto;
+}
+.popupScrollBody {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+/*
+ * The card's name in ink beside its tile, which carries the page's colour, as on the card.
+ * The ink is named here, not inherited: a global rule paints every heading in
+ * `--text-secondary`, a mid grey that reads 1.8:1 on the evening plate.
+ */
+.popupTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+  color: var(--ml-color-text-primary);
+}
+/* The card's face at full size, above the body: one large card's worth of height. */
+.popupPicture {
+  height: 358px;
+  margin-bottom: 1rem;
+}
+
+/*
+ * The corner is how a card is resized (spec.md, "The grid"). Drag it and the card snaps
+ * to whole cells. In Arrange mode a press on it, with the keyboard or without a drag,
+ * steps the card to its next size. It shows in Arrange mode, under a mouse and while it
+ * is dragged, and it sits over the card, so showing it moves nothing. It is hidden
+ * outright at rest, so it is in nobody's way: a control that only appeared while focus
+ * was on its card would vanish at the moment focus tried to land on it.
+ */
+.corner {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px 0 24px;
+  background: transparent;
+  cursor: nwse-resize;
+  touch-action: none;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 150ms ease-out;
+}
+.card[data-arranging] .corner,
+.card[data-busy='resizing'] .corner {
+  visibility: visible;
+  opacity: 1;
+}
+@media (hover: hover) {
+  .card:hover .corner {
+    visibility: visible;
+    opacity: 1;
+  }
+}
+/* Arrange mode is where cards are resized, so the corner is a full 44px target there. */
+.card[data-arranging] .corner {
+  width: 44px;
+  height: 44px;
+}
+.corner::before {
+  content: '';
+  position: absolute;
+  right: 9px;
+  bottom: 9px;
+  width: 11px;
+  height: 11px;
+  border-right: 3px solid var(--ml-color-text-muted);
+  border-bottom: 3px solid var(--ml-color-text-muted);
+  border-radius: 0 0 6px;
+}
+.card[data-arranging] .corner::before {
+  border-color: var(--ml-color-text-primary);
+}
+/* The remove control, drawn in Arrange mode only, at the end of the title row. */
+.removeButton {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--ml-color-border-strong);
+  border-radius: 8px;
+  background: var(--ml-color-bg-elevated);
+  color: var(--ml-color-text-primary);
+  cursor: pointer;
+}
+.removeButton::after {
+  content: '';
+  position: absolute;
+  inset: -9px;
+}
+.removeButton:focus-visible,
+.galleryTile:focus-visible {
+  outline: 2px solid var(--ml-color-text-primary);
+  outline-offset: 3px;
+}
+/* The corner's ring sits inside the card, so the card's own edge does not cut it. */
+.corner:focus-visible {
+  outline: 2px solid var(--ml-color-text-primary);
+  outline-offset: -4px;
+}
+/*
+ * In Arrange mode every card reads as movable: a dashed edge, and a small wobble that
+ * keeps going until Done. A card turns less the wider it is (--card-cols, set by the
+ * frame), so its far edge travels about as far as a small card's, and neighbours are out
+ * of step so the page does not sway as one sheet. The card being moved or resized, its
+ * place on the grid and the copy under the pointer all hold still.
+ */
+.card[data-arranging] .cardInner {
+  --wig: calc(0.6deg / var(--card-cols, 1));
+  border-style: dashed;
+  border-color: var(--wg-line-2, var(--ml-color-border-strong));
+  animation: wg-card-wig 0.22s ease-in-out infinite alternate;
+}
+.cell:nth-child(2n) .card[data-arranging] .cardInner {
+  animation-duration: 0.26s;
+  animation-delay: -0.11s;
+}
+.cell:nth-child(3n) .card[data-arranging] .cardInner {
+  animation-duration: 0.19s;
+  animation-delay: -0.06s;
+}
+.card[data-arranging][data-busy] .cardInner,
+.cell[data-ghost] .card[data-arranging] .cardInner,
+.lifted .card[data-arranging] .cardInner,
+.stretch .card[data-arranging] .cardInner {
+  animation: none;
+}
+@keyframes wg-card-wig {
+  from {
+    transform: rotate(calc(var(--wig) * -1));
+  }
+  to {
+    transform: rotate(var(--wig));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card[data-arranging] .cardInner {
+    animation: none;
+  }
+}
+
+/* The arrange bar above the grid: one sentence while arranging, and the doors. */
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem 0.75rem;
+}
+.bar .note {
+  flex: 1;
+  min-width: 12rem;
+}
+
+/* The gallery sheet: a heading row, then tiles in one row that scrolls sideways. */
+.gallery {
+  padding: 1rem 1.25rem 0.75rem;
+  color: var(--ml-color-text-primary);
+}
+.galleryHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.galleryTitle {
+  margin: 0 0 0.25rem;
+}
+.galleryTiles {
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  padding: 2px 2px 8px;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.galleryTile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 200px;
+  min-height: 96px;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--ml-color-border-subtle);
+  border-left: 3px solid var(--card-accent);
+  border-radius: 16px;
+  background: var(--ml-color-bg-elevated);
+  color: var(--ml-color-text-primary);
+  font: inherit;
+  text-align: left;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.galleryTile:hover {
+  border-color: var(--ml-color-border-strong);
+  border-left-color: var(--card-accent);
+}
+.galleryTile .name {
+  flex: 1;
+  font-size: 1rem;
+}
+.galleryPlus {
+  flex: none;
+  color: var(--ml-color-text-muted);
+}
+.galleryMeta {
+  margin: 0;
+}
+/*
+ * A widget Phil staged that nobody has approved yet (PendingWidgetGhost): a dashed card at
+ * the size the real card will take, in the place it will land. No hover state, no
+ * transition and no transform, so nothing about it changes under the pointer and the
+ * cards around it never reflow.
+ */
+.pendingGhost {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  height: 100%;
+  min-width: 0;
+  padding: 16px 18px;
+  border: 1.5px dashed var(--wg-line-2, var(--ml-color-border-strong));
+  border-radius: 24px;
+  background: color-mix(
+    in srgb,
+    var(--wg-card, var(--ml-color-surface-card, #ffffff)) 55%,
+    transparent
+  );
+  overflow: hidden;
+  cursor: default;
+  transition: none;
+}
+.pendingGhostTitle {
+  overflow: hidden;
+  font-family: var(--wg-display, 'Fraunces', Georgia, 'Times New Roman', serif);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--wg-ink, var(--ml-color-text-primary));
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pendingGhostLine {
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--wg-muted, var(--ml-color-text-muted));
+}

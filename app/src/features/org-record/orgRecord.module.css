@@ -1,0 +1,407 @@
+/**
+ * Org Record surface. Scene tokens stay in CSS so design:gate does not count
+ * new TSX hue literals. Morning / evening mirrors Home's Today briefing.
+ */
+
+.root {
+  position: relative;
+  height: 100%;
+  overflow-y: auto;
+  padding: 2.5rem 2rem 13rem;
+  font-family: 'Manrope', sans-serif;
+  color: var(--or-ink);
+  background: var(--or-sky);
+  background-attachment: local;
+}
+
+.column {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.root[data-or-scene='morning'] {
+  --or-ink: #1c1913;
+  --or-display: #1c1913;
+  --or-muted: #7a7159;
+  --or-gold: #b8860b;
+  --or-gold-ink: #fdfaf2;
+  --or-gold-soft: rgba(184, 134, 11, 0.12);
+  --or-hairline: rgba(146, 112, 44, 0.2);
+  --or-glass: rgba(255, 252, 244, 0.88);
+  --or-glass-border: rgba(146, 112, 44, 0.2);
+  --or-banner-bg: #fcf8ee;
+  --or-pill-bg: rgba(146, 112, 44, 0.09);
+  --or-green-ink: #1f5430;
+  --or-green-bg: rgba(46, 111, 64, 0.11);
+  --or-green-border: rgba(46, 111, 64, 0.26);
+  --or-bar-programs: #2e6f40;
+  --or-bar-management: #c8b99a;
+  --or-bar-fundraising: #94a3b8;
+  --or-sky:
+    radial-gradient(110% 80% at 76% -18%, rgba(224, 178, 84, 0.28) 0%, rgba(224, 178, 84, 0) 58%),
+    linear-gradient(180deg, #fdf8ec 0%, #faf6ea 52%, #f4ecd8 100%);
+}
+
+.root[data-or-scene='evening'] {
+  --or-ink: #f4f0e4;
+  --or-display: #ffffff;
+  --or-muted: #a89f8c;
+  --or-gold: #ecd393;
+  --or-gold-ink: #14110b;
+  --or-gold-soft: rgba(236, 211, 147, 0.14);
+  --or-hairline: rgba(236, 211, 147, 0.16);
+  --or-glass: rgba(34, 29, 19, 0.72);
+  --or-glass-border: rgba(236, 211, 147, 0.18);
+  --or-banner-bg: rgba(42, 35, 22, 0.85);
+  --or-pill-bg: rgba(236, 211, 147, 0.1);
+  --or-green-ink: #86efac;
+  --or-green-bg: rgba(46, 111, 64, 0.25);
+  --or-green-border: rgba(134, 239, 172, 0.3);
+  --or-bar-programs: #2e6f40;
+  --or-bar-management: #c8b99a;
+  --or-bar-fundraising: #94a3b8;
+  --or-sky:
+    radial-gradient(120% 90% at 82% 112%, rgba(226, 170, 72, 0.3) 0%, rgba(226, 170, 72, 0) 56%),
+    linear-gradient(180deg, #0f0d07 0%, #14110b 46%, #1c160c 100%);
+}
+
+.headerRow,
+.sectionHeader,
+.cardHeaderRow,
+.grantFooterRow,
+.footerActionsRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.headerCopy,
+.cardTop,
+.programList,
+.grantList,
+.barSection,
+.inlineForm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.programList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.eyebrow,
+.sectionLabel,
+.statLabel {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--or-muted);
+  margin: 0;
+}
+
+.greeting {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(1.9rem, 3.4vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--or-display);
+  margin: 0;
+}
+
+.subtitleLine,
+.philsReadSubtext,
+.sectionMeta,
+.cardSubtitle,
+.programDesc,
+.grantMeta {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--or-muted);
+  margin: 0;
+}
+
+.connectBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.62rem 1.05rem;
+  border-radius: 999px;
+  border: 1px solid var(--or-glass-border);
+  background: var(--or-ink);
+  color: var(--or-gold-ink);
+  font-size: 0.84rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.philsReadCard {
+  padding: 1.1rem 1.35rem;
+  border-radius: 16px;
+  border: 1px solid var(--or-glass-border);
+  border-left: 3px solid var(--or-gold);
+  background: var(--or-banner-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.philsReadBadge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--or-gold);
+  margin: 0;
+}
+
+.philsReadHeadline,
+.cardTitle,
+.statValue {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.18rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--or-display);
+  margin: 0;
+}
+
+.threeColGrid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (min-width: 1024px) {
+  .threeColGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.columnCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.2rem;
+  border-radius: 18px;
+  border: 1px solid var(--or-glass-border);
+  background: var(--or-glass);
+}
+
+.programItem,
+.statBox,
+.barSection,
+.grantCard,
+.inlineForm {
+  padding: 0.7rem 0.8rem;
+  border-radius: 12px;
+  border: 1px solid var(--or-hairline);
+  background: var(--or-pill-bg);
+}
+
+.programItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.programIndex {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--or-gold-soft);
+  color: var(--or-gold);
+  font-size: 0.74rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.programTitle,
+.grantFunder {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--or-display);
+  margin: 0 0 0.15rem;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.statSub,
+.centsCallout {
+  font-size: 0.78rem;
+  color: var(--or-green-ink);
+  font-weight: 700;
+  margin: 0;
+}
+
+.barTrack {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  display: flex;
+  gap: 2px;
+}
+
+.barPrograms {
+  height: 100%;
+  background: var(--or-bar-programs);
+}
+
+.barManagement {
+  height: 100%;
+  background: var(--or-bar-management);
+}
+
+.barFundraising {
+  height: 100%;
+  background: var(--or-bar-fundraising);
+}
+
+.barLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  font-size: 0.74rem;
+  color: var(--or-ink);
+  font-weight: 600;
+}
+
+.liveCallout,
+.fitPill {
+  border-radius: 10px;
+  border: 1px solid var(--or-green-border);
+  background: var(--or-green-bg);
+  color: var(--or-green-ink);
+  font-size: 0.76rem;
+  font-weight: 650;
+  padding: 0.45rem 0.65rem;
+  margin: 0;
+}
+
+.fitPill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.18rem 0.55rem;
+  font-size: 0.72rem;
+}
+
+.startWritingBtn {
+  border: none;
+  background: transparent;
+  color: var(--or-gold);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0.15rem 0.25rem;
+}
+
+.provenancePill,
+.inlineActionBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  align-self: flex-start;
+  padding: 0.26rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--or-hairline);
+  background: var(--or-pill-bg);
+  color: var(--or-muted);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.inlineInput {
+  padding: 0.4rem 0.55rem;
+  border-radius: 8px;
+  border: 1px solid var(--or-glass-border);
+  background: var(--or-glass);
+  color: var(--or-ink);
+  font-size: 0.8rem;
+}
+
+.lede {
+  font-size: 1.02rem;
+  line-height: 1.55;
+  color: var(--or-ink);
+  margin: 0 0 1.6rem;
+  max-width: 62ch;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+}
+
+.card,
+.cardCta {
+  text-align: left;
+  padding: 1.15rem 1.25rem;
+  border-radius: 18px;
+  border: 1px solid var(--or-glass-border);
+  background: var(--or-glass);
+  font: inherit;
+  color: inherit;
+}
+
+.cardCta {
+  cursor: pointer;
+}
+
+.ico {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 0.7rem;
+  color: #fff;
+}
+
+.label {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 0.72rem;
+  font-weight: 550;
+  color: var(--or-muted);
+  margin: 0 0 0.35rem;
+}
+
+.value {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0 0 0.25rem;
+}
+
+.source {
+  font-size: 0.76rem;
+  color: var(--or-muted);
+  margin: 0;
+}
+
+.cta {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--or-gold);
+  margin: 0.45rem 0 0;
+}

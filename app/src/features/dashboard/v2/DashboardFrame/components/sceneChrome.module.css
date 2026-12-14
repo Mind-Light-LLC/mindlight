@@ -1,0 +1,1078 @@
+/**
+ * Scene shell chrome: ambient sky, slim icon rail, identity pill, and the
+ * stencil plate every non-Home tab sits on. Palettes key off the frame root's
+ * `data-ml-scene` attribute (set by the clock in DashboardFrame).
+ */
+
+.frameRoot {
+  --scn-ink: #09090b;
+  --scn-muted: #52525b;
+  --scn-gold: #27272a;
+  --scn-gold-ink: #fafafa;
+  --scn-gold-soft: rgba(24, 24, 27, 0.08);
+  --scn-glass: rgba(255, 255, 255, 0.84);
+  --scn-border: rgba(24, 24, 27, 0.1);
+  --scn-shadow: 0 14px 40px rgba(9, 9, 11, 0.12);
+  --scn-plate: #ffffff;
+}
+
+.frameRoot[data-ml-scene='evening'] {
+  --scn-ink: #fafafa;
+  --scn-muted: #a1a1aa;
+  --scn-gold: #f4f4f5;
+  --scn-gold-ink: #09090b;
+  --scn-gold-soft: rgba(255, 255, 255, 0.09);
+  --scn-glass: rgba(20, 20, 24, 0.8);
+  --scn-border: rgba(255, 255, 255, 0.12);
+  --scn-shadow: 0 18px 54px rgba(0, 0, 0, 0.52);
+  --scn-plate: #1f1f24;
+}
+
+/* ---------- Ambient sky ---------- */
+
+.sky {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.skyMorning,
+.skyEvening {
+  position: absolute;
+  inset: 0;
+  transition: opacity 1.2s ease;
+}
+
+.skyMorning {
+  background:
+    radial-gradient(95% 65% at 50% -14%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(180deg, #f5f5f7 0%, #f1f2f5 52%, #ebecef 100%);
+}
+
+.skyEvening {
+  background:
+    radial-gradient(
+      100% 70% at 50% -16%,
+      rgba(255, 255, 255, 0.035) 0%,
+      rgba(255, 255, 255, 0) 58%
+    ),
+    linear-gradient(180deg, #16161a 0%, #18181c 50%, #1b1b20 100%);
+}
+
+.frameRoot[data-ml-scene='morning'] .skyEvening {
+  opacity: 0;
+}
+
+.frameRoot[data-ml-scene='evening'] .skyMorning {
+  opacity: 0;
+}
+
+/* ---------- Icon rail ---------- */
+
+/* The dock is the rail's LAYOUT column and it expands with the rail, so opening
+   the nav narrows the workspace instead of covering it.
+ *
+ * This used to be a fixed 76px column with the nav floating over the content on
+ * hover. That looked smoother and was wrong: at 216px the open rail sat on top of
+ * the workspace, so a page's leading text, its left-edge controls, and anything
+ * else under that 140px strip were unreachable until you moved the pointer away.
+ * Work must stay reachable while the nav is open.
+ *
+ * :hover on the dock is enough and needs no :has() fallback, because an element
+ * matches :hover while any DESCENDANT is hovered. The rail overflows the dock's
+ * own box, and pointing at the overflowing part still keeps this rule matched. */
+.railDock {
+  flex: 0 0 76px;
+  width: 76px;
+  height: 100%;
+  position: relative;
+  z-index: 30;
+  transition:
+    flex-basis 0.34s cubic-bezier(0.32, 0.72, 0, 1),
+    width 0.34s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Same width and easing as `.rail` below, so the column and the panel move as one
+   piece. If these two ever drift apart the content jumps ahead of or behind the
+   nav edge, which is worse than either state on its own. */
+.railDock:hover,
+.railDock:has(:focus-visible),
+.railDock:has(.railAccount [aria-expanded='true']) {
+  flex-basis: 216px;
+  width: 216px;
+}
+
+.rail {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 76px;
+  padding: 18px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: visible;
+  background: var(--scn-glass);
+  border-right: 1px solid var(--scn-border);
+  box-shadow: none;
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  backdrop-filter: blur(20px) saturate(1.3);
+  transition:
+    width 0.34s cubic-bezier(0.32, 0.72, 0, 1),
+    box-shadow 0.34s ease,
+    background-color 1s ease,
+    border-color 1s ease;
+}
+
+.rail:hover,
+.rail:has(.railAccount [aria-expanded='true']) {
+  width: 216px;
+  box-shadow: var(--scn-shadow);
+}
+
+/* Keyboard focus only: a clicked pill keeps plain :focus long after the pointer
+   leaves, which pinned the rail open. Kept separate from the :hover rule so a
+   browser without :has() drops only this selector, not hover expansion. */
+.rail:has(:focus-visible) {
+  width: 216px;
+  box-shadow: var(--scn-shadow);
+}
+
+.orgMark {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  margin: 0 4px 16px;
+  border-radius: 11px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid var(--scn-border);
+  /* Fixed dark ink: the tile stays white in the evening scene, where
+     var(--scn-ink) flips near-white and would vanish on it. */
+  color: #1c1913;
+  display: grid;
+  place-items: center;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.orgMarkImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 3px;
+  display: block;
+}
+
+.railItem {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 10px 13px;
+  border-radius: 12px;
+  border: none;
+  background: none;
+  width: 100%;
+  overflow: hidden;
+  text-align: left;
+  color: var(--scn-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: 'Manrope', sans-serif;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.railItem svg {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.railItem span {
+  font-size: 13.5px;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.22s ease 0.06s;
+}
+
+.rail:hover .railItem span,
+.rail:has(.railAccount [aria-expanded='true']) .railItem span {
+  opacity: 1;
+}
+
+.rail:has(:focus-visible) .railItem span {
+  opacity: 1;
+}
+
+.railItem:hover {
+  color: var(--scn-ink);
+  background: var(--scn-gold-soft);
+}
+
+.railItem[aria-current='page'] {
+  color: var(--scn-gold);
+  background: var(--scn-gold-soft);
+}
+
+.railItem[draggable='true'] {
+  cursor: grab;
+  user-select: none;
+}
+
+.railItem[data-dragging='true'] {
+  cursor: grabbing;
+  opacity: 0.68;
+  background: var(--scn-gold-soft);
+  box-shadow: 0 4px 12px rgba(97, 74, 32, 0.16);
+}
+
+.railItem[data-drag-over='true'] {
+  outline: 1.5px dashed var(--scn-gold);
+  outline-offset: -2px;
+  background: var(--scn-gold-soft);
+}
+
+.railBadge {
+  margin-left: auto;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--scn-gold);
+  color: var(--scn-gold-ink);
+}
+
+.railDivider {
+  flex: 0 0 1px;
+  height: 1px;
+  margin: 10px 12px;
+  background: var(--scn-border);
+}
+
+.railSpacer {
+  flex: 1;
+}
+
+/* ---------- Corner cluster foot: the avatar ---------- */
+
+/* The account menu's trigger, last in the corner cluster. UserMenu draws the
+   40px circle itself; this box only gives it the rail item's inset so it lines
+   up with the icons above, and keeps the flyout panel's anchor. */
+.railAccount {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  position: relative;
+  padding: 6px 4px 0;
+}
+
+.railAccount [data-rail-account-label] {
+  opacity: 0;
+  transition: opacity 0.22s ease 0.06s;
+}
+
+.rail:hover .railAccount [data-rail-account-label],
+.rail:has(:focus-visible) .railAccount [data-rail-account-label],
+.rail:has(.railAccount [aria-expanded='true']) .railAccount [data-rail-account-label] {
+  opacity: 1;
+}
+
+/* ---------- Phone bar (below the tablet floor) ---------- */
+
+/* Hidden from the tablet floor up; the media query at the end turns it on. */
+.phoneBar {
+  display: none;
+}
+
+.phoneBar [data-rail-account-wrap] {
+  width: 40px;
+  flex: 0 0 40px;
+}
+
+.phoneBar [data-rail-account-label] {
+  display: none;
+}
+
+.phoneBarButton {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border-radius: 11px;
+  border: 1px solid var(--scn-border);
+  background: var(--scn-plate);
+  color: #1c1913;
+  cursor: pointer;
+}
+
+.phoneBarButton .railBadge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  margin: 0;
+}
+
+.phoneBarName {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--scn-muted);
+}
+
+.phoneScrim {
+  display: none;
+}
+
+/* ---------- Scene toggle (mounted by Settings since the reshape) ---------- */
+
+.sceneToggle {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--scn-glass);
+  border: 1px solid var(--scn-border);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  backdrop-filter: blur(18px) saturate(1.3);
+  transition:
+    background-color 1s ease,
+    border-color 1s ease;
+}
+
+.sceneToggleBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 9px;
+  border: none;
+  border-radius: 999px;
+  background: none;
+  cursor: pointer;
+  color: var(--scn-muted);
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.sceneToggleBtn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.sceneToggleBtn[aria-pressed='true'] {
+  background: var(--scn-gold);
+  color: var(--scn-gold-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rail,
+  .railDock,
+  .railItem span,
+  .skyMorning,
+  .skyEvening {
+    transition-duration: 0.01ms;
+  }
+}
+
+/* Touch fallback (C9). The rail opens on :hover, which a finger never does,
+   so on a device without hover a tap on any rail item (which focuses it)
+   opens the labels the same way, and they close when focus leaves the dock. */
+@media (hover: none) {
+  .railDock:focus-within,
+  .rail:focus-within {
+    width: 216px;
+  }
+  .rail:focus-within .railItem span {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Phone width: the rail folds behind a menu button (C9) ---------- */
+
+/* Below the tablet floor the 76px column would take a fifth of the screen, so
+   the dock gives its width back, a fixed top bar carries the org name, Chats
+   and the avatar, and the full rail opens as a drawer over a scrim. */
+@media (max-width: 767px) {
+  .railDock,
+  .railDock:hover,
+  .railDock:has(:focus-visible) {
+    flex-basis: 0;
+    width: 0;
+  }
+
+  .phoneBar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 45;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    background: var(--scn-glass);
+    border-bottom: 1px solid var(--scn-border);
+    -webkit-backdrop-filter: blur(20px) saturate(1.3);
+    backdrop-filter: blur(20px) saturate(1.3);
+  }
+
+  .main {
+    padding-top: 64px;
+  }
+
+  .rail,
+  .rail:hover,
+  .rail:has(:focus-visible) {
+    position: fixed;
+    top: 64px;
+    width: 216px;
+    transform: translateX(-100%);
+    box-shadow: none;
+    transition: transform 0.28s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  .rail .railItem span {
+    opacity: 1;
+  }
+
+  .railDock[data-phone-open='true'] .rail {
+    transform: none;
+    box-shadow: var(--scn-shadow);
+    z-index: 50;
+  }
+
+  .railDock[data-phone-open='true'] .phoneScrim {
+    display: block;
+    position: fixed;
+    inset: 64px 0 0 0;
+    z-index: 40;
+    border: 0;
+    padding: 0;
+    background: rgba(28, 25, 19, 0.3);
+    cursor: pointer;
+  }
+
+  /* The drawer already shows the avatar in the top bar. */
+  .rail .railAccount {
+    display: none;
+  }
+}
+
+/* ---------- Connected tools rail section ---------- */
+
+.connectedBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.connectedSection {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 10px 4px;
+}
+
+.connectedHeading {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--scn-muted);
+  opacity: 0;
+  white-space: nowrap;
+  transition: opacity 0.22s ease 0.06s;
+}
+
+.rail:hover .connectedHeading,
+.rail:has(:focus-visible) .connectedHeading,
+.rail:has(.railAccount [aria-expanded='true']) .connectedHeading {
+  opacity: 1;
+}
+
+.connectedList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.connectedRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 3px 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--scn-ink);
+}
+
+.connectedDot {
+  color: #2e6f40;
+  font-size: 10px;
+  line-height: 1;
+  flex: 0 0 14px;
+  text-align: center;
+}
+
+.connectedName {
+  opacity: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity 0.22s ease 0.06s;
+}
+
+.rail:hover .connectedName,
+.rail:has(:focus-visible) .connectedName,
+.rail:has(.railAccount [aria-expanded='true']) .connectedName {
+  opacity: 1;
+}
+
+.connectToolsBtn {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 8px 13px;
+  border-radius: 12px;
+  border: none;
+  background: none;
+  width: 100%;
+  overflow: hidden;
+  text-align: left;
+  color: var(--scn-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: 'Manrope', sans-serif;
+}
+
+.connectToolsBtn:hover {
+  color: var(--scn-ink);
+  background: var(--scn-gold-soft);
+}
+
+.connectToolsPlus {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.connectToolsLabel {
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.22s ease 0.06s;
+}
+
+.rail:hover .connectToolsLabel,
+.rail:has(:focus-visible) .connectToolsLabel,
+.rail:has(.railAccount [aria-expanded='true']) .connectToolsLabel {
+  opacity: 1;
+}
+
+/* ---------- v8 shell: light gray morning navbar / dark evening navbar + neutral gray workspace ---------- */
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='morning'] {
+  background: #f2f3f5;
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='evening'] {
+  background: #17171b;
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='morning'] .skyMorning {
+  background:
+    radial-gradient(95% 65% at 50% -14%, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(180deg, #f5f5f7 0%, #f1f2f5 52%, #ebecef 100%);
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='morning'] [data-scene-native='true'] {
+  --ml-elev-0: #f2f3f5;
+  --ml-elev-1: #ffffff;
+  --ml-elev-2: #f8f9fa;
+  --ml-elev-3: #ffffff;
+  --ml-color-bg-app: transparent;
+  --ml-color-bg-surface: #ffffff;
+  --ml-color-bg-elevated: #f8f9fa;
+  --ml-color-surface-card: #ffffff;
+  --ml-color-surface-muted: #f4f4f5;
+  --ml-color-surface-elevated: #ffffff;
+  --ml-color-bg-muted: rgba(24, 24, 27, 0.05);
+  --ml-color-border-subtle: rgba(24, 24, 27, 0.09);
+  --ml-color-border-strong: rgba(24, 24, 27, 0.16);
+  --ml-color-text-primary: #09090b;
+  --ml-color-text-muted: #52525b;
+  --ml-glass-chrome-bg: rgba(255, 255, 255, 0.86);
+  --ml-glass-chrome-border: rgba(24, 24, 27, 0.1);
+  --ml-glass-overlay-bg: rgba(255, 255, 255, 0.94);
+  --ml-glass-overlay-bg-solid: #ffffff;
+  --ml-glass-overlay-border: rgba(24, 24, 27, 0.12);
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='evening'] [data-scene-native='true'] {
+  --ml-elev-0: #17171b;
+  --ml-elev-1: #222228;
+  --ml-elev-2: #2c2c34;
+  --ml-elev-3: #383842;
+  --ml-color-bg-app: transparent;
+  --ml-color-bg-surface: var(--ml-elev-1);
+  --ml-color-bg-elevated: var(--ml-elev-2);
+  --ml-color-surface-card: rgba(34, 34, 41, 0.92);
+  --ml-color-surface-muted: rgba(255, 255, 255, 0.05);
+  --ml-color-surface-elevated: var(--ml-elev-2);
+  --ml-color-bg-muted: rgba(255, 255, 255, 0.06);
+  --ml-color-border-subtle: rgba(255, 255, 255, 0.09);
+  --ml-color-border-strong: rgba(255, 255, 255, 0.16);
+  --ml-color-text-primary: #ffffff;
+  --ml-color-text-muted: #d4d4d8;
+  --ml-glass-chrome-bg: rgba(34, 34, 41, 0.82);
+  --ml-glass-chrome-border: rgba(255, 255, 255, 0.11);
+  --ml-glass-overlay-bg: rgba(26, 26, 32, 0.92);
+  --ml-glass-overlay-bg-solid: #202027;
+  --ml-glass-overlay-border: rgba(255, 255, 255, 0.15);
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='morning'] :global(#scene-rail-phone-nav) {
+  --v8r-bg: #ebedf0;
+  --v8r-card: #ffffff;
+  --v8r-glass: rgba(255, 255, 255, 0.95);
+  --v8r-well: rgba(24, 24, 27, 0.06);
+  --v8r-ink: #09090b;
+  --v8r-muted: #3f3f46;
+  --v8r-soft: #52525b;
+  --v8r-line: rgba(24, 24, 27, 0.1);
+  --v8r-line-2: rgba(24, 24, 27, 0.18);
+  --v8r-gold: #18181b;
+  --v8r-gold-fill: #52525b;
+  --v8r-shadow: 0 18px 44px rgba(9, 9, 11, 0.12);
+  --scn-ink: #09090b;
+  --scn-muted: #52525b;
+  --scn-gold: #18181b;
+  --scn-gold-ink: #fafafa;
+  --scn-gold-soft: rgba(24, 24, 27, 0.08);
+  color-scheme: light;
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='evening'] :global(#scene-rail-phone-nav) {
+  --v8r-bg: #141418;
+  --v8r-card: #1c1c22;
+  --v8r-glass: rgba(20, 20, 24, 0.96);
+  --v8r-well: rgba(255, 255, 255, 0.07);
+  --v8r-ink: #ffffff;
+  --v8r-muted: #e4e4e7;
+  --v8r-soft: #a1a1aa;
+  --v8r-line: rgba(255, 255, 255, 0.09);
+  --v8r-line-2: rgba(255, 255, 255, 0.16);
+  --v8r-gold: #ffffff;
+  --v8r-gold-fill: #a1a1aa;
+  --v8r-shadow: 0 22px 54px rgba(0, 0, 0, 0.62);
+  --scn-ink: #ffffff;
+  --scn-muted: #a1a1aa;
+  --scn-gold: #ffffff;
+  --scn-gold-ink: #09090b;
+  --scn-gold-soft: rgba(255, 255, 255, 0.09);
+  color-scheme: dark;
+}
+
+.frameRoot[data-v8-shell='true'] :global(#scene-rail-phone-nav) [data-user-menu-root='true'] {
+  --ml-color-text-primary: #09090b;
+  --ml-color-text-muted: #52525b;
+  color-scheme: light;
+}
+
+.frameRoot[data-v8-shell='true']
+  :global(#scene-rail-phone-nav)
+  > div:first-child
+  > span:first-child {
+  background: #ffffff;
+  color: #18181b;
+  border: 1px solid var(--v8r-line);
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='morning']
+  :global(#scene-rail-phone-nav)
+  [data-cw='home']
+  > span:first-child {
+  background: rgba(24, 24, 27, 0.07);
+  color: #27272a;
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='morning']
+  :global(#scene-rail-phone-nav)
+  [data-cw='finances']
+  > span:first-child {
+  background: rgba(34, 197, 94, 0.15);
+  color: #15803d;
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='morning']
+  :global(#scene-rail-phone-nav)
+  [data-cw='grants']
+  > span:first-child {
+  background: rgba(155, 89, 182, 0.16);
+  color: #7e22ce;
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='morning']
+  :global(#scene-rail-phone-nav)
+  [data-cw='donors']
+  > span:first-child {
+  background: rgba(219, 39, 119, 0.15);
+  color: #be185d;
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='morning']
+  :global(#scene-rail-phone-nav)
+  [data-cw='programs']
+  > span:first-child {
+  background: rgba(13, 148, 136, 0.15);
+  color: #0f766e;
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='morning']
+  :global(#scene-rail-phone-nav)
+  [data-cw='events']
+  > span:first-child {
+  background: rgba(244, 112, 58, 0.16);
+  color: #c2410c;
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='morning']
+  :global(#scene-rail-phone-nav)
+  [data-cw='campaigns']
+  > span:first-child {
+  background: rgba(37, 99, 235, 0.15);
+  color: #1d4ed8;
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='morning']
+  :global(#scene-rail-phone-nav)
+  [data-cw='team']
+  > span:first-child {
+  background: rgba(99, 102, 241, 0.16);
+  color: #4338ca;
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='morning']
+  :global(#scene-rail-phone-nav)
+  [data-cw='team-chat']
+  > span:first-child {
+  background: rgba(8, 145, 178, 0.15);
+  color: #0e7490;
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='morning']
+  :global(#scene-rail-phone-nav)
+  [data-cw='verification']
+  > span:first-child {
+  background: rgba(15, 118, 110, 0.15);
+  color: #115e59;
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='morning']
+  :global(#scene-rail-phone-nav)
+  [data-cw='home'][aria-current='page'] {
+  background: #ffffff;
+  border-color: rgba(24, 24, 27, 0.24);
+  box-shadow: 0 2px 10px -4px rgba(9, 9, 11, 0.12);
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='morning']
+  :global(#scene-rail-phone-nav)
+  [data-cw='finances'][aria-current='page'] {
+  background: rgba(34, 197, 94, 0.12);
+  border-color: rgba(22, 163, 74, 0.36);
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='morning']
+  :global(#scene-rail-phone-nav)
+  [data-cw='grants'][aria-current='page'] {
+  background: rgba(155, 89, 182, 0.12);
+  border-color: rgba(147, 51, 234, 0.36);
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='morning']
+  :global(#scene-rail-phone-nav)
+  [data-cw='donors'][aria-current='page'] {
+  background: rgba(219, 39, 119, 0.12);
+  border-color: rgba(219, 39, 119, 0.36);
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='morning']
+  :global(#scene-rail-phone-nav)
+  [data-cw='programs'][aria-current='page'] {
+  background: rgba(13, 148, 136, 0.12);
+  border-color: rgba(13, 148, 136, 0.36);
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='morning']
+  :global(#scene-rail-phone-nav)
+  [data-cw='events'][aria-current='page'] {
+  background: rgba(244, 112, 58, 0.12);
+  border-color: rgba(234, 88, 12, 0.38);
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='morning']
+  :global(#scene-rail-phone-nav)
+  [data-cw='campaigns'][aria-current='page'] {
+  background: rgba(37, 99, 235, 0.12);
+  border-color: rgba(37, 99, 235, 0.36);
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='morning']
+  :global(#scene-rail-phone-nav)
+  [data-cw='team'][aria-current='page'] {
+  background: rgba(99, 102, 241, 0.12);
+  border-color: rgba(99, 102, 241, 0.36);
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='morning']
+  :global(#scene-rail-phone-nav)
+  [data-cw='team-chat'][aria-current='page'] {
+  background: rgba(8, 145, 178, 0.12);
+  border-color: rgba(8, 145, 178, 0.36);
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='morning']
+  :global(#scene-rail-phone-nav)
+  [data-cw='verification'][aria-current='page'] {
+  background: rgba(15, 118, 110, 0.12);
+  border-color: rgba(15, 118, 110, 0.36);
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='evening']
+  :global(#scene-rail-phone-nav)
+  [data-cw='home']
+  > span:first-child {
+  background: rgba(255, 255, 255, 0.1);
+  color: #f4f4f5;
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='evening']
+  :global(#scene-rail-phone-nav)
+  [data-cw='finances']
+  > span:first-child {
+  background: rgba(74, 222, 128, 0.15);
+  color: #86efac;
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='evening']
+  :global(#scene-rail-phone-nav)
+  [data-cw='grants']
+  > span:first-child {
+  background: rgba(192, 132, 252, 0.16);
+  color: #d8b4fe;
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='evening']
+  :global(#scene-rail-phone-nav)
+  [data-cw='donors']
+  > span:first-child {
+  background: rgba(244, 114, 182, 0.15);
+  color: #f9a8d4;
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='evening']
+  :global(#scene-rail-phone-nav)
+  [data-cw='programs']
+  > span:first-child {
+  background: rgba(45, 212, 191, 0.15);
+  color: #5eead4;
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='evening']
+  :global(#scene-rail-phone-nav)
+  [data-cw='events']
+  > span:first-child {
+  background: rgba(251, 146, 60, 0.16);
+  color: #fdba74;
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='evening']
+  :global(#scene-rail-phone-nav)
+  [data-cw='campaigns']
+  > span:first-child {
+  background: rgba(96, 165, 250, 0.16);
+  color: #93c5fd;
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='evening']
+  :global(#scene-rail-phone-nav)
+  [data-cw='team']
+  > span:first-child {
+  background: rgba(129, 140, 248, 0.16);
+  color: #a5b4fc;
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='evening']
+  :global(#scene-rail-phone-nav)
+  [data-cw='team-chat']
+  > span:first-child {
+  background: rgba(34, 211, 238, 0.16);
+  color: #67e8f9;
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='evening']
+  :global(#scene-rail-phone-nav)
+  [data-cw='verification']
+  > span:first-child {
+  background: rgba(45, 212, 191, 0.16);
+  color: #5eead4;
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='evening']
+  :global(#scene-rail-phone-nav)
+  [data-cw='home']:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='evening']
+  :global(#scene-rail-phone-nav)
+  [data-cw='home'][aria-current='page'] {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow: 0 0 18px -6px rgba(255, 255, 255, 0.2);
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='evening']
+  :global(#scene-rail-phone-nav)
+  [data-cw='finances'][aria-current='page'] {
+  background: rgba(74, 222, 128, 0.14);
+  border-color: rgba(74, 222, 128, 0.38);
+  box-shadow: 0 0 18px -6px rgba(74, 222, 128, 0.28);
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='evening']
+  :global(#scene-rail-phone-nav)
+  [data-cw='grants'][aria-current='page'] {
+  background: rgba(192, 132, 252, 0.14);
+  border-color: rgba(192, 132, 252, 0.38);
+  box-shadow: 0 0 18px -6px rgba(192, 132, 252, 0.28);
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='evening']
+  :global(#scene-rail-phone-nav)
+  [data-cw='donors'][aria-current='page'] {
+  background: rgba(244, 114, 182, 0.14);
+  border-color: rgba(244, 114, 182, 0.38);
+  box-shadow: 0 0 18px -6px rgba(244, 114, 182, 0.28);
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='evening']
+  :global(#scene-rail-phone-nav)
+  [data-cw='programs'][aria-current='page'] {
+  background: rgba(45, 212, 191, 0.14);
+  border-color: rgba(45, 212, 191, 0.38);
+  box-shadow: 0 0 18px -6px rgba(45, 212, 191, 0.28);
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='evening']
+  :global(#scene-rail-phone-nav)
+  [data-cw='events'][aria-current='page'] {
+  background: rgba(251, 146, 60, 0.14);
+  border-color: rgba(251, 146, 60, 0.38);
+  box-shadow: 0 0 18px -6px rgba(251, 146, 60, 0.28);
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='evening']
+  :global(#scene-rail-phone-nav)
+  [data-cw='campaigns'][aria-current='page'] {
+  background: rgba(96, 165, 250, 0.14);
+  border-color: rgba(96, 165, 250, 0.38);
+  box-shadow: 0 0 18px -6px rgba(96, 165, 250, 0.28);
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='evening']
+  :global(#scene-rail-phone-nav)
+  [data-cw='team'][aria-current='page'] {
+  background: rgba(129, 140, 248, 0.14);
+  border-color: rgba(129, 140, 248, 0.38);
+  box-shadow: 0 0 18px -6px rgba(129, 140, 248, 0.28);
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='evening']
+  :global(#scene-rail-phone-nav)
+  [data-cw='team-chat'][aria-current='page'] {
+  background: rgba(34, 211, 238, 0.14);
+  border-color: rgba(34, 211, 238, 0.38);
+  box-shadow: 0 0 18px -6px rgba(34, 211, 238, 0.28);
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='evening']
+  :global(#scene-rail-phone-nav)
+  [data-cw='verification'][aria-current='page'] {
+  background: rgba(45, 212, 191, 0.14);
+  border-color: rgba(45, 212, 191, 0.38);
+  box-shadow: 0 0 18px -6px rgba(45, 212, 191, 0.28);
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='evening']
+  :global(#scene-rail-phone-nav)
+  button[aria-current='page']:not([data-cw]) {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='morning']
+  :global(#scene-rail-phone-nav)
+  [data-testid='grid-new-create'] {
+  background: #18181b;
+  color: #ffffff;
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='evening']
+  :global(#scene-rail-phone-nav)
+  [data-testid='grid-new-create'] {
+  background: #ffffff;
+  color: #09090b;
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='morning'] .phoneBar {
+  background: rgba(235, 237, 240, 0.95);
+  border-bottom-color: rgba(24, 24, 27, 0.1);
+  --scn-ink: #09090b;
+  --scn-muted: #52525b;
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='morning'] .phoneBar .phoneBarButton {
+  background: #ffffff;
+  border-color: rgba(24, 24, 27, 0.14);
+  color: #09090b;
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='evening'] .phoneBar {
+  background: rgba(20, 20, 24, 0.95);
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+  --scn-ink: #ffffff;
+  --scn-muted: #d4d4d8;
+}
+
+.frameRoot[data-v8-shell='true'][data-ml-scene='evening'] .phoneBar .phoneBarButton {
+  background: #1c1c22;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}

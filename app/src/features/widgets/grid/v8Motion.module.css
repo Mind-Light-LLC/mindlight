@@ -1,0 +1,233 @@
+/*
+ * 60fps V8 chart motion (expanded_stencil_migration_plan.md, 1.B). Only transform, opacity,
+ * clip-path and SVG stroke offsets move, so every frame composites on the GPU with no layout
+ * work. Each chart animates on mount (open, initial grid paint, lens switch remount) and
+ * interpolates data changes. Reduced motion and snapshot mode (`data-motion="settled"`)
+ * snap to the final frame in 0ms.
+ */
+
+/* V8Bars: prior ghosts rise first, then each stacked column rises from its base. */
+.priorRise {
+  transform-origin: bottom center;
+  animation: v8GrowY 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--col-idx, 0) * 28ms);
+  transition: height 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.barCol {
+  transform-origin: bottom center;
+  animation: v8GrowY 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--bar-lead, 0ms) + var(--col-idx, 0) * 28ms);
+}
+.barSeg {
+  transition: height 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* V8Donut and V8YearRings: each ring sweeps clockwise, outer to inner. */
+.ringSweep[pathLength] {
+  stroke-dasharray: 100 100;
+  stroke-dashoffset: calc(100 - var(--v, 0));
+  animation: v8RingSweep 560ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--ring-idx, 0) * 60ms);
+  transition: stroke-dashoffset 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.paceFade {
+  animation: v8Fade 180ms ease-out both;
+  animation-delay: calc(560ms + var(--ring-count, 1) * 60ms);
+}
+
+/* V8Area: the curve and its fill wipe left to right, then the endpoint settles. */
+.areaWipe {
+  animation: v8Wipe 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.dotHalo {
+  animation: v8Fade 200ms ease-out 440ms both;
+}
+.dotHalo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--wg-accent);
+  pointer-events: none;
+  animation: v8Halo 900ms ease-out 560ms 1 both;
+}
+
+/* V8Battery: twelve month cells charge in sequence. */
+.cellCharge {
+  transform-origin: left center;
+  animation: v8GrowX 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--cell-idx, 0) * 32ms);
+  transition: width 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* V8Sankey: pillars scale in, then ribbons reveal left to right, then labels. */
+.sankeyPillar {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: v8GrowY 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.sankeyRibbons {
+  animation: v8Wipe 480ms cubic-bezier(0.22, 1, 0.36, 1) 160ms both;
+}
+.sankeyLabel {
+  animation: v8Fade 220ms ease-out 420ms both;
+}
+
+/* V8Gantt: lane capsules fill from their start, the today hairline drops in. */
+.ganttGrow {
+  transform-origin: left center;
+  animation: v8GrowX 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--lane-idx, 0) * 45ms);
+  transition:
+    left 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.labelFade {
+  animation: v8Fade 160ms ease-out both;
+  animation-delay: calc(var(--lane-idx, 0) * 45ms + 320ms);
+}
+.todayDrop {
+  transform-origin: top center;
+  animation: v8DropIn 240ms ease-out 200ms both;
+}
+
+/* Narrow bars (under 34% wide) carry their amount on the track, past the capsule's edge. */
+.ganttAmtOutside {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--wg-ink);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  /* An opaque chip, so the today hairline passes behind the amount, never through it. */
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: var(--wg-card, #ffffff);
+  z-index: 1;
+}
+
+.ganttBarExact {
+  /* The capsule's width is its share of the track, padding included, so labels align. */
+  box-sizing: border-box;
+  min-width: 0;
+}
+.ganttAmtInside {
+  white-space: nowrap;
+  min-width: 0;
+}
+
+/* V8Pyramid: gift tiers cascade top down. */
+.tierCascade {
+  transform-origin: center;
+  animation: v8Tier 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--tier-idx, 0) * 45ms);
+}
+
+@keyframes v8GrowY {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes v8GrowX {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes v8RingSweep {
+  from {
+    stroke-dashoffset: 100;
+  }
+}
+@keyframes v8Fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes v8Wipe {
+  from {
+    clip-path: inset(-8px 100% -8px -8px);
+  }
+  to {
+    clip-path: inset(-8px -8px -8px -8px);
+  }
+}
+@keyframes v8Halo {
+  from {
+    transform: scale(1);
+    opacity: 0.42;
+  }
+  to {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+@keyframes v8DropIn {
+  from {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+}
+@keyframes v8Tier {
+  from {
+    transform: scaleX(0.88);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .priorRise,
+  .barCol,
+  .barSeg,
+  .ringSweep[pathLength],
+  .paceFade,
+  .areaWipe,
+  .dotHalo,
+  .cellCharge,
+  .sankeyPillar,
+  .sankeyRibbons,
+  .sankeyLabel,
+  .ganttGrow,
+  .labelFade,
+  .todayDrop,
+  .tierCascade {
+    animation-duration: 0ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0ms !important;
+  }
+  .dotHalo::after {
+    display: none;
+  }
+}
+
+:global([data-motion='settled']) .priorRise,
+:global([data-motion='settled']) .barCol,
+:global([data-motion='settled']) .barSeg,
+:global([data-motion='settled']) .ringSweep[pathLength],
+:global([data-motion='settled']) .paceFade,
+:global([data-motion='settled']) .areaWipe,
+:global([data-motion='settled']) .dotHalo,
+:global([data-motion='settled']) .cellCharge,
+:global([data-motion='settled']) .sankeyPillar,
+:global([data-motion='settled']) .sankeyRibbons,
+:global([data-motion='settled']) .sankeyLabel,
+:global([data-motion='settled']) .ganttGrow,
+:global([data-motion='settled']) .labelFade,
+:global([data-motion='settled']) .todayDrop,
+:global([data-motion='settled']) .tierCascade {
+  animation-duration: 0ms !important;
+  animation-delay: 0ms !important;
+  transition-duration: 0ms !important;
+}
+:global([data-motion='settled']) .dotHalo::after {
+  display: none;
+}

@@ -1,0 +1,819 @@
+/*
+ * v8 card chrome tokens, unified page header, lit-orb brief, and bottom Arrange tray.
+ * Kept separate from v8Faces.module.css so grid.js only carries frame/header classes.
+ */
+.scope,
+.scope [data-cw='finances'] {
+  --wg-card: var(--ml-color-surface-card, #ffffff);
+  --wg-glass: var(--ml-glass-chrome-bg, rgba(255, 255, 255, 0.86));
+  --wg-well: rgba(24, 24, 27, 0.06);
+  --wg-ink: var(--ml-color-text-primary, #09090b);
+  --wg-muted: #52525b;
+  --wg-soft: #71717a;
+  --wg-line: rgba(24, 24, 27, 0.09);
+  --wg-line-2: rgba(24, 24, 27, 0.16);
+  --wg-gold: #27272a;
+  --wg-gold-fill: #52525b;
+  --wg-on-btn: #ffffff;
+  --wg-warn: #b45309;
+  --wg-warn-soft: rgba(180, 83, 9, 0.1);
+  --wg-ok: #15803d;
+  --wg-ok-soft: rgba(21, 128, 61, 0.11);
+  --wg-s0: #a1a1aa;
+  --wg-shadow: 0 10px 28px rgba(9, 9, 11, 0.06);
+  --wg-lift: 0 26px 60px rgba(9, 9, 11, 0.18);
+  --wg-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --wg-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --wg-accent: #22c55e;
+  --wg-accent-ink: #047857;
+  --wg-accent-deep: #064e3b;
+  --wg-accent-soft: rgba(34, 197, 94, 0.13);
+  --wg-s1: #064e3b;
+  --wg-s2: #065f46;
+  --wg-s3: #059669;
+  --wg-s4: #22c55e;
+  --wg-s5: #86efac;
+}
+/*
+ * Home is a briefing (DR-011, DR-002/A6). Brand gold, warm paper, both scenes.
+ * A zinc accent here is what made the page look like an empty settings board.
+ */
+.scope[data-page='home'],
+.scope [data-cw='home'] {
+  --wg-accent: var(--ml-color-accent-gold);
+  --wg-accent-ink: var(--ml-color-accent-gold);
+  --wg-accent-deep: var(--ml-color-accent-gold);
+  --wg-accent-soft: var(--ml-color-accent-gold-soft);
+  /* Gold stays the accent. These two paint 12px labels and meter fills, so they stay ink (UI-TOK-03). */
+  --wg-gold: var(--ml-color-text-primary);
+  --wg-gold-fill: var(--ml-color-text-primary);
+  --wg-on-btn: var(--ml-color-accent-gold-ink);
+  --wg-card: var(--ml-color-surface-elevated);
+  --wg-ink: var(--ml-color-text-primary);
+  --wg-muted: var(--ml-color-text-muted);
+  --wg-soft: var(--ml-color-text-muted);
+  --wg-line: var(--ml-color-border-subtle);
+  --wg-line-2: var(--ml-color-border-strong);
+  --wg-shadow: var(--ml-shadow-soft);
+  --wg-s1: var(--ml-color-accent-gold);
+  --wg-s2: var(--ml-color-text-primary);
+  --wg-s3: var(--ml-color-text-muted);
+  --wg-s4: var(--ml-color-border-strong);
+  --wg-s5: var(--ml-color-border-subtle);
+}
+.scope[data-page='grants'],
+.scope [data-cw='grants'],
+.scope[data-page='auditing'],
+.scope [data-cw='auditing'] {
+  --wg-accent: #9b59b6;
+  --wg-accent-ink: #7d3c98;
+  --wg-accent-deep: #4a235a;
+  --wg-accent-soft: rgba(155, 89, 182, 0.13);
+  --wg-s1: #4a235a;
+  --wg-s2: #6c3483;
+  --wg-s3: #8e44ad;
+  --wg-s4: #af7ac5;
+  --wg-s5: #d7bde2;
+}
+.scope[data-page='donors'],
+.scope [data-cw='donors'] {
+  --wg-accent: #db2777;
+  --wg-accent-ink: #be185d;
+  --wg-accent-deep: #831843;
+  --wg-accent-soft: rgba(219, 39, 119, 0.11);
+  --wg-s1: #831843;
+  --wg-s2: #9d174d;
+  --wg-s3: #db2777;
+  --wg-s4: #f472b6;
+  --wg-s5: #fbcfe8;
+}
+.scope[data-page='programs'],
+.scope [data-cw='programs'] {
+  --wg-accent: #0d9488;
+  --wg-accent-ink: #0f766e;
+  --wg-accent-deep: #134e4a;
+  --wg-accent-soft: rgba(13, 148, 136, 0.13);
+  --wg-s1: #134e4a;
+  --wg-s2: #115e59;
+  --wg-s3: #0d9488;
+  --wg-s4: #2dd4bf;
+  --wg-s5: #99f6e4;
+}
+.scope[data-page='events'],
+.scope [data-cw='events'] {
+  --wg-accent: #f4703a;
+  --wg-accent-ink: #c2410c;
+  --wg-accent-deep: #7c2d12;
+  --wg-accent-soft: rgba(244, 112, 58, 0.12);
+  --wg-s1: #7c2d12;
+  --wg-s2: #9a3412;
+  --wg-s3: #f4703a;
+  --wg-s4: #fb923c;
+  --wg-s5: #fed7aa;
+}
+.scope[data-page='campaigns'],
+.scope [data-cw='campaigns'],
+.scope[data-page='cases'],
+.scope [data-cw='cases'] {
+  --wg-accent: #2563eb;
+  --wg-accent-ink: #1d4ed8;
+  --wg-accent-deep: #1e3a8a;
+  --wg-accent-soft: rgba(37, 99, 235, 0.12);
+  --wg-s1: #1e3a8a;
+  --wg-s2: #1d4ed8;
+  --wg-s3: #2563eb;
+  --wg-s4: #60a5fa;
+  --wg-s5: #bfdbfe;
+}
+.scope[data-page='team'],
+.scope [data-cw='team'] {
+  --wg-accent: #6366f1;
+  --wg-accent-ink: #4338ca;
+  --wg-accent-deep: #312e81;
+  --wg-accent-soft: rgba(99, 102, 241, 0.12);
+  --wg-s1: #312e81;
+  --wg-s2: #4338ca;
+  --wg-s3: #6366f1;
+  --wg-s4: #818cf8;
+  --wg-s5: #c7d2fe;
+}
+.scope[data-page='team-chat'],
+.scope [data-cw='team-chat'] {
+  --wg-accent: #0891b2;
+  --wg-accent-ink: #0e7490;
+  --wg-accent-deep: #164e63;
+  --wg-accent-soft: rgba(8, 145, 178, 0.12);
+  --wg-s1: #164e63;
+  --wg-s2: #0e7490;
+  --wg-s3: #0891b2;
+  --wg-s4: #22d3ee;
+  --wg-s5: #a5f3fc;
+}
+.scope[data-page='verification'],
+.scope [data-cw='verification'] {
+  --wg-accent: #0f766e;
+  --wg-accent-ink: #0f766e;
+  --wg-accent-deep: #134e4a;
+  --wg-accent-soft: rgba(15, 118, 110, 0.12);
+  --wg-s1: #134e4a;
+  --wg-s2: #115e59;
+  --wg-s3: #0f766e;
+  --wg-s4: #14b8a6;
+  --wg-s5: #99f6e4;
+}
+[data-custom-ws-accent='true'] .scope[data-page='programs'] {
+  --wg-accent: var(--cw-page-accent, #0d9488);
+  --wg-accent-ink: var(--cw-page-accent-ink, #0f766e);
+  --wg-accent-deep: var(--cw-page-accent-deep, #134e4a);
+  --wg-accent-soft: var(--cw-page-accent-soft, rgba(13, 148, 136, 0.13));
+}
+
+:global([data-ml-scene='evening']) .scope {
+  --wg-card: rgba(34, 34, 41, 0.92);
+  --wg-glass: rgba(38, 38, 46, 0.84);
+  --wg-well: rgba(255, 255, 255, 0.07);
+  --wg-muted: var(--ml-color-text-muted, #d4d4d8);
+  --wg-soft: #a1a1aa;
+  --wg-line: rgba(255, 255, 255, 0.09);
+  --wg-line-2: rgba(255, 255, 255, 0.17);
+  --wg-gold: #f4f4f5;
+  --wg-gold-fill: #a1a1aa;
+  --wg-on-btn: #09090b;
+  --wg-warn: #fbbf24;
+  --wg-warn-soft: rgba(251, 191, 36, 0.14);
+  --wg-ok: #6ee7b7;
+  --wg-ok-soft: rgba(110, 231, 183, 0.14);
+  --wg-s0: #71717a;
+  --wg-shadow: 0 12px 34px rgba(0, 0, 0, 0.44);
+}
+:global([data-ml-scene='evening']) .scope,
+:global([data-ml-scene='evening']) .scope [data-cw='finances'] {
+  --wg-accent: #4ade80;
+  --wg-accent-ink: #6ee7b7;
+  --wg-accent-deep: #a7f3d0;
+  --wg-accent-soft: rgba(74, 222, 128, 0.16);
+  --wg-s1: #a7f3d0;
+  --wg-s2: #6ee7b7;
+  --wg-s3: #34d399;
+  --wg-s4: #10b981;
+  --wg-s5: #065f46;
+}
+/*
+ * The evening arm of .scope paints a dark zinc card and a finance green accent
+ * onto every page. Home stays on the warm-paper ladder, gold included, because
+ * the workspace evening is still a light desk (DR-011).
+ */
+:global([data-ml-scene='evening']) .scope[data-page='home'],
+:global([data-ml-scene='evening']) .scope [data-cw='home'] {
+  --wg-accent: var(--ml-color-accent-gold);
+  --wg-accent-ink: var(--ml-color-accent-gold);
+  --wg-accent-deep: var(--ml-color-accent-gold);
+  --wg-accent-soft: var(--ml-color-accent-gold-soft);
+  --wg-gold: var(--ml-color-text-primary);
+  --wg-gold-fill: var(--ml-color-text-primary);
+  --wg-on-btn: var(--ml-color-accent-gold-ink);
+  --wg-card: var(--ml-color-surface-elevated);
+  --wg-muted: var(--ml-color-text-muted);
+  --wg-soft: var(--ml-color-text-muted);
+  --wg-line: var(--ml-color-border-subtle);
+  --wg-line-2: var(--ml-color-border-strong);
+  --wg-shadow: var(--ml-shadow-soft);
+  --wg-s1: var(--ml-color-accent-gold);
+  --wg-s2: var(--ml-color-text-primary);
+  --wg-s3: var(--ml-color-text-muted);
+  --wg-s4: var(--ml-color-border-strong);
+  --wg-s5: var(--ml-color-border-subtle);
+}
+:global([data-ml-scene='evening']) .scope[data-page='grants'],
+:global([data-ml-scene='evening']) .scope [data-cw='grants'],
+:global([data-ml-scene='evening']) .scope[data-page='auditing'],
+:global([data-ml-scene='evening']) .scope [data-cw='auditing'] {
+  --wg-accent: #c084fc;
+  --wg-accent-ink: #d8b4fe;
+  --wg-accent-deep: #ede9fe;
+  --wg-accent-soft: rgba(192, 132, 252, 0.17);
+  --wg-s1: #ede9fe;
+  --wg-s2: #d8b4fe;
+  --wg-s3: #c084fc;
+  --wg-s4: #9333ea;
+  --wg-s5: #581c87;
+}
+:global([data-ml-scene='evening']) .scope[data-page='donors'],
+:global([data-ml-scene='evening']) .scope [data-cw='donors'] {
+  --wg-accent: #f472b6;
+  --wg-accent-ink: #f9a8d4;
+  --wg-accent-deep: #fce7f3;
+  --wg-accent-soft: rgba(244, 114, 182, 0.16);
+  --wg-s1: #fce7f3;
+  --wg-s2: #f9a8d4;
+  --wg-s3: #f472b6;
+  --wg-s4: #db2777;
+  --wg-s5: #831843;
+}
+:global([data-ml-scene='evening']) .scope[data-page='programs'],
+:global([data-ml-scene='evening']) .scope [data-cw='programs'] {
+  --wg-accent: #2dd4bf;
+  --wg-accent-ink: #5eead4;
+  --wg-accent-deep: #ccfbf1;
+  --wg-accent-soft: rgba(45, 212, 191, 0.16);
+  --wg-s1: #ccfbf1;
+  --wg-s2: #5eead4;
+  --wg-s3: #2dd4bf;
+  --wg-s4: #0d9488;
+  --wg-s5: #134e4a;
+}
+:global([data-ml-scene='evening']) .scope[data-page='events'],
+:global([data-ml-scene='evening']) .scope [data-cw='events'] {
+  --wg-accent: #fb923c;
+  --wg-accent-ink: #fdba74;
+  --wg-accent-deep: #ffedd5;
+  --wg-accent-soft: rgba(251, 146, 60, 0.16);
+  --wg-s1: #ffedd5;
+  --wg-s2: #fdba74;
+  --wg-s3: #fb923c;
+  --wg-s4: #ea580c;
+  --wg-s5: #7c2d12;
+}
+:global([data-ml-scene='evening']) .scope[data-page='campaigns'],
+:global([data-ml-scene='evening']) .scope [data-cw='campaigns'],
+:global([data-ml-scene='evening']) .scope[data-page='cases'],
+:global([data-ml-scene='evening']) .scope [data-cw='cases'] {
+  --wg-accent: #60a5fa;
+  --wg-accent-ink: #93c5fd;
+  --wg-accent-deep: #dbeafe;
+  --wg-accent-soft: rgba(96, 165, 250, 0.16);
+  --wg-s1: #dbeafe;
+  --wg-s2: #93c5fd;
+  --wg-s3: #60a5fa;
+  --wg-s4: #2563eb;
+  --wg-s5: #1e3a8a;
+}
+:global([data-ml-scene='evening']) .scope[data-page='team'],
+:global([data-ml-scene='evening']) .scope [data-cw='team'] {
+  --wg-accent: #818cf8;
+  --wg-accent-ink: #a5b4fc;
+  --wg-accent-deep: #e0e7ff;
+  --wg-accent-soft: rgba(129, 140, 248, 0.16);
+  --wg-s1: #e0e7ff;
+  --wg-s2: #a5b4fc;
+  --wg-s3: #818cf8;
+  --wg-s4: #4f46e5;
+  --wg-s5: #312e81;
+}
+:global([data-ml-scene='evening']) .scope[data-page='team-chat'],
+:global([data-ml-scene='evening']) .scope [data-cw='team-chat'] {
+  --wg-accent: #22d3ee;
+  --wg-accent-ink: #67e8f9;
+  --wg-accent-deep: #cffafe;
+  --wg-accent-soft: rgba(34, 211, 238, 0.16);
+  --wg-s1: #cffafe;
+  --wg-s2: #67e8f9;
+  --wg-s3: #22d3ee;
+  --wg-s4: #0891b2;
+  --wg-s5: #164e63;
+}
+:global([data-ml-scene='evening']) .scope[data-page='verification'],
+:global([data-ml-scene='evening']) .scope [data-cw='verification'] {
+  --wg-accent: #2dd4bf;
+  --wg-accent-ink: #5eead4;
+  --wg-accent-deep: #ccfbf1;
+  --wg-accent-soft: rgba(45, 212, 191, 0.16);
+  --wg-s1: #ccfbf1;
+  --wg-s2: #5eead4;
+  --wg-s3: #2dd4bf;
+  --wg-s4: #0f766e;
+  --wg-s5: #134e4a;
+}
+:global([data-ml-scene='evening']) [data-custom-ws-accent='true'] .scope[data-page='programs'] {
+  --wg-accent: var(--cw-page-accent, #2dd4bf);
+  --wg-accent-ink: var(--cw-page-accent-ink, #5eead4);
+  --wg-accent-deep: var(--cw-page-accent-deep, #ccfbf1);
+  --wg-accent-soft: var(--cw-page-accent-soft, rgba(45, 212, 191, 0.16));
+}
+
+.v8Page {
+  position: relative;
+  flex-shrink: 0;
+  width: 100%;
+  max-width: min(2320px, 100%);
+  margin: 0 auto;
+  padding: clamp(14px, calc(16px * var(--ws-scale, 1)), 24px) clamp(18px, 2.2vw, 44px)
+    var(--ws-foot-pad, 112px);
+  transition: padding-bottom 0.35s var(--wg-ease);
+}
+.v8Page > [role='list'] {
+  flex-shrink: 0;
+}
+/*
+ * Home's sky (DR-002/A2, moved onto the live page by DR-002/A6). A wash of
+ * gold light in the corner, not a gold panel: the cards stay opaque paper.
+ */
+.v8Page[data-page='home'] {
+  min-height: calc(100dvh - 1.5rem);
+  background:
+    radial-gradient(
+      120% 90% at 100% -20%,
+      color-mix(in srgb, var(--ml-color-accent-gold) 26%, transparent),
+      transparent 56%
+    ),
+    radial-gradient(
+      70% 50% at 0% -12%,
+      color-mix(in srgb, var(--ml-color-text-muted) 12%, transparent),
+      transparent 50%
+    );
+}
+.v8Page[data-page='home'] .v8TitleBar {
+  border-left: none;
+  padding-left: 0;
+}
+.v8Page[data-page='home'] .v8TitleBar h1,
+.v8Page[data-page='home'] .v8TitleBar .v8TitleHeading {
+  font-family: Manrope, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ml-color-text-muted);
+}
+.v8Page[data-page='home'] .v8TitleBar p {
+  max-width: 36rem;
+  margin-top: 0.35rem;
+  font-size: 0.82rem;
+}
+.v8Page[data-page='home'] .v8Brief {
+  margin: 0.35rem 0 0.75rem;
+  max-width: none;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+.v8Page[data-page='home'] .v8Brief .v8Orb {
+  display: none;
+}
+.v8Page[data-v8-arranging] {
+  padding-bottom: 278px;
+}
+@media (max-width: 767px) {
+  .v8Page {
+    padding: 16px 16px 196px;
+  }
+}
+.v8Top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px 18px;
+}
+.v8TitleBar {
+  border-left: 3px solid var(--wg-accent);
+  padding: 2px 0 2px 14px;
+}
+.v8TitleBar h1,
+.v8TitleBar .v8TitleHeading {
+  margin: 0;
+  font-family: var(--wg-display);
+  font-size: calc(26px * var(--ws-scale, 1));
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  color: var(--wg-ink);
+}
+.v8TitleBar p {
+  margin: 3px 0 0;
+  font-size: calc(14px * var(--ws-scale, 1));
+  color: var(--wg-muted);
+}
+.v8Tools {
+  margin-left: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.v8Fresh {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(8px * var(--ws-scale, 1));
+  font-size: calc(12.5px * var(--ws-scale, 1));
+  font-weight: 700;
+  color: var(--wg-muted);
+  padding: calc(8.5px * var(--ws-scale, 1)) calc(14px * var(--ws-scale, 1));
+  border-radius: 999px;
+  background: var(--wg-glass);
+  border: 1px solid var(--wg-line);
+  backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: var(--wg-shadow);
+}
+.v8Fresh i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--wg-accent);
+  animation: wg-beat 2.4s infinite;
+}
+.v8Btn {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(7px * var(--ws-scale, 1));
+  font: inherit;
+  font-size: calc(13.5px * var(--ws-scale, 1));
+  font-weight: 700;
+  padding: calc(8.5px * var(--ws-scale, 1)) calc(15px * var(--ws-scale, 1));
+  border-radius: 999px;
+  border: 1px solid var(--wg-line-2);
+  background: var(--wg-card);
+  color: var(--wg-ink);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.v8BtnSm {
+  font-size: 12.5px;
+  padding: 6px 12px;
+}
+.v8BtnPri {
+  background: var(--wg-accent-ink);
+  border-color: transparent;
+  color: var(--wg-on-btn);
+}
+/*
+ * Done, while arranging: an ink fill, so its words take the ink that sits on a fill.
+ * The card ground they used to take is a faint wash in the evening, which left white
+ * words on a white button.
+ */
+.v8BtnArr {
+  background: var(--wg-ink);
+  color: var(--wg-on-btn);
+  border-color: var(--wg-ink);
+}
+.v8Orb {
+  flex: none;
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 30%,
+    color-mix(in oklab, var(--wg-accent) 38%, #ffffff),
+    var(--wg-accent) 55%,
+    color-mix(in oklab, var(--wg-accent) 68%, #000000)
+  );
+}
+.v8OrbSm {
+  width: 12px;
+  height: 12px;
+}
+.v8Brief {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(11px * var(--ws-scale, 1));
+  margin: calc(10px * var(--ws-scale, 1)) 2px calc(4px * var(--ws-scale, 1));
+  max-width: 84ch;
+  font-family: var(--wg-display);
+  font-size: calc(18px * var(--ws-scale, 1));
+  font-weight: 500;
+  line-height: 1.42;
+  color: var(--wg-ink);
+  text-wrap: pretty;
+}
+.v8Brief .v8Orb {
+  margin-top: 5px;
+}
+.v8Brief b {
+  font-weight: 700;
+}
+.v8Ghost {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 220px;
+  padding: 24px;
+  border: 1.5px dashed var(--wg-line-2);
+  border-radius: 24px;
+  background: color-mix(in srgb, var(--wg-card) 55%, transparent);
+  text-align: center;
+}
+.v8Ghost b {
+  font-family: var(--wg-display);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--wg-ink);
+}
+.v8Ghost span {
+  font-size: 14px;
+  color: var(--wg-muted);
+}
+
+/*
+ * The tray is pinned to the foot of the screen and centred on the card page, not on the
+ * window: the page starts after the rail, so `useFootPlacement` measures the page and
+ * hands the centre and the width in as --tray-center and --tray-width. The fallbacks
+ * centre it on the window, which is right wherever there is no rail.
+ */
+.v8Tray {
+  position: fixed;
+  left: var(--tray-center, 50%);
+  bottom: 14px;
+  z-index: 35;
+  width: var(--tray-width, min(1120px, calc(100vw - 24px)));
+  padding: 14px 16px 10px;
+  border-radius: 26px;
+  background: var(--wg-glass);
+  border: 1px solid var(--wg-line-2);
+  backdrop-filter: blur(20px) saturate(1.4);
+  box-shadow: var(--wg-lift);
+  transform: translate(-50%, 0);
+  animation: wg-tray-in 0.34s var(--wg-ease);
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease;
+}
+/* A card from the page is in the air: the tray is where it goes to leave the page. */
+.v8Tray[data-drop] {
+  border-style: dashed;
+  border-color: var(--wg-accent);
+}
+.v8Tray[data-drop='over'] {
+  background: color-mix(in srgb, var(--wg-accent) 16%, var(--wg-glass));
+}
+@keyframes wg-tray-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 28px);
+  }
+}
+.v8TrayHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-bottom: 10px;
+}
+.v8TrayHead b {
+  font-family: var(--wg-display);
+  font-size: 16px;
+  color: var(--wg-ink);
+}
+.v8TrayHead > span {
+  flex: 1;
+  min-width: 200px;
+  font-size: 13px;
+  color: var(--wg-muted);
+}
+.v8TrayTiles {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 2px 2px 8px;
+  scrollbar-width: thin;
+}
+.v8TrayTile {
+  flex: 0 0 212px;
+  min-height: 134px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--wg-line);
+  background: var(--wg-card);
+  color: var(--wg-ink);
+  text-align: left;
+  font: inherit;
+  cursor: grab;
+  overflow: hidden;
+  /* A sideways swipe scrolls the row of tiles. Held, a tile is picked up and dragged. */
+  touch-action: pan-x;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.v8TrayTile:hover {
+  border-color: var(--wg-accent);
+}
+/* The tile whose card is in the air. It stays in its place until the card is dropped. */
+.v8TrayTile[data-dragging] {
+  opacity: 0.35;
+}
+.v8TrayTileHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+}
+.v8TrayTileIcon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--wg-accent-soft);
+  color: var(--wg-accent-deep);
+}
+.v8TrayTileTitle {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--wg-display);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.v8TrayTilePlus {
+  flex: none;
+  color: var(--wg-soft);
+}
+.v8TrayTileBody {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+  font-size: 12px;
+}
+.v8TraySub {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--wg-muted);
+}
+/* Phil's tile is pressed, not dragged. */
+.v8BuildTile {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--wg-gold-fill) 65%, transparent);
+  background: color-mix(in srgb, var(--wg-gold-fill) 9%, var(--wg-card));
+  cursor: pointer;
+}
+.v8BuildTile p {
+  margin: 2px 0 auto;
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--wg-muted);
+}
+.v8BuildGo {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--wg-gold);
+}
+.v8BuildDialog {
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--ml-glass-overlay-bg-solid);
+  color: var(--wg-ink);
+  border-radius: 22px;
+}
+.v8BuildForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.v8BuildDialog label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--wg-muted);
+}
+.v8BuildHelp {
+  margin: -4px 0 0;
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--wg-soft);
+}
+.v8BuildInput {
+  width: 100%;
+  min-height: 76px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  border: 1.5px solid var(--wg-line-2);
+  background: var(--wg-card);
+  color: var(--wg-ink);
+  font: inherit;
+  font-size: 15px;
+  resize: vertical;
+}
+.v8StyleFieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.v8StyleFieldset legend {
+  padding: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--wg-muted);
+}
+.v8StylePills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.v8StylePill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--wg-line-2);
+  background: var(--wg-card);
+  color: var(--wg-muted);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.v8StylePill:hover {
+  border-color: var(--wg-accent);
+  color: var(--wg-ink);
+}
+.v8StylePill:focus-visible {
+  outline: 2px solid var(--wg-accent);
+  outline-offset: 2px;
+}
+.v8StylePill[aria-pressed='true'] {
+  background: var(--wg-accent-soft);
+  border-color: var(--wg-accent);
+  color: var(--wg-accent-ink);
+}
+.v8BuildFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12.5px;
+  color: var(--wg-muted);
+}
+@media (max-width: 767px) {
+  .v8BtnSm,
+  .v8StylePill {
+    min-height: 44px;
+    min-width: 44px;
+    justify-content: center;
+  }
+}
+
+@keyframes wg-beat {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--wg-accent) 55%, transparent);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 7px color-mix(in srgb, var(--wg-accent) 0%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v8Fresh i,
+  .v8Tray {
+    animation: none;
+  }
+}

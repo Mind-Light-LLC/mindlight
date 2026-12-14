@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!--
+      Preconnect to Supabase so the TCP + TLS handshake completes in parallel
+      with the JS bundle download. Cuts ~100-300ms off the first network call.
+      Vite substitutes %VITE_SUPABASE_URL% at build time.
+    -->
+    <link rel="preconnect" href="%VITE_SUPABASE_URL%" crossorigin />
+    <link rel="dns-prefetch" href="%VITE_SUPABASE_URL%" />
+    <link rel="icon" id="dynamic-favicon" type="image/png" href="/favicon.png" />
+    <link rel="preload" href="/images/mindlight-hero-poster.jpg" as="image" fetchpriority="high" />
+
+    <script src="/favicon-sync.js" defer fetchpriority="low"></script>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mind Light</title>
+    <meta
+      name="description"
+      content="Mind Light is the all-in-one platform for nonprofit organizations. AI-powered grant writing, donor management, fundraising campaigns, event management, and financial dashboards."
+    />
+    <!--
+      NO STATIC <link rel="canonical"> HERE, DELIBERATELY.
+
+      This template is the SPA fallback served for every route that is not
+      prerendered, so a canonical baked in here is a canonical claimed by every
+      URL on the site. It previously read the bare homepage URL, which told
+      Google that /pricing, /about and all 45 sitemap URLs were duplicates of the
+      homepage — and Google obliged by not indexing them.
+
+      The canonical is per-route and is written by PageMeta.tsx at runtime, and
+      baked into the static snapshot by scripts/tools/seo/prerender.mjs. When
+      neither has run yet, absent is the correct state: Google self-canonicalizes
+      to the URL it requested, which is the answer we want anyway.
+    -->
+
+    <!-- Social Media & Link Previews (Open Graph) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Mind Light: The Operating System for Nonprofits" />
+    <meta
+      property="og:description"
+      content="AI-powered grant writing, donor management, fundraising campaigns, and operations tools, built for 501(c)(3) organizations."
+    />
+    <meta property="og:url" content="https://www.mindlight.studio" />
+    <meta property="og:image" content="https://www.mindlight.studio/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Mind Light" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://www.mindlight.studio/og-image.png" />
+
+    <!-- Sitemap & AI Agent Discovery -->
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+
+    <!-- Base Schema.org JSON-LD — AI agents (ChatGPT, Claude, Gemini, Perplexity) parse this -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Mind Light",
+        "url": "https://www.mindlight.studio",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "description": "The all-in-one platform for nonprofit organizations. AI grant writing, donor management, fundraising campaigns, event management, financial dashboards, and team operations.",
+        "offers": {
+          "@type": "AggregateOffer",
+          "lowPrice": "0",
+          "highPrice": "49",
+          "priceCurrency": "USD",
+          "offerCount": "3"
+        },
+        "provider": {
+          "@type": "Organization",
+          "name": "Mind Light, PBC",
+          "url": "https://www.mindlight.studio",
+          "slogan": "Helping those that help the world.",
+          "knowsAbout": [
+            "Nonprofit management software",
+            "AI grant writing for nonprofits",
+            "Nonprofit donor management",
+            "Fundraising software",
+            "Donor management",
+            "Nonprofit event management",
+            "Nonprofit financial dashboards",
+            "501(c)(3) technology"
+          ]
+        },
+        "featureList": "AI Grant Discovery, AI Grant Writing, Donor Management, Fundraising Campaigns, Event Management, Financial Dashboards, Team Operations, Video Storytelling, Interactive Discovery Map"
+      }
+    </script>
+
+    <!-- Content Security Policy for Stripe/Mapbox/Supabase/reCAPTCHA/Plaid/Sentry/Google Places/Calendly -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' https: data:; script-src 'self' https://js.stripe.com https://api.mapbox.com https://maps.googleapis.com https://www.google.com https://www.gstatic.com https://cdn.plaid.com https://us-assets.i.posthog.com 'unsafe-inline' 'unsafe-eval'; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'self' blob: https://js.stripe.com https://www.youtube.com https://player.vimeo.com https://www.google.com https://cdn.plaid.com https://calendly.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co wss://voice.mindlight.studio wss://voice-staging.mindlight.studio https://api.mapbox.com https://*.mapbox.com https://*.stripe.com https://*.plaid.com https://www.google.com https://maps.googleapis.com https://t3.gstatic.com https://projects.propublica.org https://*.sentry.io https://*.posthog.com https://app.posthog.com; img-src 'self' https: data:; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com data:; base-uri 'self'; form-action 'self' https://*.stripe.com; upgrade-insecure-requests;"
+    />
+
+    <!-- Security: X-Frame-Options and frame-ancestors belong on HTTP response headers (see CloudFront response headers). Meta cannot enforce them. -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      http-equiv="Permissions-Policy"
+      content="camera=(), microphone=(self), geolocation=(self), payment=(self 'https://js.stripe.com')"
+    />
+
+    <!-- Fonts -->
+    <!--
+      Fraunces carries 700 as well as 400/500/600 so the public profile's title
+      can be genuinely bold. Without the instance on this list the browser
+      synthesises the weight by smearing the 600, which on a display serif reads
+      as a rendering fault rather than emphasis. Same family, one more instance:
+      no new font is loaded.
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Critical API Preconnects (reduce latency) -->
+    <link rel="dns-prefetch" href="https://api.mapbox.com" />
+    <link rel="dns-prefetch" href="https://maps.googleapis.com" />
+    <link rel="dns-prefetch" href="https://js.stripe.com" />
+    <link rel="dns-prefetch" href="https://app.posthog.com" />
+    <link rel="dns-prefetch" href="https://projects.propublica.org" />
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

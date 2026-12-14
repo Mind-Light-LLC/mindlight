@@ -1,0 +1,964 @@
+.page {
+  position: relative;
+  min-height: 100dvh;
+  width: 100%;
+  background: transparent;
+  color: #161411;
+  font-family:
+    'Manrope',
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+}
+
+.page main {
+  position: relative;
+  z-index: 1;
+}
+
+.heroSection {
+  padding: clamp(118px, 14vh, 148px) clamp(20px, 4vw, 48px) clamp(56px, 8vh, 88px);
+}
+
+.inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.heroHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: start;
+  gap: clamp(24px, 4vw, 64px);
+  margin-bottom: clamp(36px, 5vh, 52px);
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8f6b21;
+  margin-bottom: 14px;
+}
+
+.headline {
+  margin: 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(2.5rem, 4.6vw, 4.1rem);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.028em;
+  color: #161411;
+}
+
+.heroRight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+  padding-top: 28px;
+}
+
+.subhead {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: #4f483e;
+}
+
+.ctaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 10px;
+  border: 1px solid #161411;
+  background: #161411;
+  color: #fcfbf8;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    transform 160ms ease;
+}
+
+.primaryBtn:hover {
+  background: #2b261f;
+  transform: translateY(-1px);
+}
+
+.secondaryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 10px;
+  border: 1px solid #d9d1c2;
+  background: transparent;
+  color: #161411;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease;
+}
+
+.secondaryBtn:hover {
+  border-color: #b8aa93;
+  background: rgba(212, 175, 55, 0.08);
+}
+
+/* Painterly gold live stage */
+.stageFrame {
+  position: relative;
+  width: 100%;
+  height: clamp(460px, 64vh, 660px);
+  border-radius: 22px;
+  overflow: hidden;
+  background-color: #18130d;
+  box-shadow:
+    0 24px 64px rgba(20, 15, 7, 0.14),
+    inset 0 0 0 1px rgba(255, 240, 200, 0.16);
+}
+
+.backdropImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 58% 42%;
+  transform: scale(1.06);
+  pointer-events: none;
+}
+
+.backdropScrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 18%, rgba(236, 198, 108, 0.2) 0%, transparent 60%),
+    linear-gradient(180deg, rgba(16, 12, 7, 0.06) 0%, rgba(16, 12, 7, 0.26) 100%);
+  pointer-events: none;
+}
+
+.workspaceStage {
+  position: absolute;
+  inset: 34px 36px 0 36px;
+  display: flex;
+}
+
+.workspaceWindow {
+  position: relative;
+  flex: 1;
+  border-radius: 16px 16px 0 0;
+  overflow: hidden;
+  background: #faf6ea;
+  box-shadow:
+    0 28px 72px rgba(10, 7, 3, 0.52),
+    0 0 0 1px rgba(255, 248, 232, 0.28);
+}
+
+.workspaceScaled {
+  width: 120%;
+  height: 120%;
+  transform: scale(0.833);
+  transform-origin: top left;
+}
+
+.phoneStage {
+  position: absolute;
+  inset: 22px 16px 0 16px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.phoneScaler {
+  transform: scale(1.26);
+  transform-origin: top center;
+}
+
+.loadingFallback {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: #faf6ea;
+  color: #6b6358;
+  font-size: 0.95rem;
+}
+
+/* Flipped Governed in Practice + Harvey Interactive Showcase */
+.workflowSection {
+  padding: clamp(56px, 8vh, 88px) clamp(20px, 4vw, 48px);
+  border-top: 1px solid rgba(206, 192, 166, 0.45);
+}
+
+.workflowGridFlipped {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  align-items: start;
+  gap: clamp(32px, 5vw, 72px);
+}
+
+.harveySection {
+  padding: clamp(64px, 9vh, 96px) clamp(20px, 4vw, 48px);
+  border-top: 1px solid rgba(206, 192, 166, 0.45);
+}
+
+.harveyHeader {
+  margin-bottom: clamp(28px, 4vh, 44px);
+}
+
+.harveySplit {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  align-items: start;
+  gap: clamp(28px, 4.5vw, 60px);
+}
+
+.harveyVisualStage {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  height: 448px;
+  padding: 22px;
+  display: grid;
+  align-items: center;
+  background-color: #211910;
+  background-image:
+    radial-gradient(ellipse at 20% 82%, rgba(226, 191, 92, 0.24) 0%, transparent 56%),
+    linear-gradient(135deg, #211910 0%, #4b371e 48%, #9a7432 82%, #2c2114 100%);
+  box-shadow:
+    0 20px 48px rgba(24, 18, 9, 0.14),
+    inset 0 0 0 1px rgba(255, 244, 216, 0.26);
+}
+
+.harveyStageBackdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.harveyPreviewSlot {
+  position: relative;
+  z-index: 2;
+  grid-area: 1 / 1;
+  width: 100%;
+}
+
+.harveyPreviewCard {
+  background: #fffdf9;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 248, 232, 0.72);
+  box-shadow: 0 22px 52px rgba(10, 7, 3, 0.32);
+  padding: 18px 20px;
+  height: 392px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.harveyPreviewTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #ede5d6;
+}
+
+.harveyDocMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #161411;
+}
+
+.harveyBadge {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.harveyDocSplit {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  gap: 14px;
+  min-height: 0;
+}
+
+.harveyDocPane {
+  padding: 14px;
+  border-radius: 12px;
+  background: #faf6ee;
+  border: 1px solid #e7dfd0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.harveyDocEyebrow {
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #847765;
+}
+
+.harveyDocBody {
+  margin: 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 0.88rem;
+  line-height: 1.52;
+  color: #1f1b16;
+}
+
+.harveySourcesRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.harveySourceChip {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #ffffff;
+  border: 1px solid #e2d9c8;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #5b5349;
+}
+
+.harveyPhilPane {
+  padding: 14px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #e9e1d3;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.harveyPhilHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: #161411;
+}
+
+.harveyPhilMark {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #161411;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.harveyPhilMarkImg {
+  width: 12px;
+  height: 12px;
+  object-fit: contain;
+}
+
+.harveyPhilText {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: #3f3931;
+}
+
+.harveyPhilFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.harveyStatusPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #eef8f1;
+  color: #15803d;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.harveyActionPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #161411;
+  color: #fffdf9;
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+/* Harvey iconic thin-hairline accordion on RIGHT */
+.harveyAccordion {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(182, 166, 138, 0.52);
+}
+
+.harveyRow {
+  width: 100%;
+  text-align: left;
+  padding: 20px 4px;
+  border: 0;
+  border-bottom: 1px solid rgba(182, 166, 138, 0.52);
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: color 180ms ease;
+}
+
+.harveyRowTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.harveyRowTitle {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.32rem;
+  font-weight: 400;
+  line-height: 1.25;
+  color: #7d7468;
+  transition: color 180ms ease;
+}
+
+.harveyRow:hover .harveyRowTitle,
+.harveyRowActive .harveyRowTitle {
+  color: #161411;
+  font-weight: 500;
+}
+
+.harveyRowWs {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.harveyRowBodyWrap {
+  overflow: hidden;
+}
+
+.harveyRowSummary {
+  margin: 10px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.58;
+  color: #3f3931;
+}
+
+@media (max-width: 1023px) {
+  .workflowGridFlipped,
+  .harveySplit,
+  .harveyDocSplit {
+    grid-template-columns: 1fr;
+  }
+
+  .harveyVisualStage {
+    height: auto;
+  }
+
+  .harveyPreviewCard {
+    height: auto;
+  }
+}
+
+/* 3-column architectural pillars */
+.pillarsSection {
+  padding: clamp(56px, 8vh, 92px) clamp(20px, 4vw, 48px);
+  border-top: 1px solid #ece5d8;
+}
+
+.sectionHeading {
+  margin: 0 0 36px;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  color: #161411;
+}
+
+.pillarsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.pillarCard {
+  padding: 28px;
+  border-radius: 16px;
+  border: 1px solid #e7dfd1;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.pillarEyebrow {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8f6b21;
+}
+
+.pillarTitle {
+  margin: 8px 0 10px;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 400;
+  line-height: 1.18;
+  color: #161411;
+}
+
+.pillarBody {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #544d43;
+}
+
+.pillarHighlight {
+  padding-top: 14px;
+  border-top: 1px solid #efe8dc;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #8f6b21;
+}
+
+/* Governed workflow band */
+.workflowSection {
+  padding: clamp(56px, 8vh, 92px) clamp(20px, 4vw, 48px);
+  border-top: 1px solid #ece5d8;
+}
+
+.workflowGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(28px, 4vw, 60px);
+  align-items: start;
+}
+
+.workflowTitle {
+  margin: 0 0 14px;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(1.75rem, 2.8vw, 2.4rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: #161411;
+}
+
+.workflowSub {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #544d43;
+}
+
+.stepsList {
+  display: flex;
+  flex-direction: column;
+}
+
+.stepRow {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 16px;
+  padding: 20px 0;
+  border-bottom: 1px solid #e7dfd1;
+}
+
+.stepRow:first-child {
+  padding-top: 0;
+}
+
+.stepNum {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.15rem;
+  color: #8f6b21;
+}
+
+.stepTitle {
+  margin: 0 0 4px;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: #161411;
+}
+
+.stepDetail {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #5b5349;
+}
+
+/* Explore other solutions */
+.otherSection {
+  padding: clamp(44px, 6vh, 72px) clamp(20px, 4vw, 48px) clamp(48px, 6vh, 72px);
+  border-top: 1px solid rgba(206, 192, 166, 0.45);
+}
+
+/* Harvey-style editorial FAQs at the end */
+.faqSection {
+  padding: clamp(48px, 7vh, 80px) clamp(20px, 4vw, 48px) clamp(72px, 10vh, 108px);
+  border-top: 1px solid rgba(206, 192, 166, 0.45);
+}
+
+.faqHeading {
+  margin: 0 0 clamp(24px, 3.5vh, 36px);
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: #161411;
+}
+
+.faqList {
+  border-top: 1px solid rgba(182, 166, 138, 0.52);
+}
+
+.faqRow {
+  border-bottom: 1px solid rgba(182, 166, 138, 0.52);
+}
+
+.faqTrigger {
+  width: 100%;
+  padding: 24px 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  text-align: left;
+  color: #161411;
+  transition: color 160ms ease;
+}
+
+.faqTrigger:hover {
+  color: #5b4314;
+}
+
+.faqQuestion {
+  max-width: 72ch;
+  font-size: 1.06rem;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+
+.faqChevron {
+  flex-shrink: 0;
+  color: #4f483e;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faqChevronOpen {
+  transform: rotate(180deg);
+}
+
+.faqAnswerWrap {
+  overflow: hidden;
+}
+
+.faqAnswer {
+  margin: 0 0 24px;
+  max-width: 76ch;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: #4f483e;
+}
+
+.otherGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.otherCard {
+  padding: 24px 26px;
+  border-radius: 16px;
+  border: 1px solid #e5ddd0;
+  background: #ffffff;
+  text-decoration: none;
+  color: #161411;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.otherCard:hover {
+  border-color: #c8b89a;
+  box-shadow: 0 12px 30px rgba(24, 18, 9, 0.06);
+}
+
+.otherTitle {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.otherSub {
+  font-size: 0.86rem;
+  color: #5b5349;
+}
+
+@media (max-width: 1023px) {
+  .heroHeader,
+  .pillarsGrid,
+  .workflowGrid,
+  .otherGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .heroRight {
+    padding-top: 0;
+  }
+
+  .stageFrame {
+    height: 460px;
+  }
+
+  .workspaceStage {
+    inset: 22px 16px 0 16px;
+  }
+
+  .workspaceScaled {
+    width: 160%;
+    height: 160%;
+    transform: scale(0.625);
+  }
+
+  .phoneScaler {
+    transform: scale(1.02);
+  }
+}
+
+@media (max-width: 639px) {
+  .workspaceScaled {
+    width: 210%;
+    height: 210%;
+    transform: scale(0.476);
+  }
+
+  .phoneScaler {
+    transform: scale(0.86);
+  }
+}
+
+.page[data-audience='funders'],
+.page[data-audience='communities'] {
+  background: #faf6ea;
+}
+
+.recordSection {
+  padding: clamp(48px, 7vh, 80px) clamp(20px, 4vw, 48px);
+  border-top: 1px solid rgba(22, 20, 17, 0.1);
+}
+
+.recordHeading {
+  margin: 0 0 28px;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(1.7rem, 2.6vw, 2.2rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: #161411;
+}
+
+.recordList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.recordItem {
+  margin-right: 28px;
+  padding: 0 28px 0 0;
+  border-right: 1px solid rgba(22, 20, 17, 0.12);
+}
+
+.recordItem:last-child {
+  margin-right: 0;
+  padding-right: 0;
+  border-right: 0;
+}
+
+.recordTitle {
+  margin: 0 0 10px;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: #161411;
+}
+
+.recordBody {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #4f483e;
+}
+
+.page[data-audience='funders'] .stageFrame {
+  height: clamp(400px, 54vh, 540px);
+  border: 1px solid rgba(22, 20, 17, 0.14);
+  border-radius: 2px;
+  background: #fffdf8;
+  box-shadow: none;
+}
+
+.page[data-audience='funders'] .backdropImg,
+.page[data-audience='funders'] .backdropScrim,
+.page[data-audience='funders'] .harveyStageBackdrop,
+.page[data-audience='communities'] .backdropImg,
+.page[data-audience='communities'] .backdropScrim,
+.page[data-audience='communities'] .harveyStageBackdrop {
+  display: none;
+}
+
+.page[data-audience='funders'] .workspaceWindow,
+.page[data-audience='funders'] .harveyVisualStage {
+  border-radius: 2px 2px 0 0;
+  background: #fffdf8;
+  background-image: none;
+  box-shadow: none;
+}
+
+.page[data-audience='funders'] .harveyVisualStage {
+  border: 1px solid rgba(22, 20, 17, 0.14);
+  border-radius: 2px;
+}
+
+.page[data-audience='funders'] .eyebrow,
+.page[data-audience='funders'] .stepNum,
+.page[data-audience='communities'] .eyebrow {
+  color: #6b6358;
+}
+
+.page[data-audience='funders'] .stepsList {
+  order: 2;
+}
+
+.page[data-audience='communities'] .heroHeader,
+.page[data-audience='communities'] .workflowGridFlipped {
+  grid-template-columns: minmax(0, 640px);
+}
+
+.page[data-audience='communities'] .workflowCopy {
+  order: -1;
+}
+
+.page[data-audience='communities'] .heroRight {
+  padding-top: 0;
+}
+
+.page[data-audience='communities'] .headline {
+  font-size: clamp(2.7rem, 5.2vw, 4.4rem);
+}
+
+.page[data-audience='communities'] .stageFrame {
+  height: clamp(500px, 68vh, 640px);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.page[data-audience='communities'] .harveyVisualStage {
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  background-image: none;
+  box-shadow: none;
+}
+
+.page[data-audience='communities'] .harveyPreviewCard {
+  height: auto;
+  min-height: 280px;
+  border: 1px solid rgba(22, 20, 17, 0.12);
+  border-radius: 2px;
+  box-shadow: none;
+}
+
+.page[data-audience='communities'] .recordList {
+  grid-template-columns: 1fr;
+  max-width: 640px;
+  border-top: 1px solid rgba(22, 20, 17, 0.12);
+}
+
+.page[data-audience='communities'] .recordItem {
+  margin: 0;
+  padding: 18px 0;
+  border-right: 0;
+  border-bottom: 1px solid rgba(22, 20, 17, 0.12);
+}
+
+.page[data-audience='funders'] .primaryBtn,
+.page[data-audience='funders'] .secondaryBtn,
+.page[data-audience='communities'] .primaryBtn,
+.page[data-audience='communities'] .secondaryBtn {
+  border-radius: 2px;
+}
+
+@media (max-width: 767px) {
+  .recordList {
+    grid-template-columns: 1fr;
+  }
+
+  .recordItem {
+    margin: 0;
+    padding: 16px 0;
+    border-right: 0;
+    border-bottom: 1px solid rgba(22, 20, 17, 0.12);
+  }
+}

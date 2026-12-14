@@ -1,0 +1,367 @@
+/* Apple-style Focus Choreography & Staggered Callout Formation */
+
+.focusControlsRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 32px;
+  z-index: 10;
+}
+
+.focusHintPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(244, 244, 245, 0.78);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+.focusHintDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--service-accent, #ebc969);
+  box-shadow: 0 0 10px rgba(var(--service-rgb), 0.75);
+}
+
+.focusModeBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(18, 21, 28, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: rgba(248, 247, 244, 0.88);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    border-color 180ms ease,
+    background 180ms ease,
+    transform 180ms ease;
+}
+
+.focusModeBtn:hover {
+  border-color: var(--service-accent, #ebc969);
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(-1px);
+}
+
+.focusModeBtnActive {
+  border-color: var(--service-accent, #ebc969);
+  background: rgba(var(--service-rgb), 0.18);
+  color: #ffffff;
+}
+
+/* Stage Layout Modes */
+.stageFocusedLaptop {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 304px;
+  gap: 24px;
+  align-items: center;
+  width: 100%;
+  padding: 6px 8px 4px;
+  perspective: 1900px;
+}
+
+.stageFocusedPhone {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(230px, 1fr) 296px minmax(230px, 1fr);
+  gap: 26px;
+  align-items: center;
+  width: 100%;
+  padding: 6px 8px 4px;
+  perspective: 1900px;
+}
+
+.deviceFocusedCenter {
+  position: relative;
+  z-index: 4;
+  transform: rotateY(0deg) rotateX(0deg) translateY(-2px) !important;
+  filter: drop-shadow(0 30px 52px rgba(var(--service-rgb), 0.24));
+  will-change: transform, filter;
+  transition:
+    transform 640ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 440ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.phoneSwipeOutLeft {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 262px;
+  z-index: 1;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: mlPhoneSwipeOutLeft 760ms cubic-bezier(0.22, 1, 0.36, 1) 140ms forwards;
+}
+
+.phoneSwipeInLeft {
+  will-change: transform, opacity;
+  animation: mlPhoneSwipeInLeft 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.laptopCloseSwipeOut {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: min(780px, 72%);
+  z-index: 1;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: mlLaptopCloseAndSwipeRight 980ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.laptopSwipeInRight {
+  will-change: transform, opacity;
+  animation: mlLaptopSwipeInRight 820ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes mlPhoneSwipeOutLeft {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, -50%, 0) rotateY(11deg) rotateX(4deg) scale(1);
+  }
+  32% {
+    opacity: 0.92;
+    transform: translate3d(-18px, -49%, 0) rotateY(15deg) rotateX(3deg) scale(0.97);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-36vw, -47%, 0) rotateY(22deg) rotateZ(-3deg) scale(0.9);
+  }
+}
+
+@keyframes mlPhoneSwipeInLeft {
+  0% {
+    opacity: 0;
+    transform: translate3d(-24vw, 4px, 0) rotateY(20deg) rotateZ(-3deg) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateY(11deg) rotateX(4deg) scale(1);
+  }
+}
+
+@keyframes mlLaptopCloseAndSwipeRight {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, -50%, 0) rotateY(-13deg) rotateX(5.5deg) scale(1);
+  }
+  48% {
+    opacity: 0.94;
+    transform: translate3d(24px, -46%, 0) rotateY(-15deg) rotateX(7deg) scale(0.96);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(38vw, -43%, 0) rotateY(-20deg) rotateX(6deg) scale(0.88);
+  }
+}
+
+@keyframes mlLaptopSwipeInRight {
+  0% {
+    opacity: 0;
+    transform: translate3d(26vw, 4px, 0) rotateY(-20deg) rotateX(6deg) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateY(-13deg) rotateX(5.5deg) scale(1);
+  }
+}
+
+.deviceHidden {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phoneSwipeOutLeft,
+  .laptopCloseSwipeOut {
+    display: none;
+    animation: none;
+  }
+  .phoneSwipeInLeft,
+  .laptopSwipeInRight {
+    animation: none;
+  }
+}
+
+.deviceClickableHint {
+  position: relative;
+  cursor: pointer;
+}
+
+.deviceFocusPromptTag {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--service-rgb), 0.55);
+  background: rgba(14, 17, 24, 0.92);
+  color: var(--service-accent, #ebc969);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  transition:
+    opacity 200ms ease,
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.deviceClickableHint:hover .deviceFocusPromptTag {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Staggered Misaligned Floating Callout Formation */
+.calloutColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 8px 4px;
+}
+
+.calloutColumnLeft {
+  align-items: flex-end;
+}
+
+.calloutColumnRight {
+  align-items: flex-start;
+}
+
+.calloutCard {
+  width: 100%;
+  max-width: 320px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(180deg, rgba(24, 27, 36, 0.86) 0%, rgba(14, 17, 24, 0.92) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  color: #f8f7f4;
+  text-align: left;
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transform: translate3d(var(--stagger-x, 0px), 0, 0) rotate(var(--card-rot, 0deg));
+  animation: mlCalloutEnter 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease,
+    box-shadow 220ms ease;
+}
+
+.calloutCardClickable {
+  cursor: pointer;
+}
+
+.calloutCardClickable:hover,
+.calloutCardClickable:focus-visible {
+  border-color: var(--callout-accent, var(--service-accent, #ebc969));
+  transform: translate3d(var(--stagger-x, 0px), -3px, 0) rotate(0deg) scale(1.02);
+  box-shadow:
+    0 22px 46px rgba(0, 0, 0, 0.56),
+    0 0 0 1px rgba(var(--callout-rgb, var(--service-rgb)), 0.45);
+  outline: none;
+}
+
+.calloutCardActive {
+  border-color: var(--callout-accent, var(--service-accent, #ebc969));
+  background: linear-gradient(
+    180deg,
+    rgba(var(--callout-rgb, var(--service-rgb)), 0.16) 0%,
+    rgba(16, 19, 28, 0.94) 100%
+  );
+  box-shadow:
+    0 20px 44px rgba(0, 0, 0, 0.54),
+    0 0 0 1px var(--callout-accent, var(--service-accent, #ebc969));
+}
+
+.calloutIconBox {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: rgba(var(--callout-rgb, var(--service-rgb)), 0.16);
+  border: 1px solid rgba(var(--callout-rgb, var(--service-rgb)), 0.42);
+  color: var(--callout-accent, var(--service-accent, #ebc969));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.calloutTextCol {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.calloutTitle {
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #f8f7f4;
+  letter-spacing: -0.01em;
+}
+
+.calloutDetail {
+  font-size: 12px;
+  line-height: 1.42;
+  color: rgba(244, 244, 245, 0.72);
+}
+
+@keyframes mlCalloutEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(calc(var(--stagger-x, 0px) + 14px), 16px, 0)
+      rotate(var(--card-rot, 0deg)) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(var(--stagger-x, 0px), 0, 0) rotate(var(--card-rot, 0deg)) scale(1);
+  }
+}
+
+@media (max-width: 1024px) {
+  .stageFocusedLaptop,
+  .stageFocusedPhone {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .calloutColumnLeft,
+  .calloutColumnRight {
+    align-items: center;
+    width: 100%;
+  }
+
+  .calloutCard {
+    transform: none;
+    max-width: 520px;
+  }
+}

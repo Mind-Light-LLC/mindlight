@@ -1,0 +1,189 @@
+/*
+ * Task result view (cell C5): a finished background task opened in a Phil-sized window.
+ * Theme tokens only; light (morning) and evening scenes both resolve through --ml-*.
+ */
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  font-family: 'Manrope', sans-serif;
+  color: var(--ml-color-text-primary);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ml-color-text-muted);
+}
+
+.summary {
+  margin: 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.02rem;
+  line-height: 1.5;
+}
+
+.asked {
+  margin: 0;
+  max-height: 9rem;
+  overflow-y: auto;
+  padding: 0.7rem 0.85rem;
+  border-radius: 0.75rem;
+  background: var(--ml-color-surface-card);
+  border: 1px solid var(--ml-color-border-subtle);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.steps,
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 1.6rem 1fr;
+  gap: 0.6rem;
+  align-items: start;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.stepIndex {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: var(--ml-color-surface-card);
+  border: 1px solid var(--ml-color-border-subtle);
+}
+
+.stepPending {
+  color: var(--ml-color-text-muted);
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 0.75rem;
+  background: var(--ml-color-surface-card);
+  border: 1px solid var(--ml-color-border-subtle);
+}
+
+.itemHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.itemTitle {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.itemWs {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ml-color-text-muted);
+}
+
+.itemDesc {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+.itemActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.created {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.86rem;
+}
+
+.muted {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--ml-color-text-muted);
+}
+
+.notice {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  width: 100%;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.ask {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0 0.35rem 0 0.95rem;
+  border-radius: 999px;
+  background: var(--ml-color-surface-card);
+  border: 1px solid var(--ml-color-border-subtle);
+}
+
+.askInput {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ml-color-text-primary);
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.88rem;
+}
+
+.askInput::placeholder {
+  color: var(--ml-color-text-muted);
+}
+
+.ask:focus-within {
+  border-color: var(--ml-color-accent-gold);
+}

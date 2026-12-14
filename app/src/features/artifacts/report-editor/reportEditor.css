@@ -1,0 +1,304 @@
+.report-editor {
+  color: var(--ml-color-text-primary, #262923);
+  background: var(--ml-color-surface-card, #f5f3ee);
+  padding: 1rem;
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.report-controls,
+.report-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+.report-editor button {
+  min-height: 44px;
+}
+.report-editor button[aria-pressed='true'] {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+.report-editor summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding: 0.55rem 0;
+  font-weight: 600;
+}
+.report-editor :focus-visible {
+  outline: 2px solid var(--ml-color-text-primary, #262923);
+  outline-offset: 3px;
+}
+.report-note {
+  font-size: 0.875rem;
+}
+.report-error,
+.report-proposal {
+  border: 1px solid currentColor;
+  padding: 0.8rem;
+}
+.report-paper {
+  background: #fff;
+  color: #1a1a17;
+  border: 1px solid #b8b5ae;
+  border-top: 5px solid;
+  padding: 1.1rem;
+  font-family: 'Liberation Sans', Arial, sans-serif;
+  min-width: 0;
+}
+.report-paper header {
+  margin-bottom: 1rem;
+}
+.report-paper .tiptap {
+  min-height: 200px;
+}
+.report-paper .tiptap:focus-visible {
+  outline-color: #1a1a17;
+}
+.report-paper .tiptap a {
+  color: #1c4f85;
+  text-decoration: underline;
+}
+.report-paper table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.report-paper td,
+.report-paper th {
+  border: 1px solid #76736c;
+  padding: 0.5rem;
+  vertical-align: top;
+  position: relative;
+}
+.report-paper .selectedCell {
+  background: #e2e9ed;
+}
+.report-metric {
+  background: #f0f1eb;
+  border-left: 3px solid #50594c;
+  padding: 0.75rem;
+  margin: 0.75rem 0;
+}
+.report-preview {
+  width: 100%;
+  height: 65vh;
+}
+@media (min-width: 768px) {
+  .report-paper {
+    padding: 2.5rem;
+  }
+}
+
+/* ── The Studio (T400) ──────────────────────────────────────────────────────
+   Status strip on top, then three columns: sections, paper, sources. Below
+   xl the rails fold under the paper; below lg everything is one column. The
+   paper stays white in both scenes on purpose: it is the organization's
+   document, not a workspace surface, and the one colour on it is theirs. */
+.report-status {
+  justify-content: flex-start;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--ml-color-border-subtle, rgba(26, 26, 23, 0.08));
+  border-radius: 12px;
+  background: var(--ml-color-surface-elevated, #fffdf7);
+}
+.report-status__actions {
+  margin-left: auto;
+}
+.report-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+.report-pill::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.report-pill--ok {
+  color: var(--ml-color-success, #377a41);
+  background: color-mix(in srgb, var(--ml-color-success, #377a41) 12%, transparent);
+  border-color: color-mix(in srgb, var(--ml-color-success, #377a41) 30%, transparent);
+}
+.report-pill--warn {
+  color: var(--ml-color-warning, #9b5f00);
+  background: color-mix(in srgb, var(--ml-color-warning, #9b5f00) 12%, transparent);
+  border-color: color-mix(in srgb, var(--ml-color-warning, #9b5f00) 30%, transparent);
+}
+.report-studio {
+  display: grid;
+  grid-template-columns: minmax(0, 232px) minmax(0, 1fr) minmax(0, 300px);
+  gap: 1rem;
+  align-items: start;
+}
+.report-studio__main {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+.report-rail {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+.report-panel {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--ml-color-border-subtle, rgba(26, 26, 23, 0.08));
+  border-radius: 14px;
+  background: var(--ml-color-surface-elevated, #fffdf7);
+  min-width: 0;
+}
+.report-panel__title {
+  margin: 0 0 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ml-color-text-muted, #6b6a64);
+}
+.report-panel .report-note {
+  margin: 0.35rem 0 0;
+}
+.report-outline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 2px;
+}
+.report-outline__link {
+  width: 100%;
+  min-height: 36px;
+  padding: 0.35rem 0.5rem;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.report-outline__link:hover {
+  background: var(--ml-color-surface-muted, rgba(26, 26, 23, 0.04));
+}
+.report-outline__item--2 .report-outline__link {
+  padding-left: 1.1rem;
+  font-weight: 500;
+}
+.report-outline__item--3 .report-outline__link {
+  padding-left: 1.7rem;
+  font-weight: 500;
+  font-size: 0.8rem;
+}
+.report-meta {
+  margin: 0;
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+}
+.report-meta > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.report-meta dt {
+  color: var(--ml-color-text-muted, #6b6a64);
+}
+.report-meta dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.report-facts,
+.report-trail {
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+}
+.report-fact--warn {
+  color: var(--ml-color-warning, #9b5f00);
+}
+.report-trail li {
+  display: grid;
+  grid-template-columns: 12px 1fr;
+  gap: 0.5rem;
+  align-items: start;
+}
+.report-trail li::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: var(--ml-workspace-accent, #22c55e);
+}
+.report-trail span {
+  display: block;
+  color: var(--ml-color-text-muted, #6b6a64);
+}
+@media (max-width: 1279px) {
+  .report-studio {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+  }
+  .report-studio > .report-rail:first-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 1023px) {
+  .report-studio {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.report-outline__link[aria-current='true'] {
+  background: color-mix(in srgb, var(--ml-workspace-accent, #22c55e) 12%, transparent);
+  color: var(--ml-finance-series-3, #047857);
+}
+
+/* ── The export drawer (T403) ───────────────────────────────────────────────
+   Format, sections, marks, source check, one download. Read-only lines use
+   the rail's fact list so the drawer and the rail cannot disagree. */
+.report-drawer {
+  display: grid;
+  gap: 1.1rem;
+}
+.report-drawer__sections {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.25rem;
+}
+.report-drawer__sections label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 36px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.report-drawer__sections .report-outline__item--2 label {
+  padding-left: 1.1rem;
+  font-weight: 500;
+}
+.report-drawer__sections .report-outline__item--3 label {
+  padding-left: 1.7rem;
+  font-weight: 500;
+  font-size: 0.85rem;
+}

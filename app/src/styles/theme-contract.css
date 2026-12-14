@@ -1,0 +1,808 @@
+/**
+ * Semantic UI tokens — loaded after global/design-system CSS so variables win.
+ * Components should prefer these over hard-coded fills in new UI (Phil shell + dashboard chrome).
+ */
+:root[data-theme='light'][data-skin='default'] {
+  --ml-color-bg-app: #fafafa;
+  --ml-color-bg-surface: rgba(255, 255, 255, 0.96);
+  --ml-color-bg-elevated: rgba(244, 244, 245, 0.92);
+  --ml-color-border-subtle: rgba(15, 23, 42, 0.06);
+  --ml-color-border-strong: rgba(28, 28, 24, 0.1);
+  --ml-color-text-primary: #111827;
+  --ml-color-text-muted: #64748b;
+  --ml-color-accent-gold: #8b6c2f;
+  --ml-color-accent-gold-soft: rgba(212, 175, 55, 0.12);
+  --ml-shadow-soft: 0 10px 28px rgba(28, 28, 24, 0.06);
+}
+
+:root[data-theme='dark'][data-skin='default'] {
+  --ml-color-bg-app: #0c0e12;
+  --ml-color-bg-surface: rgba(22, 26, 34, 0.94);
+  --ml-color-bg-elevated: rgba(17, 20, 27, 0.92);
+  --ml-color-border-subtle: rgba(248, 250, 252, 0.08);
+  --ml-color-border-strong: rgba(248, 250, 252, 0.14);
+  --ml-color-text-primary: #f1f5f9;
+  --ml-color-text-muted: #94a3b8;
+  --ml-color-accent-gold: #e8d48b;
+  --ml-color-accent-gold-soft: rgba(212, 175, 55, 0.14);
+  --ml-shadow-soft: 0 12px 36px rgba(0, 0, 0, 0.35);
+}
+
+:root[data-theme='light'][data-skin='glass'],
+:root[data-theme='light'][data-skin='default'] {
+  --ml-glass-bg-light: rgba(255, 255, 255, 0.82);
+  --ml-glass-border-light: rgba(15, 23, 42, 0.08);
+  --ml-glass-shadow-light: 0 16px 48px rgba(15, 23, 42, 0.08);
+}
+
+:root[data-theme='light'][data-skin='glass'] {
+  --ml-color-bg-app: #f8fafc;
+  --ml-color-bg-surface: rgba(255, 255, 255, 0.72);
+  --ml-color-bg-elevated: rgba(255, 255, 255, 0.55);
+  --ml-color-border-subtle: rgba(15, 23, 42, 0.08);
+  --ml-color-border-strong: rgba(15, 23, 42, 0.12);
+  --ml-color-text-primary: #0f172a;
+  --ml-color-text-muted: #64748b;
+  --ml-color-accent-gold: #8b6c2f;
+  --ml-color-accent-gold-soft: rgba(212, 175, 55, 0.14);
+  --ml-shadow-soft: 0 16px 48px rgba(15, 23, 42, 0.08);
+}
+
+:root[data-theme='dark'][data-skin='glass'] {
+  --ml-color-bg-app: #06080d;
+  --ml-color-bg-surface: rgba(22, 28, 38, 0.65);
+  --ml-color-bg-elevated: rgba(17, 22, 30, 0.52);
+  --ml-color-border-subtle: rgba(226, 232, 240, 0.1);
+  --ml-color-border-strong: rgba(226, 232, 240, 0.16);
+  --ml-color-text-primary: #f8fafc;
+  --ml-color-text-muted: #94a3b8;
+  --ml-color-accent-gold: #f0dfa0;
+  --ml-color-accent-gold-soft: rgba(212, 175, 55, 0.18);
+  --ml-shadow-soft: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+/**
+ * Workspace glass material tiers (chrome / surface / overlay).
+ * Single value source for src/styles/tokens.glass.ts and the glass kit at
+ * src/components/ui/glass/. Extends the --ml-glass-*-light family above.
+ * Defined on :root (not theme-scoped) so portal-rendered overlays (tooltips,
+ * popovers) inherit them outside the workspace shell subtree.
+ */
+:root {
+  /* The letter-drafting accent, declared at bare :root so it resolves outside
+     the scene layer too, then given a real arm in each scene below.
+
+     WHY A NEW NAME RATHER THAN A WORKSPACE ACCENT. Phil's letter sheet is one
+     surface, not a workspace: it opens over Donors, Grants or Home alike, and
+     `workspaceAccent.phil` is deliberately brand gold because Phil shares
+     Home's identity. Gold label over gold prose over warm paper is what made
+     the sheet unreadable, and that is the defect this token exists to fix. It
+     is NOT added to `workspaceAccent` or to design-system.manifest.json,
+     because it names a surface rather than a workspace and the palette tests
+     pair those two by workspace.
+
+     The bare arm is the MORNING one, matching the rule in workspaceTheme.ts:
+     everything outside the dashboard is light today. */
+  --ml-letter-accent: #6d28d9;
+  --ml-letter-accent-fill: #7c3aed;
+  --ml-letter-accent-soft: rgba(124, 58, 237, 0.09);
+  /* Media overlays: chips, scrims and buttons that sit ON user-supplied images
+     (a satellite photo, an event cover). These are declared at bare :root and
+     are DELIBERATELY scene-invariant. Their backdrop is an arbitrary photo, not
+     the app ground, so flipping them with the morning/evening scene would break
+     contrast against the one thing they actually sit on. Anything sitting on
+     the app's own surface must use --ml-glass-* instead, which does flip. */
+  /* Status hues, declared at bare :root so they resolve EVERYWHERE, then
+     overridden per scene below. The scene arms are scoped
+     [data-ml-scene] [data-scene-native], which does not reach public pages: the
+     guest RSVP page renders outside the dashboard entirely. --ml-color-surface-card
+     was declared only in those arms until 2026-09-02 and silently painted white on
+     ~92 consumers the moment it escaped them; it is declared below now, and this
+     file is not repeating that mistake for any other token. The bare values
+     are the morning (light) set, because every surface outside the dashboard is
+     light today.
+     Pinned by src/styles/themeContract.status.test.ts. */
+  /* Darkened 2026-08-26 by the contrast matrix, which measured every ink
+     against every declared ground for the first time. The light status hues
+     had never cleared AA on warm paper: warning read 3.17:1 on the rail and
+     white-on-warning read 3.64:1. Hue held, lightness only. */
+  /* The raised-card ground, declared here since 2026-09-02 (D1.5). Before
+     that it lived only in the two scene arms, and its ~67 consumers, the
+     primary tab nav of ten workspaces among them, silently painted their #fff
+     fallback anywhere the scene attribute was absent. Morning literal, like
+     every other bare value in this block; both arms still override it. */
+  --ml-color-surface-card: #ffffff;
+  --ml-color-success: #377a41;
+  --ml-color-success-ink: #ffffff;
+  --ml-color-warning: #9b5f00;
+  --ml-color-warning-ink: #ffffff;
+  --ml-color-danger: #c0392b;
+  --ml-color-danger-ink: #ffffff;
+  --ml-color-info: #1572aa;
+  --ml-color-info-ink: #ffffff;
+  --ml-media-overlay-dark: rgba(10, 10, 10, 0.88);
+  --ml-media-overlay-scrim: rgba(0, 0, 0, 0.55);
+  --ml-media-overlay-light: rgba(255, 255, 255, 0.92);
+  --ml-media-ink-on-dark: #f6f4ee;
+  --ml-media-ink-on-light: #14110a;
+  /* Ground shown while a media slot is empty or still loading. */
+  --ml-media-placeholder: var(--ml-glass-surface-bg, rgba(120, 116, 104, 0.14));
+  /* Finance series: rank IS the encoding, so shade carries meaning and hue does
+     not. Ordered most-significant first. The dark arm inverts lightness while
+     preserving that order, because #064e3b vanishes on a near-black ground. */
+  --ml-finance-series-1: #064e3b;
+  --ml-finance-series-2: #065f46;
+  --ml-finance-series-3: #047857;
+  --ml-finance-series-4: #059669;
+  --ml-finance-series-5: #22c55e;
+  --ml-finance-series-6: #86efac;
+
+  /* Categorical series: HUE is the encoding, and the sibling of the finance
+     ramp above rather than a replacement for it. The two answer different
+     questions and must not be swapped:
+
+       finance-series  SEQUENTIAL. One hue, stepped by lightness. Use when the
+                       thing being shown is magnitude or rank, so shade means
+                       "more" and hue means nothing.
+       chart-cat       CATEGORICAL. Six hues in a FIXED order. Use when the
+                       thing being shown is identity, so hue means "which one"
+                       and lightness means nothing.
+
+     Drawing categories with the sequential ramp says program A outranks
+     program B when the chart only meant they are different programs. That is
+     the reason this ramp exists.
+
+     Assign in order and never cycle. A seventh series folds into "Other" or
+     becomes small multiples; a generated hue would land outside these checks.
+
+     MEASURED, not chosen by eye, with the dataviz validator on 2026-08-06
+     against this arm's own surface (#faf6ea). All five checks pass:
+       lightness band  all 6 inside L 0.43-0.77
+       chroma floor    all 6 >= 0.1 (nothing reads gray)
+       CVD separation  worst adjacent lime<->cyan dE 19.1 deutan
+       normal vision   worst adjacent dE 19.5
+       contrast        all 6 >= 3:1 on this surface
+     Re-run before changing any value:
+       node scripts/validate_palette.js "<the six>" --mode light --surface "#faf6ea" */
+  --ml-chart-cat-1: #2563eb;
+  --ml-chart-cat-2: #c2410c;
+  --ml-chart-cat-3: #0891b2;
+  --ml-chart-cat-4: #4d7c0f;
+  --ml-chart-cat-5: #9333ea;
+  --ml-chart-cat-6: #be185d;
+
+  /**
+   * Events workspace accent, as TEXT and icon ink.
+   *
+   * The hue is vermilion, not the old orange. Orange sat 18 degrees off the
+   * scene gold that the chrome already uses, so the workspace read as one warm
+   * wash and the accent stopped separating from its own background. Vermilion
+   * is 29 degrees off the gold: still warm, which suits events, but legible as
+   * a different colour rather than a shade of the frame.
+   *
+   * Two arms, measured rather than guessed:
+   *   dark  #f4703a on #14110b -> 6.48:1
+   *   light #b8431a on #faf6ea -> 5.04:1
+   * The previous light arm (#b45f13) measured 4.24:1, under the 4.5 floor the
+   * small uppercase stat labels need. It was recorded as passing and did not.
+   *
+   * Consumers read this through `EVENT_WORKSPACE_TOKENS.accent`, never as a hex.
+   */
+  --ml-accent-events: #b8431a;
+  --ml-accent-events-soft: rgba(184, 67, 26, 0.1);
+
+  /**
+   * Donors workspace accent, as TEXT and icon ink.
+   *
+   * The hue stays the rail's rose (#db2777 is the tab chrome literal), but that
+   * literal measures 4.26:1 on warm paper and about 3:1 on the evening ground,
+   * under the 4.5 floor small text needs, so it may not be painted as ink.
+   * Two arms, measured rather than guessed:
+   *   light #be185d on #faf6ea -> 5.6:1
+   *   dark  #f472b6 on #14110b -> 7.1:1
+   * Tint fills keep the chrome literal (a 0.06-0.12 alpha wash reads on either
+   * ground); consumers read ink through `DONOR_WORKSPACE_TOKENS.accent`.
+   */
+  --ml-accent-donors: #be185d;
+  --ml-accent-donors-soft: rgba(190, 24, 93, 0.08);
+
+  /**
+   * Verification workspace accent, as TEXT and icon ink.
+   *
+   * Teal-700, the value `workspaceAccent.verification` already holds. It stays
+   * the light arm unchanged because it measures 5.07:1 on warm paper and 5.47:1
+   * on the brightest morning tier; only the dark arm is new.
+   *
+   * The workspace had NO scene binding at all until 2026-08-25. Its `theme.ts`
+   * was written entirely in frozen slate, so teal-700 was painted as ink on the
+   * evening ground at 3.44:1 and the slate ramp beside it at 1.05:1. Having a
+   * theme module and being themed are different claims.
+   */
+  --ml-accent-verification: #0f766e;
+  --ml-accent-verification-soft: rgba(15, 118, 110, 0.1);
+  /* Label ink ON a solid verification fill. Tracks the ACCENT, not the ground:
+     white on teal-700 is 5.47:1, but white on the evening arm is 2.32:1. */
+  --ml-accent-verification-ink: #ffffff;
+
+  /* Chrome tier: nav, headers, docks. Strongest blur, lifted shadow. */
+  --ml-glass-chrome-bg: rgba(255, 255, 255, 0.78);
+  --ml-glass-chrome-bg-solid: #f4f4f5;
+  --ml-glass-chrome-border: rgba(15, 23, 42, 0.08);
+  --ml-glass-chrome-highlight: rgba(255, 255, 255, 0.65);
+  --ml-glass-chrome-shadow: 0 12px 32px rgba(15, 23, 42, 0.1);
+  --ml-glass-chrome-blur: 18px;
+  --ml-glass-chrome-saturation: 1.4;
+
+  /* Surface tier: cards, rails, panels. Quietest material. */
+  --ml-glass-surface-bg: rgba(255, 255, 255, 0.66);
+  --ml-glass-surface-bg-solid: #fafafa;
+  --ml-glass-surface-border: rgba(15, 23, 42, 0.07);
+  --ml-glass-surface-highlight: rgba(255, 255, 255, 0.55);
+  --ml-glass-surface-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --ml-glass-surface-blur: 12px;
+  --ml-glass-surface-saturation: 1.2;
+
+  /* Overlay tier: popovers, modals, tooltips. Near-opaque plate for 4.5:1 text. */
+  --ml-glass-overlay-bg: rgba(255, 255, 255, 0.92);
+  --ml-glass-overlay-bg-solid: #ffffff;
+  --ml-glass-overlay-border: rgba(15, 23, 42, 0.1);
+  --ml-glass-overlay-highlight: rgba(255, 255, 255, 0.85);
+  --ml-glass-overlay-shadow: 0 18px 48px rgba(15, 23, 42, 0.16);
+  --ml-glass-overlay-blur: 24px;
+  --ml-glass-overlay-saturation: 1.4;
+  /* Contrast plate floor inside the overlay surface (under content). */
+  --ml-glass-overlay-plate: rgba(255, 255, 255, 0.55);
+  /* Dim color for consumers that place a backdrop behind a modal overlay. */
+  --ml-glass-overlay-scrim: rgba(15, 23, 42, 0.32);
+
+  /**
+   * Button tier (the liquid-glass action material). Consumed by GlassButton in
+   * src/components/ui/glass/. This is the single standard for a glass button;
+   * before it existed, ChainButton, .ml-glass-cta, and the Programs actions each
+   * carried private values that had drifted apart.
+   *
+   * Liquid glass reads as a THIN pane, not a painted slab: a low-opacity fill so
+   * the ground shows through, a high blur with a saturation lift so what shows
+   * through stays colorful, a bright specular line along the top edge, and an
+   * ambient shadow that separates the pane from the page.
+   */
+  --ml-glass-button-radius: 9999px;
+  --ml-glass-button-blur: 20px;
+  --ml-glass-button-saturation: 1.8;
+  /* Clear (secondary / back) */
+  --ml-glass-button-bg: rgba(255, 255, 255, 0.42);
+  --ml-glass-button-bg-hover: rgba(255, 255, 255, 0.56);
+  --ml-glass-button-bg-solid: #f4f4f5;
+  --ml-glass-button-border: rgba(255, 255, 255, 0.7);
+  --ml-glass-button-ink: #2a261d;
+  /* The specular edge: bright hairline on top, faint grounding line beneath. */
+  --ml-glass-button-specular: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --ml-glass-button-underline: inset 0 -1px 0 rgba(15, 23, 42, 0.06);
+  --ml-glass-button-shadow: 0 6px 20px rgba(15, 23, 42, 0.1);
+  --ml-glass-button-shadow-hover: 0 12px 30px rgba(15, 23, 42, 0.14);
+  /* Gold (primary) */
+  --ml-glass-button-gold-bg: linear-gradient(
+    180deg,
+    rgba(238, 213, 138, 0.58) 0%,
+    rgba(203, 165, 62, 0.66) 100%
+  );
+  --ml-glass-button-gold-bg-hover: linear-gradient(
+    180deg,
+    rgba(245, 223, 156, 0.68) 0%,
+    rgba(214, 176, 74, 0.74) 100%
+  );
+  --ml-glass-button-gold-bg-solid: #d8b445;
+  --ml-glass-button-gold-border: rgba(255, 245, 214, 0.72);
+  --ml-glass-button-gold-ink: #3a2c05;
+  --ml-glass-button-gold-specular: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --ml-glass-button-gold-shadow: 0 8px 24px rgba(176, 141, 42, 0.26);
+  --ml-glass-button-gold-shadow-hover: 0 14px 34px rgba(176, 141, 42, 0.34);
+  /* Disabled keeps a frosted read so the control never flattens to a matte slab. */
+  --ml-glass-button-disabled-bg: rgba(244, 244, 245, 0.6);
+  --ml-glass-button-disabled-ink: rgba(42, 38, 29, 0.42);
+  --ml-glass-button-focus-ring: rgba(184, 134, 11, 0.6);
+}
+
+/**
+ * Paper + ink dashboard + Phil workbench: near-white warm canvas, ink text, hairline borders,
+ * gold spent only on actions and wayfinding (no background washes).
+ * - `data-dashboard-warm-paper`: nonprofit dashboard frame (sidebar + content).
+ * - `data-phil-chrome-light`: Phil view root (same token set; may sit inside the frame).
+ */
+[data-phil-chrome-light='true'],
+[data-dashboard-warm-paper='true'] {
+  color-scheme: light;
+  /* Canvas: grants, programs, Phil canvas, etc. */
+  --ml-color-bg-app: #fafafa;
+  /* Sidebar + top nav: a quiet neutral step off the canvas, separated by hairline */
+  --ml-color-bg-surface: #f4f4f5;
+  --ml-color-bg-elevated: #f4f4f5;
+  --ml-color-border-subtle: rgba(15, 23, 42, 0.08);
+  --ml-color-border-strong: rgba(15, 23, 42, 0.14);
+  /* Pure black and a darker muted (2026-10-29, DR-004/A1): Dishant asked for
+     text that is easier to see, black by day and white by night. Contrast only
+     rises; the floor in DR-001 was never the ceiling. */
+  --ml-color-text-primary: #000000;
+  --ml-color-text-muted: #52525b;
+  --ml-color-accent-gold: #8b6c2f;
+  --ml-color-accent-gold-soft: rgba(139, 108, 47, 0.1);
+  --ml-shadow-soft: 0 1px 2px rgba(15, 23, 42, 0.05);
+  /* Surface steps and accent ink, declared HERE and not only in the scene arms.
+     The evening arm below explains why: without them, a workspace consumer
+     draws its ground from one arm and its ink from another. */
+  --ml-color-surface-elevated: #ffffff;
+  --ml-color-surface-muted: rgba(15, 23, 42, 0.04);
+  --ml-color-bg-muted: rgba(15, 23, 42, 0.05);
+  /* Label ink ON a solid accent-gold fill. */
+  --ml-color-accent-gold-ink: #ffffff;
+}
+
+[data-dashboard-warm-paper='true'][data-ml-scene='evening'] {
+  --ml-color-bg-app: #fafafa;
+  --ml-color-bg-surface: #f4f4f5;
+  --ml-color-bg-elevated: #f4f4f5;
+  --ml-color-border-subtle: rgba(15, 23, 42, 0.08);
+  --ml-color-border-strong: rgba(15, 23, 42, 0.14);
+  --ml-color-text-muted: #52525b;
+  --ml-color-accent-gold: #8b6a28;
+  --ml-color-accent-gold-soft: rgba(139, 108, 47, 0.14);
+  --ml-shadow-soft: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --ml-color-surface-elevated: #ffffff;
+  --ml-color-surface-muted: rgba(15, 23, 42, 0.04);
+  --ml-color-bg-muted: rgba(15, 23, 42, 0.05);
+  --ml-color-accent-gold-ink: #ffffff;
+}
+
+/**
+ * Scene-native tab surface: a tab opts in by putting `data-scene-native="true"`
+ * on its root (the frame ancestor carries `data-ml-scene`). Its whole token set
+ * flips to the Today palette — genuinely dark in the evening, warm paper in the
+ * morning — so token-driven views (Grants, and the tabs that follow) redesign
+ * by cascade instead of a per-component reskin. Colors and the gold accent match
+ * the Home "Today" view exactly. `--ml-color-surface-card` is the new raised-card
+ * fill so cards flip with the surface instead of staying hardcoded white.
+ *
+ * The `:root[data-ml-scene=...]` arm is what makes PORTALS work. `data-ml-scene`
+ * lives on the frame and `data-scene-native` on the content surface, so anything
+ * rendered through createPortal into `document.body` sat outside BOTH and could
+ * not be themed at all: it fell back to the light literal in every consumer.
+ * DashboardFrame now mirrors the scene onto `documentElement`, and this arm gives
+ * the document the same token set, so a portaled modal or toast is themed too.
+ * Same declarations, wider reach; a nested `data-scene-native` subtree resolves
+ * to identical values, so the two arms cannot disagree.
+ */
+:root[data-ml-scene='evening'],
+[data-ml-scene='evening'] [data-scene-native='true'] {
+  color-scheme: dark;
+
+  /**
+   * THE ELEVATION LADDER. Four tiers, each a real step lighter than the one
+   * below it. Read this before changing any dark surface value.
+   *
+   * On a dark ground a shadow cannot say "this is in front" — there is nothing
+   * darker for it to be. Every dark-mode system that works therefore encodes
+   * elevation as LIGHTNESS: Apple ships a base and an elevated set of system
+   * backgrounds, Material 3 calls the same idea tonal elevation. Higher means
+   * lighter, always, with no exceptions.
+   *
+   * These four tiers did not exist as a ladder before 2026-08-25, and the
+   * values that stood in for them were flat and, at the top, INVERTED:
+   *
+   *     bg-app            L=0.57%
+   *     surface-card      L=1.18%
+   *     bg-elevated       L=1.16%
+   *     surface-elevated  L=1.30%
+   *     glass-chrome      L=0.95%   <- nav and dock, BELOW the cards
+   *     glass-overlay     L=0.94%   <- MODALS, the lowest thing on screen
+   *
+   * The whole range was 0.72 luminance points, and a modal rendered darker than
+   * the card it opened over. Apple's equivalent ladder spans 4.25 points
+   * (#000000 -> #1c1c1e -> #2c2c2e -> #3a3a3c) in steps of 1.17 / 1.36 / 1.72.
+   * Ours now spans 4.44 in steps of 1.24 / 1.38 / 1.81, so the geometry matches
+   * a system people already read fluently, in this product's own warm hue
+   * rather than Apple's neutral grey.
+   *
+   * Every tier holds the gold-black hue ratio of `--ml-elev-0` (R:G:B of
+   * 1 : 0.85 : 0.55), so lifting a surface never cools it toward slate.
+   *
+   * Adjacent tiers sit ~1.22:1 apart, which is a visible edge without a border
+   * and does not stripe the page when several nest.
+   *
+   *   0  canvas    the page ground. Nothing is behind it.
+   *   1  card      cards, list rows, stat tiles, the quiet resting surface
+   *   2  raised    nested cards, hover and active states, popover plates
+   *   3  overlay   modals, dropdowns, toasts, the dock. The top of the stack.
+   *
+   * Pinned by src/styles/themeContract.elevation.test.ts, which fails if the
+   * ladder ever goes flat or inverts again. Prose cannot fail a build, and this
+   * file has been wrong about its own tense before.
+   */
+  --ml-elev-0: #14110b;
+  --ml-elev-1: #2a2417;
+  --ml-elev-2: #3a3120;
+  --ml-elev-3: #493e28;
+
+  --ml-color-bg-app: var(--ml-elev-0);
+  --ml-color-bg-surface: var(--ml-elev-1);
+  --ml-color-bg-elevated: var(--ml-elev-2);
+  /**
+   * Cards stay a TINT rather than a tier literal, and that is deliberate: an
+   * alpha wash composites over whatever is actually behind it, so a card nested
+   * inside a raised panel lands one step above that panel instead of dropping
+   * back to tier 1. That is tonal elevation doing the bookkeeping for us.
+   * 0.086 over `--ml-elev-0` resolves to #27241e, L=1.79%, which is tier 1.
+   * It was 0.05 (L=1.18%), barely half a step off the canvas.
+   * Must remain an rgba(): pinned by themeContract.surfaceCard.test.ts.
+   */
+  --ml-color-surface-card: rgba(244, 240, 228, 0.086);
+  /* The ground a LOGO MARK sits on, which is deliberately light in BOTH scenes
+     and is therefore not a surface step. An org's logo is almost always a dark
+     mark on transparency, supplied by the org and not ours to recolour, so a
+     tile that followed the scene would swallow the mark whole every evening.
+     Named rather than hardcoded because "light on purpose, in both arms" is a
+     decision a reader should be able to find, and because the design gate is
+     right to flag every other opaque light fill in the product. */
+  --ml-color-logo-plate: rgba(255, 255, 255, 0.92);
+  /* Muted / elevated surface steps. These three names were referenced by the
+     Phil chat surface and Finance panels but never declared anywhere, so every
+     consumer silently painted its light fallback in both scenes (the invisible
+     "gold box": near-white evening ink on an always-cream banner). Declared in
+     BOTH scene arms so the fallbacks never fire inside the workspace. */
+  --ml-color-surface-muted: rgba(244, 240, 228, 0.07);
+  --ml-color-surface-elevated: var(--ml-elev-2);
+  --ml-color-bg-muted: rgba(244, 240, 228, 0.08);
+  /* Modal scrim. A flat rgba(0,0,0,0.5) barely reads as a scrim over a ground
+     this dark, so the evening value goes deeper and warm rather than neutral. */
+  --ml-color-scrim: rgba(12, 9, 4, 0.72);
+  /* Status hues. These are SEMANTIC, not accents: a workspace's accent says which
+     workspace you are in, a status hue says whether a thing worked. Grants proved
+     they are different, carrying a success green (#3a7d44) while its accent is
+     purple. Evening values are lifted toward the light end so they stay legible
+     on a dark ground; the morning arm darkens the same hues for warm paper. */
+  --ml-color-success: #6ee7a8;
+  --ml-color-success-ink: #062f1c;
+  --ml-color-warning: #f0c05a;
+  --ml-color-warning-ink: #2e2205;
+  /* Lifted 2026-08-25 with the ladder: 4.32:1 on `--ml-elev-3` became 4.52:1. */
+  --ml-color-danger: #f48e84;
+  --ml-color-danger-ink: #33100c;
+  --ml-color-info: #7cc4f0;
+  --ml-color-info-ink: #06233a;
+  --ml-finance-series-1: #bbf7d0;
+  --ml-finance-series-2: #86efac;
+  --ml-finance-series-3: #4ade80;
+  --ml-finance-series-4: #22c55e;
+  --ml-finance-series-5: #16a34a;
+  --ml-finance-series-6: #15803d;
+  /* Categorical series, dark arm. SELECTED against this ground, not a flip of
+     the light arm: the dark lightness band is L 0.48-0.67, which is narrower
+     and lower than it looks, so the pale 400-steps a flip would produce fail
+     it outright. Same six hue families in the same order, so a series keeps
+     its identity when the scene changes.
+
+     Validated 2026-08-06 against this arm's surface (#14110b). All five pass.
+     One number to know: the pink<->purple adjacency reads dE 6.0 for tritanopia,
+     inside the 6-8 floor band. That is legal only WITH secondary encoding,
+     which is why ViewChartNode always ships a legend for two or more series and
+     direct labels at four or fewer. Do not drop those to save space here.
+       node scripts/validate_palette.js "<the six>" --mode dark --surface "#14110b" */
+  --ml-chart-cat-1: #3b82f6;
+  --ml-chart-cat-2: #ea580c;
+  --ml-chart-cat-3: #0891b2;
+  --ml-chart-cat-4: #65a30d;
+  --ml-chart-cat-5: #a855f7;
+  --ml-chart-cat-6: #ec4899;
+  --ml-color-border-subtle: rgba(236, 211, 147, 0.14);
+  --ml-color-border-strong: rgba(236, 211, 147, 0.24);
+  /* Pure white (2026-10-29, DR-004/A1). The rule against white body ink was
+     written for a flat white slab on a flat black ground; this ground is the
+     warm gold-black ladder, and Dishant asked for white ink that is easier to
+     read. The elevation test pins this value so a drift back is caught. */
+  --ml-color-text-primary: #ffffff;
+  /**
+   * Lifted from #a89f8c on 2026-08-25, because the ladder above raised the
+   * ground it has to survive. Muted ink is measured against the BRIGHTEST tier
+   * it can land on, not the canvas: #a89f8c read 7.18:1 on `--ml-elev-0` and
+   * 4.00:1 on `--ml-elev-3`, so secondary text inside a modal was below the
+   * 4.5 floor while the same token looked comfortable on the page behind it.
+   * #b3a995 holds the same warm grey hue and reads 8.10 / 6.62 / 5.50 / 4.51
+   * across tiers 0-3, so it clears AA wherever it lands.
+   *
+   * Stepped up to #d6cfbf on 2026-10-29 with the move to pure white body ink
+   * (DR-004/A1): the same warm hue, one notch brighter, 6.8:1 on `--ml-elev-3`.
+   */
+  --ml-color-text-muted: #d6cfbf;
+  --ml-color-accent-gold: #ecd393;
+  --ml-color-accent-gold-soft: rgba(236, 211, 147, 0.14);
+  /* Label ink ON a solid accent-gold fill. The evening accent is a LIGHT gold,
+     so its label ink must be dark; the morning accent is bronze, so near-white.
+     Text tokens cannot serve here: they track the ground, not the accent. */
+  --ml-color-accent-gold-ink: #2a1f05;
+  /**
+   * Events accent, dark arm. Lifted from #f4703a on 2026-08-25 for the same
+   * reason as `--ml-color-text-muted` above: an accent is measured against the
+   * brightest tier it can land on, and the old value read 6.48:1 on the canvas
+   * but 3.61:1 on `--ml-elev-3`. Accent ink in a modal or a dropdown was under
+   * the floor while the identical token on the page behind it was fine.
+   *
+   * Lifted in OKLab lightness ONLY, holding hue and chroma, so the vermilion
+   * that the comment at `--ml-accent-events` on :root argues for (29 degrees
+   * off the scene gold, warm but not a shade of the frame) is unchanged. Reads
+   * 8.09 / 6.62 / 5.50 / 4.50 across tiers 0-3.
+   */
+  --ml-accent-events: #ff8a55;
+  --ml-accent-events-soft: rgba(255, 138, 85, 0.14);
+  /* Letter-drafting accent, dark arm. Violet-300, because violet-700 reads
+     1.9:1 on this ground and may not be painted as ink here. Measured against
+     the lightest evening ground, --ml-elev-3, which is the worst case for a
+     light ink: 5.6:1. The FILL is darker than the ink on purpose, since it
+     carries white label text: white on it reads 4.8:1. */
+  --ml-letter-accent: #c4b5fd;
+  --ml-letter-accent-fill: #7c5cd6;
+  --ml-letter-accent-soft: rgba(196, 181, 253, 0.14);
+  /* Donors accent, dark arm: same OKLab lift, 8.09 / 6.61 / 5.50 / 4.50. */
+  --ml-accent-donors: #ff7ec2;
+  --ml-accent-donors-soft: rgba(255, 126, 194, 0.14);
+  /* Verification accent, dark arm. Teal-700 reads 3.44:1 on this ground and
+     1.92:1 on --ml-elev-3, so it may not be painted as ink here. Lifted in
+     OKLab lightness only, hue and chroma held: 8.13 / 6.65 / 5.53 / 4.53
+     across tiers 0-3. */
+  --ml-accent-verification: #61b9af;
+  --ml-accent-verification-soft: rgba(97, 185, 175, 0.14);
+  /* The dark arm is a LIGHT teal, so its label ink is dark: 7.15:1. */
+  --ml-accent-verification-ink: #06231f;
+  --ml-shadow-soft: 0 12px 36px rgba(0, 0, 0, 0.4);
+  /* Glass material flips with the scene so cards/panels/rails are dark glass,
+     not white boxes. All glass consumers read these vars. */
+  /**
+   * The glass tiers now SIT ON the ladder rather than beside it, which is the
+   * half of the 2026-08-25 re-grade that fixes the inversion. Each translucent
+   * value is chosen so its composite over `--ml-elev-0` lands on the tier its
+   * name claims; the `-solid` fallback is that tier exactly, so a browser
+   * without backdrop-filter gets the same hierarchy rather than a flat wash.
+   *
+   * Chrome sits at tier 2 and overlay at tier 3. Before this they resolved to
+   * L=0.95% and L=0.94%, below even the cards, so the dock and every modal in
+   * the product rendered as the most RECESSED thing on screen.
+   */
+  --ml-glass-chrome-bg: rgba(74, 64, 41, 0.68);
+  --ml-glass-chrome-bg-solid: var(--ml-elev-2);
+  --ml-glass-chrome-border: rgba(236, 211, 147, 0.16);
+  --ml-glass-chrome-highlight: rgba(236, 211, 147, 0.06);
+  --ml-glass-chrome-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  --ml-glass-surface-bg: rgba(61, 53, 36, 0.53);
+  --ml-glass-surface-bg-solid: var(--ml-elev-1);
+  --ml-glass-surface-border: rgba(236, 211, 147, 0.14);
+  --ml-glass-surface-highlight: rgba(236, 211, 147, 0.05);
+  --ml-glass-surface-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+  --ml-glass-overlay-bg: rgba(76, 65, 41, 0.94);
+  --ml-glass-overlay-bg-solid: var(--ml-elev-3);
+  --ml-glass-overlay-border: rgba(236, 211, 147, 0.18);
+  --ml-glass-overlay-highlight: rgba(236, 211, 147, 0.08);
+  --ml-glass-overlay-shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
+
+  /* Grouped-nav active plates (the workspace primary tab row and the sub-tab
+     pill row under it). These two were hardcoded inside
+     GroupedTabNavButtons.tsx as a slate wash and a near-solid white,
+     `rgba(255,255,255,0.82)`, and neither literal knows what scene it is in.
+     Evening therefore painted a bright white slab across the sub-tab row while
+     the primary row's plate, being slate over a gold-black ground, vanished
+     entirely: the two rows disagreed about which one was even selected.
+
+     `--ml-color-surface-card` is the neighbouring token and was the obvious
+     reuse, but it is a CARD fill and resolves to 0.05 here, which the sub-tab
+     row's own band (`--ml-glass-surface-bg`) all but swallows. These are named
+     separately so the pill stays a readable LIFT off the row it sits in, in
+     both scenes, which is the property the light design actually has.
+
+     The design gate cannot catch the original: its `surface` rule passes any
+     translucent wash on the reasoning that a tint composes over any ground,
+     and 0.82 alpha is a tint by that test and a solid white by eye. */
+  --ml-nav-plate-bg: rgba(244, 240, 228, 0.06);
+  --ml-nav-plate-border: rgba(236, 211, 147, 0.18);
+  --ml-nav-pill-bg: rgba(244, 240, 228, 0.11);
+  --ml-nav-pill-border: rgba(236, 211, 147, 0.24);
+
+  /* Button tier, dark. The specular edge is warm and dimmer here: a bright white
+     hairline on a dark pane reads as a seam rather than a lit edge. */
+  --ml-glass-button-bg: rgba(60, 52, 34, 0.42);
+  --ml-glass-button-bg-hover: rgba(74, 64, 42, 0.54);
+  --ml-glass-button-bg-solid: #262015;
+  --ml-glass-button-border: rgba(236, 211, 147, 0.22);
+  --ml-glass-button-ink: #efe7d4;
+  --ml-glass-button-specular: inset 0 1px 0 rgba(236, 211, 147, 0.22);
+  --ml-glass-button-underline: inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+  --ml-glass-button-shadow: 0 6px 20px rgba(0, 0, 0, 0.42);
+  --ml-glass-button-shadow-hover: 0 12px 30px rgba(0, 0, 0, 0.5);
+  --ml-glass-button-gold-bg: linear-gradient(
+    180deg,
+    rgba(226, 192, 106, 0.42) 0%,
+    rgba(176, 138, 44, 0.5) 100%
+  );
+  --ml-glass-button-gold-bg-hover: linear-gradient(
+    180deg,
+    rgba(238, 208, 128, 0.52) 0%,
+    rgba(194, 154, 54, 0.6) 100%
+  );
+  --ml-glass-button-gold-bg-solid: #8a6d21;
+  --ml-glass-button-gold-border: rgba(246, 224, 158, 0.4);
+  /* Light ink, not dark. This read `#1d1608`, which is DARKER than the light
+     theme's own gold ink (`#3a2c05`), so the label was near-black. The dark gold
+     pane is translucent (0.42 to 0.5 alpha) over a near-black canvas, so it
+     resolves to roughly #5a4a1f rather than to the bright gold the dark value
+     assumed: near-black ink on it is invisible, which is how the word "Gold"
+     disappeared while every other button in the same row stayed readable.
+     Inherits `--ml-glass-button-ink`, the warm off-white this theme already uses
+     for all light-on-dark labels, so gold cannot drift from the rest again. */
+  --ml-glass-button-gold-ink: var(--ml-glass-button-ink, #efe7d4);
+  --ml-glass-button-gold-specular: inset 0 1px 0 rgba(255, 240, 198, 0.4);
+  --ml-glass-button-gold-shadow: 0 8px 24px rgba(0, 0, 0, 0.44);
+  --ml-glass-button-gold-shadow-hover: 0 14px 34px rgba(0, 0, 0, 0.52);
+  --ml-glass-button-disabled-bg: rgba(52, 46, 32, 0.5);
+  --ml-glass-button-disabled-ink: rgba(239, 231, 212, 0.38);
+  --ml-glass-button-focus-ring: rgba(236, 211, 147, 0.6);
+}
+
+/* Morning's arm exists for symmetry: bare :root already carries the light
+   defaults, but an explicit scene arm means the switch is legible in both
+   directions rather than "dark is an override and light is an accident". */
+:root[data-ml-scene='morning'],
+[data-ml-scene='morning'] [data-scene-native='true'] {
+  color-scheme: light;
+
+  /**
+   * The ladder, morning arm. Same four names so a component can say
+   * `var(--ml-elev-2)` once and be right in both scenes; the DIRECTION is the
+   * same too, higher is lighter, because warm paper lifts toward white.
+   *
+   * The distances are not the same, and should not be. On paper a shadow reads,
+   * so light mode carries most of its depth in `--ml-shadow-soft` and only
+   * needs a hint of lightness to go with it; on a dark ground a shadow has
+   * nothing darker to be, so the evening arm has to spend the whole 4.44 points
+   * on lightness alone. This asymmetry is the reason a dark theme built by
+   * inverting a light one always looks flat.
+   *
+   * Values are unchanged from before the 2026-08-25 re-grade, so the morning
+   * screenshots in .claude/skills/mindlight-ui/corpus/ stay a true reference.
+   *
+   * `--ml-color-bg-surface` deliberately does NOT sit on this ladder in the
+   * morning: the rail is a quiet warm step DOWN from the canvas (#f4efe1 under
+   * #faf6ea), which is a recessed chrome, not an elevated one.
+   */
+  --ml-elev-0: #f4f4f5;
+  --ml-elev-1: #fafafa;
+  --ml-elev-2: #fdfdfd;
+  --ml-elev-3: #ffffff;
+
+  --ml-color-bg-app: var(--ml-elev-0);
+  --ml-color-bg-surface: #f4f4f5;
+  --ml-color-bg-elevated: #f4f4f5;
+  --ml-color-surface-card: var(--ml-elev-1);
+  --ml-color-logo-plate: rgba(255, 255, 255, 0.86);
+  --ml-color-surface-muted: rgba(15, 23, 42, 0.04);
+  --ml-color-surface-elevated: #ffffff;
+  --ml-color-bg-muted: rgba(15, 23, 42, 0.05);
+  --ml-color-scrim: rgba(15, 23, 42, 0.42);
+  /* Darkened 2026-08-26 by the contrast matrix, which measured every ink
+     against every declared ground for the first time. The light status hues
+     had never cleared AA on warm paper: warning read 3.17:1 on the rail and
+     white-on-warning read 3.64:1. Hue held, lightness only. */
+  --ml-color-success: #377a41;
+  --ml-color-success-ink: #ffffff;
+  --ml-color-warning: #9b5f00;
+  --ml-color-warning-ink: #ffffff;
+  --ml-color-danger: #c0392b;
+  --ml-color-danger-ink: #ffffff;
+  --ml-color-info: #1572aa;
+  --ml-color-info-ink: #ffffff;
+  --ml-finance-series-1: #064e3b;
+  --ml-finance-series-2: #065f46;
+  --ml-finance-series-3: #047857;
+  --ml-finance-series-4: #059669;
+  --ml-finance-series-5: #22c55e;
+  --ml-finance-series-6: #86efac;
+  --ml-color-border-subtle: rgba(15, 23, 42, 0.08);
+  --ml-color-border-strong: rgba(15, 23, 42, 0.14);
+  /* Pure black (2026-10-29, DR-004/A1): see the evening arm. */
+  --ml-color-text-primary: #000000;
+  --ml-color-text-muted: #52525b;
+  --ml-color-accent-gold: #896722;
+  --ml-color-accent-gold-soft: rgba(146, 112, 44, 0.12);
+  --ml-color-accent-gold-ink: #ffffff;
+  /* Events accent, light arm: vermilion darkened to 5.04:1 on warm paper. */
+  --ml-accent-events: #b8431a;
+  --ml-accent-events-soft: rgba(184, 67, 26, 0.1);
+  /* Donors accent, light arm: rose darkened to 5.6:1 on warm paper. */
+  --ml-accent-donors: #be185d;
+  --ml-accent-donors-soft: rgba(190, 24, 93, 0.08);
+  /* Letter-drafting accent, light arm. Violet-700, measured against the darkest
+     morning ground, --ml-elev-0 warm paper, which is the worst case for a dark
+     ink: 6.6:1. The FILL is violet-600 and carries white label text at 5.7:1. */
+  --ml-letter-accent: #6d28d9;
+  --ml-letter-accent-fill: #7c3aed;
+  --ml-letter-accent-soft: rgba(124, 58, 237, 0.09);
+  /**
+   * The glass tiers, restated in this arm rather than inherited from bare
+   * `:root`. The contrast matrix flagged them as ABSENT here, and the contract
+   * already records why that matters: a component whose ground falls through to
+   * a different arm than its ink is the "invisible gold box" failure. Values
+   * are byte-identical to the bare-root light set, so nothing moves; what
+   * changes is that this arm can no longer drift away from them silently.
+   */
+  --ml-glass-surface-bg: rgba(255, 255, 255, 0.66);
+  --ml-glass-chrome-bg: rgba(255, 255, 255, 0.78);
+  --ml-glass-overlay-bg: rgba(255, 255, 255, 0.92);
+
+  /* Verification accent, light arm: teal-700 unchanged, 5.07:1 on warm paper. */
+  --ml-accent-verification: #0f766e;
+  --ml-accent-verification-soft: rgba(15, 118, 110, 0.1);
+  /* Label ink ON a solid verification fill. Tracks the ACCENT, not the ground:
+     white on teal-700 is 5.47:1, but white on the evening arm is 2.32:1. */
+  --ml-accent-verification-ink: #ffffff;
+  --ml-shadow-soft: 0 16px 44px rgba(97, 74, 32, 0.12);
+  /* Grouped-nav active plates; see the evening arm for why these are named.
+     These four values are byte-identical to the literals they replaced, so the
+     morning look is unchanged and the UI corpus stays a true reference. */
+  --ml-nav-plate-bg: rgba(15, 23, 42, 0.05);
+  --ml-nav-plate-border: rgba(15, 23, 42, 0.12);
+  --ml-nav-pill-bg: rgba(255, 255, 255, 0.82);
+  --ml-nav-pill-border: rgba(15, 23, 42, 0.1);
+}
+
+/**
+ * Workspace pop-out modals that own a LOCAL day/night choice: the Organizational
+ * Knowledge hub (`data-knowledge-hub`) and the Files library (`data-files-modal`).
+ * Unlike `data-dashboard-warm-paper`, which pins the workspace to light, these
+ * carry the same warm-paper palette in light and an ink palette in dark, toggled
+ * by the Sun/Moon control in the modal header, scoped so nothing else in the
+ * dashboard is dragged along.
+ *
+ * Both modes also restate the glass SURFACE tier so glass cards (Memories facts,
+ * the Files discipline panels) follow the same day/night switch; the kit's base
+ * tier is light-only on :root, which is why glass "did not show up" in dark.
+ */
+[data-knowledge-hub='light'],
+[data-files-modal='light'] {
+  color-scheme: light;
+  --ml-color-bg-app: #fafafa;
+  --ml-color-bg-surface: #f4f4f5;
+  --ml-color-bg-elevated: #ffffff;
+  --ml-color-border-subtle: rgba(15, 23, 42, 0.08);
+  --ml-color-border-strong: rgba(15, 23, 42, 0.14);
+  --ml-color-text-primary: #18181b;
+  --ml-color-text-muted: #52525b;
+  --ml-color-accent-gold: #8b6c2f;
+  --ml-color-accent-gold-soft: rgba(212, 175, 55, 0.12);
+  --ml-shadow-soft: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --ml-hub-card: #ffffff;
+  --ml-hub-gold-soft: rgba(212, 175, 55, 0.12);
+  --ml-hub-header-border: rgba(15, 23, 42, 0.08);
+  --ml-glass-surface-bg: rgba(255, 255, 255, 0.66);
+  --ml-glass-surface-bg-solid: #fafafa;
+  --ml-glass-surface-border: rgba(15, 23, 42, 0.07);
+  --ml-glass-surface-highlight: rgba(255, 255, 255, 0.55);
+  --ml-glass-surface-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+[data-knowledge-hub='dark'],
+[data-files-modal='dark'] {
+  color-scheme: dark;
+  --ml-color-bg-app: #0e1116;
+  --ml-color-bg-surface: #161a21;
+  --ml-color-bg-elevated: #1b2029;
+  --ml-color-border-subtle: rgba(240, 244, 250, 0.09);
+  --ml-color-border-strong: rgba(240, 244, 250, 0.16);
+  --ml-color-text-primary: #f1f4f9;
+  --ml-color-text-muted: #9aa4b2;
+  --ml-color-accent-gold: #e8d48b;
+  --ml-color-accent-gold-soft: rgba(232, 212, 139, 0.14);
+  --ml-shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.4);
+  --ml-hub-card: #171b22;
+  --ml-hub-gold-soft: rgba(232, 212, 139, 0.13);
+  --ml-hub-header-border: rgba(240, 244, 250, 0.1);
+  --ml-glass-surface-bg: rgba(30, 36, 46, 0.62);
+  --ml-glass-surface-bg-solid: #171b22;
+  --ml-glass-surface-border: rgba(240, 244, 250, 0.09);
+  --ml-glass-surface-highlight: rgba(255, 255, 255, 0.04);
+  --ml-glass-surface-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}

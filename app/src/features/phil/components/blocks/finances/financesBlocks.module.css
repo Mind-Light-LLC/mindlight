@@ -1,0 +1,216 @@
+/* The Finances blocks Phil returns when a finances task needs a person. They
+   live in Phil's one block registry and draw with its tokens: the card shell
+   matches the other blocks (white card, hairline, generous radius), and the
+   one accent is Phil's gold. Every colour is a contract token, so the blocks
+   follow the scene. */
+
+/* ── Card shell ─────────────────────────────────────────────────────────── */
+
+.card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  border-radius: 16px;
+  border: 1px solid var(--ml-color-border-subtle);
+  background: var(--ml-color-surface-card);
+  padding: 0.9rem 1rem;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.headingIcon {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  place-items: center;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--ml-color-accent-gold) 30%, transparent);
+  background: color-mix(in srgb, var(--ml-color-accent-gold) 12%, transparent);
+  color: color-mix(in srgb, var(--ml-color-accent-gold) 72%, var(--ml-color-text-primary));
+}
+
+.headingTitle {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ml-color-text-primary);
+}
+
+.headingTrailing {
+  display: inline-flex;
+  align-items: center;
+  margin-left: auto;
+  text-align: right;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ml-color-text-muted);
+}
+
+.body {
+  min-width: 0;
+  flex: 1;
+  margin-top: 0.75rem;
+}
+
+/* ── Body parts ─────────────────────────────────────────────────────────── */
+
+.lead {
+  margin: 0 0 0.75rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--ml-color-text-primary);
+}
+
+.reason {
+  margin-top: 0.75rem;
+}
+
+.letterHead {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--ml-color-text-primary);
+}
+
+.muted {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--ml-color-text-muted);
+}
+
+/* Gift, deposit and fund side by side; one column below the narrow floor. */
+.sideBySide {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+@media (max-width: 767px) {
+  .sideBySide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.panel {
+  min-width: 0;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--ml-color-border-subtle);
+  border-radius: 0.8rem;
+}
+
+.panelLabel {
+  margin: 0 0 0.3rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ml-color-text-muted);
+}
+
+.panelValue {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--ml-color-text-primary);
+  overflow-wrap: anywhere;
+}
+
+.figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  margin-bottom: 0.75rem;
+}
+
+/* A clause quoted from its source, set apart so it reads as evidence. */
+.clause {
+  margin: 0.75rem 0 0;
+  padding: 0.6rem 0.8rem;
+  border-left: 3px solid color-mix(in srgb, var(--ml-color-accent-gold) 60%, transparent);
+  border-radius: 0 0.6rem 0.6rem 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--ml-color-text-primary);
+  background: var(--ml-color-surface-muted, transparent);
+}
+
+.clauseSource {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  font-style: normal;
+  color: var(--ml-color-text-muted);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  color: var(--ml-color-text-primary);
+}
+.table th {
+  padding: 0.35rem 0.4rem;
+  border-bottom: 1px solid var(--ml-color-border-strong);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ml-color-text-muted);
+}
+.table td {
+  padding: 0.4rem;
+  border-bottom: 1px solid var(--ml-color-border-subtle);
+  overflow-wrap: anywhere;
+}
+.table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.table tfoot td {
+  font-weight: 800;
+  border-bottom: none;
+}
+
+.tableGap {
+  margin-top: 0.9rem;
+}
+
+.letters {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.letter {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--ml-color-border-subtle);
+}
+.letterBody {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Row of ordinary controls: secondary to the left, primary at the right end. */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+
+/* The approval band is Phil's action card (PhilActionCard, staged); this only
+   spaces it from the block body above it. */
+.approval {
+  margin-top: 1rem;
+}

@@ -1,0 +1,201 @@
+/* Phil's workspace preview (thread 8): the whole workspace before it exists,
+ * under a gold-ink eyebrow and a lock line, then its starter cards, the facts
+ * (data, access, run by, later) and one Create. Same shell as the widget
+ * preview. Theme tokens only, so each scene gets its own ink (DR-001); a
+ * created workspace turns to the success hue, and a card with no data is muted. */
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-width: 0;
+  margin-top: 0.6rem;
+  padding: 1rem 1.125rem;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--ml-color-accent-gold) 26%, transparent);
+  background: var(--ml-elev-3, var(--ml-color-surface-card));
+  box-shadow: var(--ml-shadow-soft);
+  color: var(--ml-color-text-primary);
+}
+
+.preview[data-state='created'] {
+  border-color: color-mix(in srgb, var(--ml-color-success) 45%, transparent);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.625rem;
+}
+
+.eyebrow {
+  margin: 0 auto 0 0;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ml-color-accent-gold-ink, var(--ml-color-text-muted));
+}
+
+.lock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  color: var(--ml-color-text-muted);
+}
+
+.title {
+  margin: 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.detail,
+.note,
+.empty,
+.dismissed {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--ml-color-text-muted);
+}
+
+.note {
+  font-size: 0.78rem;
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cardRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.55rem 0.75rem;
+  border-radius: 12px;
+  border: 1px solid var(--ml-color-border-subtle);
+  background: var(--ml-color-surface-card);
+}
+
+.cardRow[data-ready='false'] {
+  border-style: dashed;
+  background: transparent;
+  color: var(--ml-color-text-muted);
+}
+
+.cardText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.cardTitle {
+  font-size: 0.875rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.cardMeta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  color: var(--ml-color-text-muted);
+}
+
+.sourceTag,
+.cannotShow {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid var(--ml-color-border-subtle);
+}
+
+.cannotShow {
+  font-weight: 700;
+  border-style: dashed;
+}
+
+.rowControls {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: 0.15rem;
+}
+
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0;
+}
+
+.fact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.5rem;
+  font-size: 0.8125rem;
+}
+
+.fact dt {
+  min-width: 9.5rem;
+  color: var(--ml-color-text-muted);
+}
+
+.fact dd {
+  margin: 0;
+  font-weight: 600;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.receipt {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.receiptLine {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--ml-color-success-ink, var(--ml-color-text-primary));
+}
+
+.madeList {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.8125rem;
+}
+
+@media (max-width: 639px) {
+  .fact dt {
+    min-width: 0;
+    width: 100%;
+  }
+}

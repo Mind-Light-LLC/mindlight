@@ -1,0 +1,224 @@
+.boardGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 0.875rem;
+  margin-bottom: 1.25rem;
+}
+.boardCard {
+  background: var(--ml-color-surface-card, #ffffff);
+  border: 1px solid var(--ml-color-border-subtle, rgba(26, 26, 23, 0.08));
+  border-radius: 14px;
+  padding: 1.1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.boardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.eyebrow {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ml-color-text-muted, #6b6a64);
+}
+.metaText {
+  font-size: 0.68rem;
+  color: var(--ml-color-text-muted, #6b6a64);
+}
+.metricsRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.625rem;
+}
+.metricBox {
+  padding: 0.75rem;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ml-color-text-primary, #1a1a17) 4%, transparent);
+  border: 1px solid var(--ml-color-border-subtle, rgba(26, 26, 23, 0.08));
+}
+.metricValue {
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-size: 1.35rem;
+  color: var(--ml-color-text-primary, #1a1a17);
+  margin-top: 0.2rem;
+}
+.metricSub {
+  font-size: 0.7rem;
+  color: var(--ml-color-text-muted, #6b6a64);
+  margin-top: 0.15rem;
+  line-height: 1.45;
+}
+.stackList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.rowBox {
+  padding: 0.65rem 0.75rem;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ml-color-text-primary, #1a1a17) 4%, transparent);
+  border: 1px solid var(--ml-color-border-subtle, rgba(26, 26, 23, 0.08));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+.rowBoxCol {
+  padding: 0.65rem 0.75rem;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ml-color-text-primary, #1a1a17) 4%, transparent);
+  border: 1px solid var(--ml-color-border-subtle, rgba(26, 26, 23, 0.08));
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.rowTitle {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ml-color-text-primary, #1a1a17);
+}
+.rowSub {
+  font-size: 0.7rem;
+  color: var(--ml-color-text-muted, #6b6a64);
+  line-height: 1.45;
+}
+.serifStat {
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-size: 0.95rem;
+  color: var(--ml-color-text-primary, #1a1a17);
+  white-space: nowrap;
+}
+.pillBtn {
+  min-height: 44px;
+  padding: 0 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--ml-color-border-strong, rgba(26, 26, 23, 0.14));
+  background: var(--ml-color-surface-card, #ffffff);
+  color: var(--ml-color-text-primary, #1a1a17);
+  font-size: 0.68rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+.philCallout {
+  padding: 0.75rem;
+  border-radius: 12px;
+  background: var(--ml-color-accent-gold-soft, rgba(146, 112, 44, 0.12));
+  border: 1px solid var(--ml-color-border-strong, rgba(26, 26, 23, 0.14));
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.philRow {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.philDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--ml-color-accent-gold, #92702c);
+  flex-shrink: 0;
+}
+.philDraftBox {
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  background: var(--ml-color-surface-card, #ffffff);
+  border: 1px solid var(--ml-color-border-subtle, rgba(26, 26, 23, 0.08));
+  font-size: 0.72rem;
+  color: var(--ml-color-text-primary, #1a1a17);
+  line-height: 1.45;
+}
+.tableHostFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--ml-color-border-subtle, rgba(26, 26, 23, 0.08));
+}
+.goldText {
+  font-size: 0.7rem;
+  color: var(--ml-color-accent-gold, #92702c);
+}
+.bidBadge {
+  width: 48px;
+  height: 44px;
+  border-radius: 8px;
+  background: var(--ml-color-surface-card, #ffffff);
+  border: 1px solid var(--ml-color-border-subtle, rgba(26, 26, 23, 0.08));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.bidLabel {
+  font-size: 0.55rem;
+  font-weight: 700;
+  color: var(--ml-color-text-muted, #6b6a64);
+}
+.bidAmount {
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-size: 0.82rem;
+  color: var(--ml-color-text-primary, #1a1a17);
+}
+.readyPill {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--ml-color-success, #3a7d44);
+  background: color-mix(in srgb, var(--ml-color-success, #3a7d44) 12%, transparent);
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.dashedAddBtn {
+  min-height: 44px;
+  padding: 0.65rem 0.75rem;
+  border-radius: 12px;
+  border: 1px dashed var(--ml-color-border-strong, rgba(26, 26, 23, 0.14));
+  background: transparent;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  text-align: left;
+}
+.previewFrame {
+  flex: 1;
+  padding: 1.1rem 1.25rem;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ml-color-text-primary, #1a1a17) 4%, transparent);
+  border: 1px solid var(--ml-color-border-subtle, rgba(26, 26, 23, 0.08));
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.previewTitle {
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-size: 1.15rem;
+  color: var(--ml-color-text-primary, #1a1a17);
+}
+.previewFooter {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--ml-color-border-subtle, rgba(26, 26, 23, 0.08));
+  font-size: 0.68rem;
+  color: var(--ml-color-text-muted, #6b6a64);
+}
+.skeletonBar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--ml-color-border-subtle, rgba(26, 26, 23, 0.08));
+}

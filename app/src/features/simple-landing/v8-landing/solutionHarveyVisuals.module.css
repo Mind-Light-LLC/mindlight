@@ -1,0 +1,295 @@
+.visualBody {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.journeyPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.67rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: #f6efe0;
+  color: #7c5c19;
+  border: 1px solid rgba(197, 155, 39, 0.32);
+}
+
+.heroFigureRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.heroFigure {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 2.05rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: #161411;
+}
+
+.heroFigureSub {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #6b6358;
+}
+
+.surfaceBox {
+  padding: 13px 14px;
+  border-radius: 13px;
+  background: #faf6ee;
+  border: 1px solid #e7dfd0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.walletPass {
+  border-radius: 15px;
+  overflow: hidden;
+  background: linear-gradient(155deg, #1b1815 0%, #2b241c 58%, #3c2f1b 100%);
+  color: #fffdf9;
+  border: 1px solid rgba(212, 175, 55, 0.34);
+  box-shadow: 0 14px 32px rgba(16, 12, 6, 0.24);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.walletPassPrivate {
+  background: linear-gradient(155deg, #f8f4ec 0%, #efe6d5 100%);
+  color: #161411;
+  border: 1px solid rgba(182, 160, 120, 0.45);
+  box-shadow: 0 10px 26px rgba(24, 18, 9, 0.08);
+}
+
+.walletTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.walletOrg {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.walletType {
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.78;
+}
+
+.walletMain {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.walletName {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.walletMeta {
+  margin-top: 4px;
+  font-size: 0.75rem;
+  opacity: 0.84;
+}
+
+.walletQr {
+  width: 66px;
+  height: 66px;
+  border-radius: 10px;
+  background: #ffffff;
+  padding: 6px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+
+.walletGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.walletGridPrivate {
+  border-top-color: rgba(22, 20, 17, 0.12);
+}
+
+.walletFieldLabel {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.68;
+}
+
+.walletFieldVal {
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.imsgStack {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.bubbleOut {
+  align-self: flex-end;
+  max-width: 82%;
+  padding: 9px 13px;
+  border-radius: 16px 16px 4px 16px;
+  background: #1d6ef2;
+  color: #ffffff;
+  font-size: 0.8rem;
+  line-height: 1.42;
+  font-weight: 500;
+}
+
+.bubbleIn {
+  align-self: flex-start;
+  max-width: 88%;
+  padding: 10px 13px;
+  border-radius: 16px 16px 16px 4px;
+  background: #f5f0e4;
+  border: 1px solid #e4dac7;
+  color: #161411;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.checkRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: #ffffff;
+  border: 1px solid #e8e0d1;
+  font-size: 0.77rem;
+}
+
+.checkLeft {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: #161411;
+  min-width: 0;
+}
+
+.checkVal {
+  font-weight: 700;
+  color: #15803d;
+  white-space: nowrap;
+  font-size: 0.73rem;
+}
+
+.meterGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.meterLabelRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #161411;
+  margin-bottom: 4px;
+}
+
+.meterTrack {
+  height: 7px;
+  border-radius: 999px;
+  background: #e7dfd0;
+  overflow: hidden;
+}
+
+.meterFill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.ringRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ringBadge {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.ringLabel {
+  position: relative;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #161411;
+}
+
+.philFooterBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: #ffffff;
+  border: 1px solid #e9e1d3;
+}
+
+.philFooterText {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: #3f3931;
+  flex: 1;
+}
+
+.accordionGroupLabel {
+  font-size: 0.67rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #8f6b21;
+  padding: 16px 4px 6px;
+}
+
+.accordionGroupLabel:first-child {
+  padding-top: 2px;
+}

@@ -1,0 +1,44 @@
+GNU AFFERO GENERAL PUBLIC LICENSE
+Version 3, 19 November 2007
+
+Copyright (C) 2024-present Mind Light LLC <contact@mindlight.studio>
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as published
+by the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/agpl-3.0.txt>.
+
+===============================================================================
+DUAL LICENSING AND COMMERCIAL EXCEPTION
+===============================================================================
+
+Mind Light is dual-licensed:
+
+1. Community / Open-Core License (GNU AGPLv3):
+   Nonprofits, foundations, civic technologists, researchers, and developers
+   may freely inspect, audit, modify, and self-host Mind Light under the
+   terms of the GNU Affero General Public License v3.0 (AGPLv3).
+
+   If you modify Mind Light and run it as a network service for other
+   organizations, AGPLv3 requires you to make the complete corresponding
+   source code of your modified service available under AGPLv3.
+
+2. Commercial / Enterprise License:
+   Organizations that require a commercial license exception to AGPLv3,
+   enterprise multi-chapter governance, KMS hat enclaves, managed BYO-AWS
+   ("Cloud Prem") operations, or institutional Six-Sided Clearinghouse
+   integrations may license Mind Light commercially from Mind Light LLC.
+
+   See COMMERCIAL-LICENSE.md or contact contact@mindlight.studio.
+
+3. Trademarks:
+   This license does not grant rights to use the "Mind Light" name, logos,
+   or brand marks. See TRADEMARKS.md.

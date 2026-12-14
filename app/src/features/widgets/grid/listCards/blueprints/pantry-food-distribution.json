@@ -1,0 +1,505 @@
+{
+  "id": "pantry-food-distribution",
+  "org": {
+    "name": "Valley Harvest Pantry",
+    "city": "Fresno, CA",
+    "category": "Food pantry"
+  },
+  "workspace": {
+    "name": "Food Distribution",
+    "subtitle": "Who came, what went out, and what we are short on.",
+    "intro": "**533 households** this week, up 9% on last week. **Rice runs out before Saturday.**",
+    "iconId": "pantry",
+    "colorId": "emerald",
+    "phil_placeholder": "Ask about visits, stock, or volunteers"
+  },
+  "lists": [
+    {
+      "key": "visits",
+      "label": "Visits",
+      "importedFrom": "Weekly sign-in sheet.xlsx",
+      "rowCount": 1947,
+      "fields": [
+        {
+          "key": "visited_on",
+          "label": "Visit date",
+          "kind": "date",
+          "options": [],
+          "sensitivity": "everyone",
+          "lockLabel": null
+        },
+        {
+          "key": "household_name",
+          "label": "Household name",
+          "kind": "text",
+          "options": [],
+          "sensitivity": "leads_only",
+          "lockLabel": "intake leads only"
+        },
+        {
+          "key": "household_size",
+          "label": "People in household",
+          "kind": "number",
+          "options": [],
+          "sensitivity": "staff",
+          "lockLabel": null
+        }
+      ]
+    },
+    {
+      "key": "inventory",
+      "label": "Inventory",
+      "importedFrom": null,
+      "rowCount": 96,
+      "fields": [
+        {
+          "key": "item",
+          "label": "Item",
+          "kind": "text",
+          "options": [],
+          "sensitivity": "everyone",
+          "lockLabel": null
+        },
+        {
+          "key": "short_name",
+          "label": "Short name",
+          "kind": "text",
+          "options": [],
+          "sensitivity": "everyone",
+          "lockLabel": null
+        },
+        {
+          "key": "on_hand",
+          "label": "On hand",
+          "kind": "number",
+          "options": [],
+          "sensitivity": "everyone",
+          "lockLabel": null
+        },
+        {
+          "key": "unit",
+          "label": "Unit",
+          "kind": "text",
+          "options": [],
+          "sensitivity": "everyone",
+          "lockLabel": null
+        },
+        {
+          "key": "daily_use",
+          "label": "Used per day",
+          "kind": "number",
+          "options": [],
+          "sensitivity": "everyone",
+          "lockLabel": null
+        },
+        {
+          "key": "next_delivery_date",
+          "label": "Next delivery date",
+          "kind": "date",
+          "options": [],
+          "sensitivity": "everyone",
+          "lockLabel": null
+        },
+        {
+          "key": "next_delivery_qty",
+          "label": "Next delivery amount",
+          "kind": "number",
+          "options": [],
+          "sensitivity": "everyone",
+          "lockLabel": null
+        },
+        {
+          "key": "last_counted",
+          "label": "Last counted",
+          "kind": "date",
+          "options": [],
+          "sensitivity": "everyone",
+          "lockLabel": null
+        }
+      ]
+    },
+    {
+      "key": "distribution_log",
+      "label": "Distribution log",
+      "importedFrom": null,
+      "rowCount": 41,
+      "fields": [
+        {
+          "key": "distributed_on",
+          "label": "Date",
+          "kind": "date",
+          "options": [],
+          "sensitivity": "everyone",
+          "lockLabel": null
+        },
+        {
+          "key": "pounds",
+          "label": "Pounds",
+          "kind": "number",
+          "options": [],
+          "sensitivity": "everyone",
+          "lockLabel": null
+        },
+        {
+          "key": "source",
+          "label": "Source",
+          "kind": "enum",
+          "options": ["Food bank", "Donated", "Purchased"],
+          "sensitivity": "everyone",
+          "lockLabel": null
+        }
+      ]
+    },
+    {
+      "key": "shifts",
+      "label": "Shifts",
+      "importedFrom": null,
+      "rowCount": 22,
+      "fields": [
+        {
+          "key": "shift_date",
+          "label": "Shift date",
+          "kind": "date",
+          "options": [],
+          "sensitivity": "everyone",
+          "lockLabel": null
+        },
+        {
+          "key": "role",
+          "label": "Role",
+          "kind": "enum",
+          "options": ["Setup", "Intake", "Distribution", "Cleanup"],
+          "sensitivity": "everyone",
+          "lockLabel": null
+        },
+        {
+          "key": "starts_at",
+          "label": "Starts",
+          "kind": "text",
+          "options": [],
+          "sensitivity": "everyone",
+          "lockLabel": null
+        },
+        {
+          "key": "ends_at",
+          "label": "Ends",
+          "kind": "text",
+          "options": [],
+          "sensitivity": "everyone",
+          "lockLabel": null
+        },
+        {
+          "key": "volunteer",
+          "label": "Volunteer",
+          "kind": "text",
+          "options": [],
+          "sensitivity": "staff",
+          "lockLabel": null
+        },
+        {
+          "key": "filled",
+          "label": "Filled",
+          "kind": "boolean",
+          "options": [],
+          "sensitivity": "everyone",
+          "lockLabel": null
+        }
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "key": "households-this-week",
+      "title": "Households this week",
+      "grid": {
+        "cols": 2,
+        "rows": 2
+      },
+      "face": "bars",
+      "source": {
+        "kind": "list",
+        "dataset": null,
+        "listKey": "visits",
+        "label": "From your Visits list, 1,947 rows, imported from Weekly sign-in sheet.xlsx"
+      },
+      "headline": "533 households",
+      "rows": [
+        {
+          "kind": "sub",
+          "text": "Week of Dec 14. Up 9% on the week before, when 489 came."
+        },
+        {
+          "kind": "bar_group",
+          "label": "Tue, Dec 15",
+          "value": 112,
+          "ghost": 104,
+          "ghostLabel": "Week before: 104"
+        },
+        {
+          "kind": "bar_group",
+          "label": "Thu, Dec 17",
+          "value": 134,
+          "ghost": 121,
+          "ghostLabel": "Week before: 121"
+        },
+        {
+          "kind": "bar_group",
+          "label": "Sat, Dec 19",
+          "value": 287,
+          "ghost": 264,
+          "ghostLabel": "Week before: 264"
+        },
+        {
+          "kind": "legend",
+          "key": "this_week",
+          "swatch": "solid",
+          "label": "This week",
+          "value": "533"
+        },
+        {
+          "kind": "legend",
+          "key": "week_before",
+          "swatch": "ghost",
+          "label": "Week before",
+          "value": "489"
+        },
+        {
+          "kind": "legend",
+          "key": "saturday_share",
+          "swatch": null,
+          "label": "Saturday share",
+          "value": "54%"
+        }
+      ],
+      "lockPill": "Names: intake leads only",
+      "actions": [],
+      "footnote": null,
+      "outcome": "card"
+    },
+    {
+      "key": "running-low",
+      "title": "Running low",
+      "grid": {
+        "cols": 2,
+        "rows": 2
+      },
+      "face": "table",
+      "source": {
+        "kind": "list",
+        "dataset": null,
+        "listKey": "inventory",
+        "label": "From your Inventory list, 96 items, last counted Sat, Dec 19"
+      },
+      "headline": "4 items under a week",
+      "rows": [
+        {
+          "kind": "sub",
+          "text": "At this week's pace. The Wed, Dec 23 food bank delivery has no rice on it."
+        },
+        {
+          "kind": "pill",
+          "tone": "attention",
+          "text": "Rice: 2 days"
+        },
+        {
+          "kind": "table_head",
+          "cells": ["Item", "On hand", "Lasts"],
+          "actionHeadLabel": "Action"
+        },
+        {
+          "kind": "table_row",
+          "cells": ["Rice, 20 lb bags", "11 bags", "2 days"],
+          "urgent": true,
+          "action": "Reorder",
+          "actionAriaLabel": "Reorder rice"
+        },
+        {
+          "kind": "table_row",
+          "cells": ["Canned beans", "380 cans", "3 days"],
+          "urgent": false,
+          "action": "Reorder",
+          "actionAriaLabel": "Reorder canned beans"
+        },
+        {
+          "kind": "table_row",
+          "cells": ["Infant formula", "26 cans", "4 days"],
+          "urgent": false,
+          "action": "Reorder",
+          "actionAriaLabel": "Reorder infant formula"
+        },
+        {
+          "kind": "table_row",
+          "cells": ["Diapers, size 4", "14 packs", "5 days"],
+          "urgent": false,
+          "action": "Reorder",
+          "actionAriaLabel": "Reorder diapers, size 4"
+        },
+        {
+          "kind": "more",
+          "text": "and 3 more under two weeks: cooking oil, peanut butter, oatmeal."
+        }
+      ],
+      "lockPill": null,
+      "actions": ["Reorder"],
+      "footnote": null,
+      "outcome": "card"
+    },
+    {
+      "key": "saturday-volunteer-shifts",
+      "title": "Saturday volunteer shifts",
+      "grid": {
+        "cols": 2,
+        "rows": 2
+      },
+      "face": "gantt",
+      "source": {
+        "kind": "list",
+        "dataset": null,
+        "listKey": "shifts",
+        "label": "From your Shifts list, 22 slots for Dec 26"
+      },
+      "headline": "17 of 22 spots filled",
+      "rows": [
+        {
+          "kind": "sub",
+          "text": "Sat, Dec 26, 7:00 AM to 1:00 PM. Intake and cleanup each need 2 more."
+        },
+        {
+          "kind": "pill",
+          "tone": "attention",
+          "text": "5 open"
+        },
+        {
+          "kind": "axis",
+          "labels": ["7 AM", "10 AM", "1 PM"]
+        },
+        {
+          "kind": "lane",
+          "label": "Setup",
+          "sublabel": "7 to 8 AM, full",
+          "filled": 4,
+          "capacity": 4,
+          "needs": 0,
+          "startPct": 0,
+          "widthPct": 16.67,
+          "amountLabel": "4 of 4",
+          "tone": "s1"
+        },
+        {
+          "kind": "lane",
+          "label": "Intake",
+          "sublabel": "8 AM to 12 PM, needs 2",
+          "filled": 3,
+          "capacity": 5,
+          "needs": 2,
+          "startPct": 16.67,
+          "widthPct": 66.66,
+          "amountLabel": "3 of 5",
+          "tone": "s2"
+        },
+        {
+          "kind": "lane",
+          "label": "Distribution",
+          "sublabel": "8 AM to 12 PM, needs 1",
+          "filled": 9,
+          "capacity": 10,
+          "needs": 1,
+          "startPct": 16.67,
+          "widthPct": 66.66,
+          "amountLabel": "9 of 10",
+          "tone": "s3"
+        },
+        {
+          "kind": "lane",
+          "label": "Cleanup",
+          "sublabel": "12 to 1 PM, needs 2",
+          "filled": 1,
+          "capacity": 3,
+          "needs": 2,
+          "startPct": 83.33,
+          "widthPct": 16.67,
+          "amountLabel": "1 of 3",
+          "tone": "s4"
+        }
+      ],
+      "lockPill": null,
+      "actions": [],
+      "footnote": null,
+      "outcome": "card"
+    },
+    {
+      "key": "pounds-vs-food-bank-target",
+      "title": "Pounds vs food bank target",
+      "grid": {
+        "cols": 2,
+        "rows": 1
+      },
+      "face": "meters",
+      "source": {
+        "kind": "list",
+        "dataset": null,
+        "listKey": "distribution_log",
+        "label": "From your Distribution log, 41 rows"
+      },
+      "headline": "18,400 lb",
+      "rows": [
+        {
+          "kind": "sub",
+          "text": "of 25,000 lb in December, 74%. 6,600 lb to go."
+        },
+        {
+          "kind": "pill",
+          "tone": "ok",
+          "text": "Ahead of pace"
+        },
+        {
+          "kind": "config",
+          "targetLb": 25000,
+          "periodStart": "2026-12-01",
+          "periodEnd": "2026-12-31",
+          "asOf": "2026-12-20"
+        },
+        {
+          "kind": "goal_meter",
+          "value": 18400,
+          "target": 25000,
+          "fillPct": 73.6,
+          "pacePct": 64.5,
+          "startLabel": "Dec 1",
+          "paceLabel": "Pace for Dec 20: 16,130 lb",
+          "endLabel": "Dec 31"
+        }
+      ],
+      "lockPill": null,
+      "actions": [],
+      "footnote": null,
+      "outcome": "card"
+    },
+    {
+      "key": "mobile-pantry-stops",
+      "title": "Mobile pantry stops",
+      "grid": {
+        "cols": 2,
+        "rows": 1
+      },
+      "face": "cantshow",
+      "source": {
+        "kind": "none",
+        "dataset": null,
+        "listKey": null,
+        "label": null
+      },
+      "headline": "Phil can't show this yet",
+      "rows": [
+        {
+          "kind": "description",
+          "text": "Nothing on record lists your mobile stops yet. Want a list for stops and routes?"
+        }
+      ],
+      "lockPill": null,
+      "actions": ["Create a list", "Import a spreadsheet"],
+      "footnote": null,
+      "outcome": "needs_data"
+    }
+  ]
+}

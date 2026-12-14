@@ -1,0 +1,264 @@
+.page {
+  min-height: 100vh;
+  background: #faf6ea;
+  color: #161411;
+  font-family:
+    'Manrope',
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  padding: clamp(120px, 16vh, 156px) clamp(20px, 4vw, 48px) clamp(72px, 10vh, 120px);
+}
+
+.inner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.header {
+  max-width: 640px;
+  margin-bottom: clamp(36px, 5vh, 52px);
+}
+
+.kicker {
+  margin: 0 0 12px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6b6358;
+}
+
+.title {
+  margin: 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(2.6rem, 5vw, 4.2rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.lede {
+  margin: 16px 0 0;
+  max-width: 42ch;
+  font-size: 1.02rem;
+  line-height: 1.55;
+  color: #4f483e;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 28px;
+  padding: 3px;
+  border: 1px solid rgba(22, 20, 17, 0.16);
+  background: transparent;
+}
+
+.toggleBtn {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  background: transparent;
+  color: #5b5349;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.toggleBtn[aria-pressed='true'] {
+  background: #161411;
+  color: #faf6ea;
+}
+
+.toggleBtn:focus-visible,
+.cta:focus-visible {
+  outline: 2px solid #161411;
+  outline-offset: 3px;
+}
+
+.tableWrap {
+  overflow-x: auto;
+  border-top: 1px solid rgba(22, 20, 17, 0.16);
+}
+
+.table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.table th,
+.table td {
+  vertical-align: top;
+  padding: 22px 18px 24px 0;
+  border-bottom: 1px solid rgba(22, 20, 17, 0.12);
+  font-weight: 400;
+}
+
+.planName {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.price {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 2rem;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.period,
+.priceNote,
+.feature {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #5b5349;
+}
+
+.description {
+  margin: 0 0 14px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #3f3931;
+}
+
+.features {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rowLabel {
+  width: 108px;
+  padding-right: 12px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b6358;
+}
+
+.cta {
+  min-height: 44px;
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 1px solid #161411;
+  background: transparent;
+  color: #161411;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cta:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.note,
+.trust,
+.assurances {
+  max-width: 720px;
+  margin-top: 48px;
+}
+
+.noteTitle,
+.trustTitle {
+  margin: 0 0 10px;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 500;
+}
+
+.noteList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.noteList li,
+.trustBody,
+.assurance p,
+.contact {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #4f483e;
+}
+
+.noteList li + li {
+  margin-top: 8px;
+}
+
+.trust {
+  padding-top: 28px;
+  border-top: 1px solid rgba(22, 20, 17, 0.12);
+}
+
+.assurances {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(22, 20, 17, 0.12);
+}
+
+.assurance h2 {
+  margin: 0 0 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #161411;
+}
+
+.contact {
+  margin-top: 36px;
+}
+
+.contact a {
+  color: #161411;
+}
+
+.loading {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #faf6ea;
+  color: #5b5349;
+  font-family: 'Manrope', sans-serif;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.calendly {
+  max-width: 960px;
+  margin: 36px 0 0;
+}
+
+@media (max-width: 767px) {
+  .assurances {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}

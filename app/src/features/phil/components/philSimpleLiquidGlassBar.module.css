@@ -1,0 +1,343 @@
+/**
+ * Simplified 3-element Apple Liquid Glass Phil composer bar (dark-gated under D-2026-10-06a).
+ *
+ * Layout: [ + ]  Ask Phil anything...  [ Mic -> Send ]
+ * Every colour resolves through --isl-* and --ml-color-* tokens so morning and evening
+ * workspace scenes preserve DR-001..DR-004 contrast and elevation rules.
+ */
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 58px;
+  padding: 7px 8px 7px 10px;
+  border-radius: 999px;
+  background: var(
+    --isl-control,
+    color-mix(in srgb, var(--ml-color-bg-surface, #faf9f5) 86%, transparent)
+  );
+  backdrop-filter: blur(28px) saturate(1.5);
+  -webkit-backdrop-filter: blur(28px) saturate(1.5);
+  border: 1px solid var(--ml-color-border-subtle, rgba(26, 26, 23, 0.1));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.62),
+    0 14px 34px rgba(20, 18, 13, 0.07);
+  position: relative;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.bar:focus-within {
+  border-color: color-mix(in srgb, var(--ml-color-accent-gold, #8b6c2f) 44%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 14px 34px rgba(20, 18, 13, 0.08),
+    0 0 0 3px color-mix(in srgb, var(--ml-color-accent-gold, #8b6c2f) 16%, transparent);
+}
+
+.barMultiLine {
+  align-items: flex-end;
+  border-radius: 26px;
+}
+
+.barDocked {
+  border-radius: 0 0 26px 26px;
+}
+
+.barReadOnly {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.plusAnchor {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+.plusButton {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--ml-color-border-subtle, rgba(26, 26, 23, 0.1));
+  background: color-mix(in srgb, var(--ml-color-text-primary, #1a1a17) 5%, transparent);
+  color: var(--isl-ink, var(--ml-color-text-primary, #1a1a17));
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.plusButton::before,
+.actionDisc::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+}
+
+.plusButton:hover {
+  background: color-mix(in srgb, var(--ml-color-text-primary, #1a1a17) 10%, transparent);
+}
+
+.plusButton:active {
+  transform: scale(0.95);
+}
+
+.plusButtonOpen {
+  background: color-mix(in srgb, var(--ml-color-accent-gold, #8b6c2f) 16%, transparent);
+  border-color: color-mix(in srgb, var(--ml-color-accent-gold, #8b6c2f) 38%, transparent);
+}
+
+.inputWell {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-self: stretch;
+  position: relative;
+}
+
+.textareaWrap {
+  flex: 1;
+  min-width: 140px;
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  position: relative;
+}
+
+.textarea {
+  font-variant-ligatures: no-common-ligatures no-discretionary-ligatures no-contextual;
+  font-feature-settings:
+    'liga' 0,
+    'clig' 0,
+    'dlig' 0,
+    'calt' 0;
+}
+
+.textarea::placeholder {
+  color: var(--isl-muted, var(--ml-color-text-muted, #5f5745));
+  opacity: 1;
+}
+
+.actionDisc {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(
+    --isl-control-hover,
+    color-mix(in srgb, var(--ml-color-text-primary, #1a1a17) 7%, transparent)
+  );
+  color: var(--isl-muted, var(--ml-color-text-muted, #5f5745));
+  cursor: not-allowed;
+  transition:
+    background-color 0.14s ease,
+    color 0.14s ease,
+    transform 0.14s ease;
+}
+
+.actionDiscMic {
+  color: var(--isl-ink, var(--ml-color-text-primary, #1a1a17));
+  cursor: pointer;
+}
+
+.actionDiscMic:hover {
+  background: color-mix(in srgb, var(--ml-color-text-primary, #1a1a17) 12%, transparent);
+}
+
+.actionDiscMic:active {
+  transform: scale(0.95);
+}
+
+/*
+ * Recording state (2026-12-01). The old tint was a 20% wash that read as hover,
+ * so nothing said the mic was live. Now the disc fills with the accent, the
+ * icon becomes a stop square, and a soft ring pulses outward; the bar itself
+ * takes an accent ring (.barListening) so the state reads from across the room.
+ */
+.actionDiscMicListening {
+  background: var(--isl-workspace-accent, var(--ml-color-accent-gold, #8b6c2f));
+  color: var(--ml-color-accent-gold-ink, #fdfaf2);
+  animation: philMicPulse 1.6s ease-out infinite;
+}
+
+.actionDiscMicListening:hover {
+  background: var(--isl-workspace-accent, var(--ml-color-accent-gold, #8b6c2f));
+  filter: brightness(0.93);
+}
+
+@keyframes philMicPulse {
+  0% {
+    box-shadow: 0 0 0 0
+      color-mix(
+        in srgb,
+        var(--isl-workspace-accent, var(--ml-color-accent-gold, #8b6c2f)) 45%,
+        transparent
+      );
+  }
+  100% {
+    box-shadow: 0 0 0 10px
+      color-mix(
+        in srgb,
+        var(--isl-workspace-accent, var(--ml-color-accent-gold, #8b6c2f)) 0%,
+        transparent
+      );
+  }
+}
+
+.barListening,
+.barListening:focus-within {
+  border-color: color-mix(
+    in srgb,
+    var(--isl-workspace-accent, var(--ml-color-accent-gold, #8b6c2f)) 60%,
+    transparent
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 14px 34px rgba(20, 18, 13, 0.08),
+    0 0 0 3px
+      color-mix(
+        in srgb,
+        var(--isl-workspace-accent, var(--ml-color-accent-gold, #8b6c2f)) 22%,
+        transparent
+      );
+}
+
+.barListening .textarea::placeholder {
+  color: var(--isl-workspace-accent, var(--ml-color-accent-gold, #8b6c2f));
+}
+
+.actionDiscSendReady {
+  background: var(--phil-send-accent, var(--ml-color-accent-gold, #8b6c2f));
+  color: var(--ml-color-accent-gold-ink, #fdfaf2);
+  cursor: pointer;
+}
+
+.actionDiscSendReady:hover {
+  filter: brightness(0.93);
+  transform: translateY(-1px);
+}
+
+.actionDiscSendReady:active {
+  transform: scale(0.95);
+}
+
+.popover {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 10px);
+  width: 284px;
+  padding: 6px;
+  border-radius: 18px;
+  background: var(--isl-surface, var(--ml-color-bg-surface, #faf9f5));
+  backdrop-filter: blur(28px) saturate(1.5);
+  -webkit-backdrop-filter: blur(28px) saturate(1.5);
+  border: 1px solid var(--ml-color-border-strong, rgba(26, 26, 23, 0.12));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 18px 42px rgba(20, 18, 13, 0.14);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.popoverItem {
+  width: 100%;
+  min-height: 46px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--isl-ink, var(--ml-color-text-primary, #1a1a17));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.14s ease;
+}
+
+.popoverItem:hover {
+  background: color-mix(in srgb, var(--ml-color-text-primary, #1a1a17) 7%, transparent);
+}
+
+.popoverItem:active {
+  background: color-mix(in srgb, var(--ml-color-text-primary, #1a1a17) 12%, transparent);
+}
+
+.popoverIcon {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--ml-color-accent-gold, #8b6c2f) 14%, transparent);
+  color: var(--isl-ink, var(--ml-color-text-primary, #1a1a17));
+}
+
+.popoverCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.popoverTitle {
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--isl-ink, var(--ml-color-text-primary, #1a1a17));
+}
+
+.popoverHint {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--isl-muted, var(--ml-color-text-muted, #5f5745));
+}
+
+.plusButton:focus-visible,
+.actionDisc:focus-visible,
+.popoverItem:focus-visible {
+  outline: 2px solid var(--isl-workspace-accent, var(--ml-color-accent-gold, #8b6c2f));
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .actionDiscMicListening {
+    animation: none;
+  }
+
+  .bar,
+  .plusButton,
+  .actionDisc,
+  .popoverItem {
+    transition: none;
+  }
+
+  .plusButton:active,
+  .actionDiscMic:active,
+  .actionDiscSendReady:hover,
+  .actionDiscSendReady:active {
+    transform: none;
+  }
+}

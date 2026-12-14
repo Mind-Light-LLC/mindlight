@@ -1,0 +1,25 @@
+/**
+ * Placeholder ink for a credential field.
+ *
+ * A stylesheet rather than an inline style because `::placeholder` is a
+ * pseudo-element and inline styles cannot reach it. Leaving it unset is what
+ * shipped, and the browser's own placeholder grey then sat on a fill it was never
+ * chosen against. See `connectFieldTheme.ts` for the whole composition problem.
+ *
+ * Deliberately NOT `.input-base`: that class carries `--text-placeholder: #ccc`,
+ * which is too pale for the off-white fill these fields use.
+ */
+
+/* Default: the light `Modal` card, which is white in every theme.
+ *
+ * Measured against the #f9fafb field fill rather than picked by eye, then
+ * re-measured in the browser. The browser's own placeholder grey came out 2.43:1
+ * there, and "they cannot even read it" is the report this change answers, so this
+ * is 4.66:1. Same value as the palette's `mutedInk`, deliberately: a placeholder
+ * is real instruction, so it gets read at the same weight as a hint. It is still
+ * 3.6x lighter than the #111827 typed value (17:1), which is what keeps an empty
+ * field from reading as a filled one. */
+.ml-connect-field::placeholder {
+  color: #6b7280;
+  opacity: 1; /* Firefox lowers placeholder opacity by default. */
+}

@@ -1,0 +1,45 @@
+{
+  "searchPlaceholder": "What causes concern you?",
+  "searchAria": "Map search",
+  "askPhil": "Ask Phil",
+  "askPhilAria": "Ask Phil this question",
+  "mode": {
+    "aria": "Discovery mode",
+    "discover": "Discover",
+    "events": "Events"
+  },
+  "sidebar": {
+    "aria": "Discovery map menu",
+    "brand": "Giving Network"
+  },
+  "filters": {
+    "exploreByType": "Explore By Type",
+    "exploreByCause": "Explore By Cause",
+    "organizationSize": "Organization Size",
+    "preferences": "Preferences",
+    "all": "All",
+    "foundation": "Foundation",
+    "hospital": "Hospital",
+    "verifiedOnly": "Verified Only",
+    "hasVideoStory": "Has Video Story"
+  },
+  "footer": {
+    "matches": "{{value}} matches",
+    "reset": "Reset",
+    "shownHere": "{{shown}} of {{total}} shown here"
+  },
+  "hoverCard": {
+    "verified": "Verified",
+    "clickToView": "Click to view"
+  },
+  "coverage": {
+    "globalTier": "Global partners shown for exploration, full profiles expanding over time."
+  },
+  "addNonprofit": "Add a nonprofit",
+  "clearSearch": "Clear search",
+  "results": {
+    "aria": "Search results",
+    "empty": "No organizations match that yet.",
+    "more": "+{{count}} more on the map"
+  }
+}

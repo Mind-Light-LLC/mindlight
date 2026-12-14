@@ -1,0 +1,99 @@
+.pageForm,
+.optionGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.optionGroup {
+  padding-top: 1rem;
+  border-top: 1px solid var(--ml-color-border-subtle);
+}
+
+.optionRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.optionTitle {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 750;
+}
+
+.optionCopy {
+  margin: 0;
+  color: var(--ml-color-text-muted);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.formLabel {
+  font-size: 0.78rem;
+  font-weight: 750;
+}
+
+.textInput {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--ml-color-border-strong);
+  border-radius: 10px;
+  background: var(--ml-color-bg-elevated);
+  color: var(--ml-color-text-primary);
+  font: inherit;
+}
+
+.primaryButton,
+.secondaryButton,
+.dangerButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--ml-color-border-strong);
+  border-radius: 10px;
+  background: var(--ml-color-bg-elevated);
+  color: var(--ml-color-text-primary);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.primaryButton {
+  align-self: flex-start;
+  border-color: var(--ml-color-text-primary);
+  background: var(--ml-color-text-primary);
+  color: var(--ml-color-bg-app);
+}
+
+.dangerButton {
+  border-color: var(--ml-color-danger);
+  background: transparent;
+  color: var(--ml-color-danger);
+}
+
+.formError {
+  margin: 0;
+  color: var(--ml-color-danger);
+  font-size: 0.8rem;
+}
+
+.pageForm button:focus-visible,
+.optionGroup button:focus-visible,
+.textInput:focus-visible {
+  outline: 3px solid var(--ml-color-accent-gold);
+  outline-offset: 2px;
+}
+
+.pageForm button:disabled,
+.optionGroup button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}

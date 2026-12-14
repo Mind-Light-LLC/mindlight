@@ -1,0 +1,10 @@
+/*
+ * The Home card page wrapper around WorkspaceCardPage. The unified v8 header,
+ * lit-orb brief, and card grid carry their own spacing and tokens in @features/widgets.
+ */
+.page {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+  width: 100%;
+}

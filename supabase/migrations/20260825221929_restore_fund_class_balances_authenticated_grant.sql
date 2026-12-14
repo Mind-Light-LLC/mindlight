@@ -1,0 +1,58 @@
+-- 20260825221929_restore_fund_class_balances_authenticated_grant.sql
+--
+-- Allocated by: npm run migrations:new -- restore_fund_class_balances_authenticated_grant
+--
+-- RESTORE A GRANT THAT A HAND FIX REMOVED. public.v_fund_class_balances lost its
+-- `authenticated` SELECT grant on prod. No migration removed it: 20260805032700
+-- line 52 GRANTED it, and nothing on any branch revokes it, so it was stripped
+-- by hand at the same time security_invoker was turned on (see
+-- 20260823000024, which captured the invoker half and not this one).
+--
+-- WHY THE REVOCATION WAS AN OVER-CORRECTION. The defect being fixed was that the
+-- view ran as its owner `postgres`, for which rolbypassrls is true, so RLS on
+-- financial_transactions never applied and the view's own body has no WHERE
+-- clause. Turning security_invoker on fixes exactly that: the view now executes
+-- as the caller, and the caller's RLS applies. Removing the grant as well does
+-- not add a second layer of safety, it removes the feature. With invoker on, the
+-- grant is the thing that lets a legitimate, authorized user read their OWN
+-- organisation's rows, and the SELECT policy is what stops them reading anyone
+-- else's.
+--
+-- WHAT IT BROKE. src/api/domains/financials.ts:252 reads this view with
+-- api.query from the browser, which runs as `authenticated`. It backs
+-- ClassBalancePanel in the Fund Accounting tab (restriction-class totals).
+-- Without the grant that panel cannot read the view at all.
+--
+-- INTROSPECTED ON PROD 2026-08-25 by object, immediately before writing this:
+--   v_fund_class_balances  reloptions = security_invoker=on   -- the fix IS live
+--   grants on the view:    service_role SELECT/INSERT/UPDATE/DELETE/...,
+--                          postgres UPDATE/TRIGGER/TRUNCATE.
+--                          NEITHER anon NOR authenticated holds SELECT.
+--   financial_transactions relrowsecurity = t
+--     SELECT policy "Financials are viewable by users with capability" TO public
+--       USING user_has_capability(nonprofit_id, 'feature:financial_command_center')
+--   rolbypassrls:          anon=f, authenticated=f, service_role=t, postgres=t
+--   as `set local role anon`, selecting the view raises
+--     ERROR: permission denied for function user_has_capability
+--   which is itself proof the predicate is now evaluated, i.e. invoker is on.
+--
+-- WHY THIS IS SAFE TO GRANT, stated as the composition rule in
+-- .claude/rules/security-truth.md requires, with BOTH layers named and verified:
+--   Layer 1, the view executes as the caller. Verified: reloptions above.
+--   Layer 2, the caller's RLS restricts rows. Verified: relrowsecurity = t and
+--     the live policy predicate above, which is a capability check per
+--     nonprofit_id, not a bare `true`.
+--   Neither layer is assumed from a migration or a doc; both were read off the
+--   running database in the same session that wrote this file.
+--
+-- SCOPE, deliberately narrow. This restores ONLY what 20260805032700 granted:
+-- `authenticated`. It does NOT grant `anon`. Noted because the sibling finance
+-- views (v_program_net, v_grant_allocation_coverage, v_fund_balances) DO grant
+-- anon SELECT, so this view remains divergent from its siblings after this
+-- migration. That divergence is left in place on purpose: widening a financial
+-- view's audience is a separate decision from repairing one a hand fix broke,
+-- and nothing in the product asks anon to read restriction-class balances.
+--
+-- Idempotent. Re-granting an existing grant is a no-op.
+
+grant select on public.v_fund_class_balances to authenticated;

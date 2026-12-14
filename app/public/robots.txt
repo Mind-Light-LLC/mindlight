@@ -1,0 +1,60 @@
+# Robots.txt for mindlight.studio
+# Public pages are open to all search engines and AI agents.
+# Authenticated / private areas are disallowed for everyone.
+
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /manage/
+Disallow: /billing
+Disallow: /my-work
+Disallow: /tax-documents
+Disallow: /welcome
+Disallow: /showcase
+# Credential-in-the-path URLs. Indexing one would publish a working link.
+Disallow: /send/
+Disallow: /checkin/
+
+# --- AI crawlers & answer engines ---
+# Explicitly welcomed so Mind Light can be discovered, indexed, and cited by
+# AI assistants and their search indexes. A named block overrides the "*" rules
+# for that agent, so each one repeats the private-area disallows below.
+# OpenAI / ChatGPT: GPTBot (training), OAI-SearchBot (search index), ChatGPT-User (live fetch)
+# Anthropic / Claude: ClaudeBot, anthropic-ai, Claude-User, Claude-SearchBot
+# Perplexity: PerplexityBot, Perplexity-User
+# Google AI (Gemini / AI Overviews grounding): Google-Extended
+# Apple Intelligence: Applebot-Extended
+# Common Crawl (feeds many model training sets): CCBot
+
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /manage/
+Disallow: /billing
+Disallow: /my-work
+Disallow: /tax-documents
+Disallow: /welcome
+Disallow: /showcase
+# Credential-in-the-path URLs. Indexing one would publish a working link.
+Disallow: /send/
+Disallow: /checkin/
+
+# Sitemap location
+Sitemap: https://www.mindlight.studio/sitemap.xml
+
+# AI Agent Discovery
+# llms.txt — structured information for AI language models
+# See https://llmstxt.org for specification

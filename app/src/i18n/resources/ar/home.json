@@ -1,0 +1,163 @@
+{
+  "mood": {
+    "morning": "بداية جديدة",
+    "afternoon": "في قلب اليوم",
+    "evening": "ختام اليوم",
+    "night": "ساعات الهدوء"
+  },
+  "greeting": {
+    "morning": "صباح الخير، {{name}}",
+    "afternoon": "مساء الخير، {{name}}",
+    "evening": "مساء الخير، {{name}}",
+    "night": "مساء الخير، {{name}}"
+  },
+  "lede": {
+    "setup": "مساحة عملك جاهزة. ابدأ من <tab>برامجك</tab>، فكل ما هنا ينطلق منها: تُطابَق الجهات المانحة مع عمل حقيقي، ويكتب فيل عنك بكلماتك أنت.",
+    "caughtUp": "لا شيء ينتظرك. ",
+    "attention_one": "أمر واحد ينتظرك",
+    "attention_two": "أمران ينتظرانك",
+    "attention_few": "{{count}} أمور تنتظرك",
+    "attention_many": "{{count}} أمرًا ينتظرك",
+    "attention_other": "{{count}} أمر ينتظرك",
+    "attentionToday": " اليوم. ",
+    "attentionThen": ". ",
+    "joinLast": " و",
+    "joinMore": "، ",
+    "donationsFlowing": "التبرعات تصل مباشرة إلى حساباتك.",
+    "donationsNotConnected": "لم تُربط التبرعات بعد. <tab>خطوة واحدة</tab>، وسيصل كل تبرع إلى حساباتك تلقائيًا.",
+    "closer": {
+      "morning": " هذا الصباح. ",
+      "afternoon": " بعد الظهر. ",
+      "evening": " هذا المساء. ",
+      "night": " هذه الليلة. "
+    }
+  },
+  "figure": {
+    "programs_one": "برنامج واحد",
+    "programs_two": "برنامجان",
+    "programs_few": "{{count}} برامج",
+    "programs_many": "{{count}} برنامجًا",
+    "programs_other": "{{count}} برنامج",
+    "programsPredicate_one": "نشط",
+    "programsPredicate_two": "نشطان",
+    "programsPredicate_few": "نشطة",
+    "programsPredicate_many": "نشطة",
+    "programsPredicate_other": "نشطة",
+    "campaigns_one": "حملة واحدة",
+    "campaigns_two": "حملتان",
+    "campaigns_few": "{{count}} حملات",
+    "campaigns_many": "{{count}} حملة",
+    "campaigns_other": "{{count}} حملة",
+    "campaignsPredicate_one": "جارية",
+    "campaignsPredicate_two": "جاريتان",
+    "campaignsPredicate_few": "جارية",
+    "campaignsPredicate_many": "جارية",
+    "campaignsPredicate_other": "جارية",
+    "grants_one": "فرصة منحة واحدة",
+    "grants_two": "فرصتا منحة",
+    "grants_few": "{{count}} فرص منح",
+    "grants_many": "{{count}} فرصة منحة",
+    "grants_other": "{{count}} فرصة منحة",
+    "grantsPredicate_one": "متاحة",
+    "grantsPredicate_two": "متاحتان",
+    "grantsPredicate_few": "متاحة",
+    "grantsPredicate_many": "متاحة",
+    "grantsPredicate_other": "متاحة",
+    "programsPlain": "برامجك"
+  },
+  "facts": {
+    "programs": "البرامج",
+    "programsSub": "نشطة",
+    "campaigns": "الحملات",
+    "campaignsSub": "نشطة",
+    "grants": "المنح",
+    "grantsSub": "متاحة",
+    "grantsSubDrafted_one": "متاحة · مسودة واحدة",
+    "grantsSubDrafted_other": "متاحة · {{count}} مسودات",
+    "donations": "التبرعات",
+    "donationsSub": "مستلمة",
+    "donationsNotConnected": "غير مرتبطة",
+    "donationsConnect": "اربط"
+  },
+  "records": {
+    "ariaLabel": "في السجل",
+    "memoryTitle": "الذاكرة",
+    "memoryBody": "مؤسستك، مكتوبة. البرامج والأشخاص والجهات المانحة، وكل معلومة مرتبطة بمصدرها.",
+    "filesTitle": "الملفات",
+    "filesBody": "الإقرارات والتقارير والرسائل والمحاضر، محفوظة حيث يستطيع فيل الاستشهاد بها. اعرض أي مستند في مكانه."
+  },
+  "trail": {
+    "heading": "على المسار"
+  },
+  "quickFactsAriaLabel": "معلومات سريعة",
+  "nextActionAriaLabel": "الخطوة التالية المقترحة",
+  "loading": "جارٍ تحميل مساحة عملك.",
+  "kicker": {
+    "firstMove": "الخطوة الأولى",
+    "beforeYouGo": "قبل أن تنهي يومك"
+  },
+  "nextAction": {
+    "needsYou": {
+      "kicker": "يحتاج إليك",
+      "title_one": "إجراء واحد ينتظر موافقتك.",
+      "title_two": "إجراءان ينتظران موافقتك.",
+      "title_few": "{{count}} إجراءات تنتظر موافقتك.",
+      "title_many": "{{count}} إجراءً ينتظر موافقتك.",
+      "title_other": "{{count}} إجراء ينتظر موافقتك.",
+      "body": "أعدّ فيل عملًا لا يُنفَّذ إلا بعد موافقتك. راجع كل بند ثم وافق عليه أو استبعده.",
+      "primary": "مراجعة الموافقات",
+      "footnote": "لا شيء يُنفَّذ دون موافقتك."
+    },
+    "drafts": {
+      "kicker": "أكمل من حيث توقفت",
+      "title_one": "مسودة منحة واحدة قيد الإعداد.",
+      "title_two": "مسودتا منحة قيد الإعداد.",
+      "title_few": "{{count}} مسودات منح قيد الإعداد.",
+      "title_many": "{{count}} مسودة منحة قيد الإعداد.",
+      "title_other": "{{count}} مسودة منحة قيد الإعداد.",
+      "body": "أقرب موعد نهائي هو أفضل مكان تصرف فيه نصف الساعة القادمة. يستطيع فيل تحسين المسودة معك.",
+      "primary": "فتح المسودات",
+      "secondary": "اطلب من فيل مراجعة واحدة"
+    },
+    "firstProgram": {
+      "title": "أضف برنامجك الأول.",
+      "body": "برامجك هي الأساس الذي تعمل منه بقية مساحة العمل. بمجرد إضافة برنامج، يستطيع فيل مطابقة الجهات المانحة معه والكتابة عنه بكلماتك أنت.",
+      "primary": "إضافة برنامج",
+      "secondary": "دع فيل يصيغ واحدًا معك",
+      "footnote": "يسأل فيل قبل حفظ أي شيء."
+    },
+    "findGrant": {
+      "title": "ابحث عن منحتك التالية.",
+      "body_one": "يستطيع فيل البحث عن فرص منح مفتوحة تناسب برنامجك الواحد وإحضار أقوى المطابقات، مع ذكر المصادر.",
+      "body_other": "يستطيع فيل البحث عن فرص منح مفتوحة تناسب برامجك الـ{{count}} وإحضار أقوى المطابقات، مع ذكر المصادر.",
+      "primary": "اطلب من فيل البحث",
+      "secondary": "استعراض المنح",
+      "footnote": "يسأل فيل قبل أن يخرج أي شيء من مساحة العمل."
+    },
+    "addGrantNoSource": {
+      "title": "أضف المنحة التي تعمل عليها.",
+      "body_one": "لا يوجد بعد أي مصدر للمنح من بلدك في سجلنا، لذلك سيعود البحث فارغًا. أضف الإعلان الذي لديك بالفعل ويمكن لفيل أن يكتب عن برنامجك {{count}}، بكلماتك أنت.",
+      "body_other": "لا يوجد بعد أي مصدر للمنح من بلدك في سجلنا، لذلك سيعود البحث فارغًا. أضف الإعلان الذي لديك بالفعل ويمكن لفيل أن يكتب عن برامجك {{count}}، بكلماتك أنت.",
+      "primary": "إضافة منحة",
+      "secondary": "اطلب من فيل المساعدة في كتابتها",
+      "footnote": "يسأل فيل قبل حفظ أي شيء."
+    },
+    "connectDonations": {
+      "kicker": "خطوة واحدة متبقية",
+      "title": "اربط التبرعات.",
+      "body": "اربط تبرعاتك ليصل كل تبرع إلى حساباتك تلقائيًا، مع معالجة الإيصالات.",
+      "primary": "اربط"
+    },
+    "keepMoving": {
+      "kicker": "واصل التقدم",
+      "title_one": "فرصة واحدة متاحة.",
+      "title_two": "فرصتان متاحتان.",
+      "title_few": "{{count}} فرص متاحة.",
+      "title_many": "{{count}} فرصة متاحة.",
+      "title_other": "{{count}} فرصة متاحة.",
+      "body": "راجع المسار لمعرفة أقرب موعد نهائي، أو اطلب من فيل ملخصًا لموقف كل فرصة.",
+      "primary": "فتح المنح",
+      "secondary": "اطلب من فيل ملخصًا"
+    }
+  }
+}

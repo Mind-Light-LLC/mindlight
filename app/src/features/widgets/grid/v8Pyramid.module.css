@@ -1,0 +1,64 @@
+/* V8Pyramid: centered tier capsules with intrinsic sizing (no clipped fixed heights). */
+.pyramid {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  padding: 4px 0;
+}
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 200px);
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.track {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+  min-height: 32px;
+  align-items: center;
+}
+.block {
+  min-height: 30px;
+  padding: 6px 10px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  background: var(--wg-accent-soft);
+  border: 1px solid var(--wg-accent);
+  color: var(--wg-accent-ink);
+  font-size: 11.5px;
+  font-weight: 750;
+  line-height: 1.25;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.blockActive {
+  background: var(--wg-accent-ink);
+  border-color: var(--wg-accent-ink);
+  color: var(--wg-on-btn, #ffffff);
+}
+.meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  font-size: 11.5px;
+  line-height: 1.3;
+}
+.gifts {
+  font-weight: 700;
+  color: var(--wg-ink);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.status {
+  font-weight: 700;
+  color: var(--wg-accent-ink);
+  white-space: nowrap;
+}

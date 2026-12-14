@@ -1,0 +1,45 @@
+{
+  "searchPlaceholder": "ما القضايا التي تهمك؟",
+  "searchAria": "البحث في الخريطة",
+  "askPhil": "اسأل فيل",
+  "askPhilAria": "اسأل فيل هذا السؤال",
+  "mode": {
+    "aria": "وضع الاكتشاف",
+    "discover": "اكتشف",
+    "events": "فعاليات"
+  },
+  "sidebar": {
+    "aria": "قائمة خريطة الاكتشاف",
+    "brand": "شبكة العطاء"
+  },
+  "filters": {
+    "exploreByType": "استكشاف حسب النوع",
+    "exploreByCause": "استكشاف حسب القضية",
+    "organizationSize": "حجم المنظمة",
+    "preferences": "التفضيلات",
+    "all": "الكل",
+    "foundation": "مؤسسة",
+    "hospital": "مستشفى",
+    "verifiedOnly": "الموثقة فقط",
+    "hasVideoStory": "تحتوي على قصة مصورة"
+  },
+  "footer": {
+    "matches": "{{value}} نتيجة",
+    "reset": "إعادة تعيين",
+    "shownHere": "يتم عرض {{shown}} من أصل {{total}} هنا"
+  },
+  "hoverCard": {
+    "verified": "موثّقة",
+    "clickToView": "انقر للعرض"
+  },
+  "coverage": {
+    "globalTier": "تعرض الجهات الشريكة العالمية للاستكشاف، وسيتم توسيع الملفات الكاملة بمرور الوقت."
+  },
+  "addNonprofit": "إضافة منظمة",
+  "clearSearch": "مسح البحث",
+  "results": {
+    "aria": "نتائج البحث",
+    "empty": "لا توجد منظمات مطابقة بعد.",
+    "more": "+{{count}} أخرى على الخريطة"
+  }
+}

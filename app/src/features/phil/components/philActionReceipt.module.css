@@ -1,0 +1,123 @@
+/* The receipt under an approved Phil write (thread 3): a quiet success card one
+ * step up the elevation ladder, like the approved action card, with the Open
+ * link, the short audit id and Undo on one row. Theme tokens only (DR-001). */
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.receipt {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0.85rem 1rem;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--ml-color-success) 40%, transparent);
+  background: color-mix(in srgb, var(--ml-color-success) 7%, var(--ml-color-surface-card));
+  box-shadow: var(--ml-shadow-soft);
+}
+
+.receipt[data-state='undone'] {
+  border-color: var(--ml-color-border-subtle);
+  background: var(--ml-elev-3, var(--ml-color-surface-card));
+}
+
+.headline {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ml-color-text-primary);
+  overflow-wrap: anywhere;
+}
+
+.headline svg {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+  color: color-mix(in srgb, var(--ml-color-success) 70%, var(--ml-color-text-primary));
+}
+
+.receipt[data-state='undone'] .headline svg {
+  color: var(--ml-color-text-muted);
+}
+
+.note {
+  margin: 0.25rem 0 0 1.35rem;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--ml-color-text-muted);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-top: 0.7rem;
+}
+
+.open {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--ml-color-text-primary);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--ml-color-text-primary) 35%, transparent);
+  text-underline-offset: 3px;
+}
+
+.open:hover {
+  text-decoration-color: currentColor;
+}
+
+.open:focus-visible {
+  outline: 2px solid var(--ml-color-accent-gold);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.audit {
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  color: var(--ml-color-text-muted);
+}
+
+.undo {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.closed {
+  margin-left: auto;
+  font-size: 0.75rem;
+  color: var(--ml-color-text-muted);
+}
+
+.refused,
+.notCreated {
+  margin: 0.6rem 0 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ml-color-danger-ink, var(--ml-color-text-primary));
+}
+
+.notCreated {
+  margin: 0;
+}
+
+/* The card's one-line promise before Approve: how long undo lasts. */
+.notice {
+  margin: 0;
+  padding: 0 1rem 0.6rem;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--ml-color-text-muted);
+}

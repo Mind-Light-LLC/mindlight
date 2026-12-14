@@ -1,0 +1,442 @@
+/*
+ * The stencils' shared pieces: the face's layout, rows, chips, the one button and the
+ * lines a face says. Colour comes from the card scope (--wg-*, which v8Chrome sets from
+ * --ml-* per page and scene); space, radius and type from the token scale. Text is
+ * never under 0.75rem, rows are 44px and buttons 36px (44px on a phone), and every
+ * control shows a ring.
+ * The ring sits inside the control, because the card body clips what spills past it.
+ */
+.face {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  color: var(--wg-ink);
+  font-size: var(--text-base);
+}
+/*
+ * Wide cards set the headline beside the rows. The one grid row is the face's height and
+ * the rows or plot fill it, so a chart has a height to draw into and nothing runs past it.
+ */
+.face[data-layout='side'] {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  grid-template-rows: minmax(0, 1fr);
+  align-items: start;
+  column-gap: var(--space-4);
+}
+.face[data-layout='side'] > .body {
+  align-self: stretch;
+}
+/* A tight face (stale, one row tall) keeps its headline; the lines under it give way. */
+.face[data-tight='true'] .head .line {
+  display: none;
+}
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  flex: none;
+  min-width: 0;
+}
+.headline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-2);
+  min-width: 0;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+.foot {
+  display: flex;
+  flex: none;
+  margin-top: auto;
+}
+.foot > .button {
+  flex: 1 1 auto;
+}
+.line,
+.zero {
+  margin: 0;
+  font-size: var(--text-base);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.line {
+  color: var(--wg-muted);
+}
+/* A confirmed zero is said in ink, never greyed out of sight. */
+.zero {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 600;
+  color: var(--wg-ink);
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  max-width: 100%;
+  min-height: calc(24px * var(--ws-scale, 1));
+  padding: 0 calc(8px * var(--ws-scale, 1));
+  border-radius: var(--radius-pill);
+  background: var(--wg-well);
+  color: var(--wg-muted);
+  font-size: calc(12px * var(--ws-scale, 1));
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+/*
+ * A tone chip's text mixes a fifth of the ink into its tone. On their own tint the shared
+ * ok, warn and danger tones clear only 4.3 to 4.5:1 in the morning scene (DR-001). Ink is
+ * dark in the morning and light in the evening, so the mix gains contrast in both scenes.
+ */
+.chip[data-tone='ok'] {
+  background: var(--wg-ok-soft);
+  color: color-mix(in srgb, var(--wg-ok) 80%, var(--wg-ink));
+}
+.chip[data-tone='warn'] {
+  background: var(--wg-warn-soft);
+  color: color-mix(in srgb, var(--wg-warn) 80%, var(--wg-ink));
+}
+.chip[data-tone='danger'] {
+  background: color-mix(in srgb, var(--ml-color-danger) 12%, transparent);
+  color: color-mix(in srgb, var(--ml-color-danger) 80%, var(--wg-ink));
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+/*
+ * A row that does not fit wraps into a second column, out of sight, so a face squeezed by
+ * a stale line or a lens sentence shows whole rows only. The empty first item lets even
+ * the first row wrap away; the rows space themselves, so it adds no gap.
+ */
+.list {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+}
+.list::before {
+  content: '';
+  width: 100%;
+}
+.item {
+  width: 100%;
+  min-width: 0;
+}
+.item + .item {
+  margin-top: var(--space-1);
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: calc(12px * var(--ws-scale, 1));
+  width: 100%;
+  min-height: calc(44px * var(--ws-scale, 1));
+  margin: 0;
+  padding: calc(4px * var(--ws-scale, 1)) calc(8px * var(--ws-scale, 1));
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+}
+button.row {
+  cursor: pointer;
+}
+button.row:hover {
+  background: var(--wg-well);
+}
+.row:focus-visible,
+.button:focus-visible {
+  outline: 2px solid var(--ml-color-text-primary);
+  outline-offset: -2px;
+}
+.lead {
+  display: inline-flex;
+  flex: none;
+}
+.tile,
+.avatar {
+  display: grid;
+  place-items: center;
+  width: calc(32px * var(--ws-scale, 1));
+  height: calc(32px * var(--ws-scale, 1));
+  background: var(--wg-well);
+  color: var(--wg-ink);
+}
+.tile {
+  border-radius: var(--radius-md);
+}
+.avatar {
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.avatar[data-kind='organization'] {
+  border-radius: var(--radius-md);
+}
+.feedBriefBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.feedBriefTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.feedBriefRow {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.philOrbDot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-top: 4px;
+  border-radius: var(--radius-pill);
+  background: radial-gradient(
+    circle at 32% 28%,
+    color-mix(in srgb, var(--ml-color-accent-gold, #d4af37) 35%, #ffffff) 0%,
+    var(--ml-color-accent-gold, #d4af37) 55%,
+    color-mix(in srgb, var(--ml-color-accent-gold, #d4af37) 68%, #000000) 100%
+  );
+}
+.feedBriefText {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.38;
+  color: var(--wg-ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.avatarStack {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+.stackItem {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--actor-accent, var(--wg-line-2));
+  background: var(--wg-well);
+  color: var(--wg-ink);
+  display: grid;
+  place-items: center;
+  font-size: 0.65rem;
+  font-weight: 800;
+  overflow: hidden;
+  margin-left: -6px;
+}
+.stackItem:first-child {
+  margin-left: 0;
+}
+.stackImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.splitBar {
+  display: flex;
+  gap: var(--space-1);
+  height: 6px;
+  width: 100%;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+.splitSegment {
+  height: 100%;
+  min-width: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--seg-color, var(--wg-accent));
+}
+.feedActorWrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.feedAvatar {
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--actor-accent, var(--wg-line-2));
+  background: var(--wg-well);
+  color: var(--wg-ink);
+  display: grid;
+  place-items: center;
+  font-size: 0.68rem;
+  font-weight: 800;
+  overflow: hidden;
+  flex: none;
+}
+.disciplineDot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: var(--actor-accent, var(--wg-accent));
+  flex: none;
+}
+.text {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.title,
+.detail {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.35;
+}
+.title {
+  font-size: calc(13.5px * var(--ws-scale, 1));
+  font-weight: 700;
+  color: var(--wg-ink);
+}
+.detail {
+  font-size: calc(12px * var(--ws-scale, 1));
+  color: var(--wg-muted);
+}
+.trail {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: var(--space-2);
+}
+.time {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--wg-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.chev {
+  flex: none;
+  color: var(--wg-soft);
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(36px * var(--ws-scale, 1));
+  padding: 0 calc(16px * var(--ws-scale, 1));
+  border: 1px solid var(--wg-line-2);
+  border-radius: var(--radius-pill);
+  background: var(--wg-card);
+  color: var(--wg-ink);
+  font: inherit;
+  font-size: calc(13.5px * var(--ws-scale, 1));
+  font-weight: 700;
+  white-space: nowrap;
+}
+button.button {
+  cursor: pointer;
+}
+button.button:hover {
+  background: var(--wg-well);
+}
+/* The one solid button a card may have, in the page's colour. */
+.solid {
+  border-color: transparent;
+  background: var(--wg-accent-ink);
+  color: var(--wg-on-btn);
+}
+button.solid:hover {
+  background: var(--wg-accent-deep);
+}
+
+/* The frame's stale state: one line over the face, the only state in the warning tone. */
+.stale {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: none;
+  min-height: calc(var(--space-8) + var(--space-1));
+  padding-left: var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--wg-warn-soft);
+  color: var(--wg-ink);
+  font-size: var(--text-sm);
+}
+.staleIcon {
+  flex: none;
+  color: var(--wg-warn);
+}
+.staleText {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.staleButton {
+  flex: none;
+  min-height: calc(var(--space-8) + var(--space-1));
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--wg-ink);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  cursor: pointer;
+}
+.staleButton:hover {
+  background: var(--wg-well);
+}
+.staleButton:focus-visible {
+  outline: 2px solid var(--ml-color-text-primary);
+  outline-offset: -2px;
+}
+
+/*
+ * On a phone every button is a 44px target (UI-A11Y-02), like the rows. The step is the
+ * one stencilLayout.ts budgets for (mediaBelow('sm')), so the taller button always fits.
+ */
+@media (max-width: 639px) {
+  .button,
+  .staleButton {
+    min-height: calc(var(--space-10) + var(--space-1));
+  }
+}

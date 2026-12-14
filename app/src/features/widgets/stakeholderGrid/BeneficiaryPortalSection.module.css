@@ -1,0 +1,209 @@
+.portalWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--v8-card-bg);
+  border: 1px solid var(--v8-border);
+  color: var(--v8-ink);
+}
+
+.portalHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.portalTitleGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.portalTitle {
+  margin: 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.portalSub {
+  margin: 0;
+  font-size: 0.78rem;
+  opacity: 0.82;
+}
+
+.modeTabs {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.modeTab {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--v8-border-strong);
+  background: var(--v8-card-sunk);
+  color: var(--v8-ink);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.modeTab[aria-selected='true'] {
+  background: var(--ml-discipline-fill, var(--v8-accent));
+  border-color: var(--ml-discipline-fill, var(--v8-accent));
+  color: var(--v8-ink-on-fill);
+}
+
+.controlsRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--v8-card-sunk);
+  border: 1px solid var(--v8-border);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.input {
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--v8-border-strong);
+  background: var(--v8-card-bg);
+  color: var(--v8-ink);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.allotmentGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.allotmentCard {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--v8-border);
+  background: var(--v8-card-sunk);
+}
+
+.allotmentTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.allotmentLabel {
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.statusPill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  background: var(--v8-accent-soft);
+  color: var(--v8-ink);
+  border: 1px solid var(--v8-border);
+}
+
+.allotmentValue {
+  font-size: 0.96rem;
+  font-weight: 800;
+}
+
+.allotmentMeta {
+  margin: 0;
+  font-size: 0.73rem;
+  line-height: 1.35;
+  opacity: 0.86;
+}
+
+.awardsList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.awardRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--v8-border);
+  background: var(--v8-card-sunk);
+}
+
+.awardInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.awardTitle {
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.awardSub {
+  font-size: 0.73rem;
+  opacity: 0.84;
+}
+
+.awardActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.primaryBtn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--ml-discipline-fill, var(--v8-accent));
+  background: var(--ml-discipline-fill, var(--v8-accent));
+  color: var(--v8-ink-on-fill);
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.secondaryBtn {
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--v8-border-strong);
+  background: var(--v8-card-bg);
+  color: var(--v8-ink);
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.privacyNote {
+  margin: 0;
+  font-size: 0.72rem;
+  opacity: 0.8;
+}

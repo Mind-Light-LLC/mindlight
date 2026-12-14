@@ -1,0 +1,93 @@
+-- 20261127203324_index_unindexed_foreign_keys.sql
+--
+-- Allocated by: npm run migrations:new -- index_unindexed_foreign_keys
+--
+-- Add covering B-tree indexes for all 85 unindexed foreign keys in schema public.
+-- Clears the 85 Supabase Advisor unindexed_foreign_keys findings and prevents
+-- sequential heap scans during parent row deletes, updates, and foreign key joins.
+
+CREATE INDEX IF NOT EXISTS idx_alert_mutes_source_reply_id ON public.alert_mutes (source_reply_id);
+CREATE INDEX IF NOT EXISTS idx_assistance_requests_approved_by ON public.assistance_requests (approved_by);
+CREATE INDEX IF NOT EXISTS idx_assistance_requests_enrollment_id ON public.assistance_requests (enrollment_id);
+CREATE INDEX IF NOT EXISTS idx_assistance_requests_payee_vendor_id ON public.assistance_requests (payee_vendor_id);
+CREATE INDEX IF NOT EXISTS idx_assistance_requests_program_id ON public.assistance_requests (program_id);
+CREATE INDEX IF NOT EXISTS idx_assistance_requests_requested_by ON public.assistance_requests (requested_by);
+CREATE INDEX IF NOT EXISTS idx_award_drawdowns_award_id ON public.award_drawdowns (award_id);
+CREATE INDEX IF NOT EXISTS idx_bug_reports_reporter_id ON public.bug_reports (reporter_id);
+CREATE INDEX IF NOT EXISTS idx_case_checklist_items_completed_by ON public.case_checklist_items (completed_by);
+CREATE INDEX IF NOT EXISTS idx_case_checklist_items_consent_id ON public.case_checklist_items (consent_id);
+CREATE INDEX IF NOT EXISTS idx_case_checklist_items_created_by ON public.case_checklist_items (created_by);
+CREATE INDEX IF NOT EXISTS idx_case_checklist_items_program_id ON public.case_checklist_items (program_id);
+CREATE INDEX IF NOT EXISTS idx_case_checklist_items_receipt_id ON public.case_checklist_items (receipt_id);
+CREATE INDEX IF NOT EXISTS idx_case_messages_enrollment_id ON public.case_messages (enrollment_id);
+CREATE INDEX IF NOT EXISTS idx_case_messages_read_by ON public.case_messages (read_by);
+CREATE INDEX IF NOT EXISTS idx_case_messages_sent_by ON public.case_messages (sent_by);
+CREATE INDEX IF NOT EXISTS idx_case_notes_created_by ON public.case_notes (created_by);
+CREATE INDEX IF NOT EXISTS idx_case_notes_household_id ON public.case_notes (household_id);
+CREATE INDEX IF NOT EXISTS idx_case_notes_nonprofit_id ON public.case_notes (nonprofit_id);
+CREATE INDEX IF NOT EXISTS idx_case_notes_signed_by ON public.case_notes (signed_by);
+CREATE INDEX IF NOT EXISTS idx_case_referrals_consent_id ON public.case_referrals (consent_id);
+CREATE INDEX IF NOT EXISTS idx_case_referrals_household_id ON public.case_referrals (household_id);
+CREATE INDEX IF NOT EXISTS idx_case_referrals_sent_by ON public.case_referrals (sent_by);
+CREATE INDEX IF NOT EXISTS idx_case_referrals_source_enrollment_id ON public.case_referrals (source_enrollment_id);
+CREATE INDEX IF NOT EXISTS idx_case_referrals_target_enrollment_id ON public.case_referrals (target_enrollment_id);
+CREATE INDEX IF NOT EXISTS idx_cost_allocation_bases_nonprofit_id ON public.cost_allocation_bases (nonprofit_id);
+CREATE INDEX IF NOT EXISTS idx_debt_instruments_nonprofit_id ON public.debt_instruments (nonprofit_id);
+CREATE INDEX IF NOT EXISTS idx_document_requests_checklist_item_id ON public.document_requests (checklist_item_id);
+CREATE INDEX IF NOT EXISTS idx_document_requests_decided_by ON public.document_requests (decided_by);
+CREATE INDEX IF NOT EXISTS idx_document_requests_enrollment_id ON public.document_requests (enrollment_id);
+CREATE INDEX IF NOT EXISTS idx_document_requests_household_id ON public.document_requests (household_id);
+CREATE INDEX IF NOT EXISTS idx_document_requests_requested_by ON public.document_requests (requested_by);
+CREATE INDEX IF NOT EXISTS idx_eligibility_passes_issued_by ON public.eligibility_passes (issued_by);
+CREATE INDEX IF NOT EXISTS idx_eligibility_receipts_applicant_person_id ON public.eligibility_receipts (applicant_person_id);
+CREATE INDEX IF NOT EXISTS idx_eligibility_receipts_approved_by ON public.eligibility_receipts (approved_by);
+CREATE INDEX IF NOT EXISTS idx_eligibility_receipts_created_by ON public.eligibility_receipts (created_by);
+CREATE INDEX IF NOT EXISTS idx_eligibility_receipts_enrollment_id ON public.eligibility_receipts (enrollment_id);
+CREATE INDEX IF NOT EXISTS idx_eligibility_receipts_program_id ON public.eligibility_receipts (program_id);
+CREATE INDEX IF NOT EXISTS idx_event_reminders_nonprofit_id ON public.event_reminders (nonprofit_id);
+CREATE INDEX IF NOT EXISTS idx_finance_board_pack_events_nonprofit_id_pack_id_revision_id ON public.finance_board_pack_events (nonprofit_id, pack_id, revision_id);
+CREATE INDEX IF NOT EXISTS idx_finance_invoice_executions_connector_id ON public.finance_invoice_executions (connector_id);
+CREATE INDEX IF NOT EXISTS idx_fixed_assets_nonprofit_id ON public.fixed_assets (nonprofit_id);
+CREATE INDEX IF NOT EXISTS idx_grant_approval_events_application_id_nonprofit_id ON public.grant_approval_events (application_id, nonprofit_id);
+CREATE INDEX IF NOT EXISTS idx_household_members_created_by ON public.household_members (created_by);
+CREATE INDEX IF NOT EXISTS idx_households_created_by ON public.households (created_by);
+CREATE INDEX IF NOT EXISTS idx_indirect_cost_rates_nonprofit_id ON public.indirect_cost_rates (nonprofit_id);
+CREATE INDEX IF NOT EXISTS idx_mcp_oauth_grants_nonprofit_id ON public.mcp_oauth_grants (nonprofit_id);
+CREATE INDEX IF NOT EXISTS idx_media_capture_links_created_by ON public.media_capture_links (created_by);
+CREATE INDEX IF NOT EXISTS idx_net_asset_releases_fund_id ON public.net_asset_releases (fund_id);
+CREATE INDEX IF NOT EXISTS idx_nonprofit_films_asset_id ON public.nonprofit_films (asset_id);
+CREATE INDEX IF NOT EXISTS idx_nonprofit_grants_grant_application_id_nonprofit_id ON public.nonprofit_grants (grant_application_id, nonprofit_id);
+CREATE INDEX IF NOT EXISTS idx_onboarding_approval_receipts_reviewed_by ON public.onboarding_approval_receipts (reviewed_by);
+CREATE INDEX IF NOT EXISTS idx_onboarding_runs_nonprofit_id ON public.onboarding_runs (nonprofit_id);
+CREATE INDEX IF NOT EXISTS idx_onboarding_runs_tenant_id ON public.onboarding_runs (tenant_id);
+CREATE INDEX IF NOT EXISTS idx_org_affiliation_challenges_user_id ON public.org_affiliation_challenges (user_id);
+CREATE INDEX IF NOT EXISTS idx_org_assertions_document_id ON public.org_assertions (document_id);
+CREATE INDEX IF NOT EXISTS idx_org_feature_flags_updated_by ON public.org_feature_flags (updated_by);
+CREATE INDEX IF NOT EXISTS idx_org_sso_domain_verification_receipts_nonprofit_id ON public.org_sso_domain_verification_receipts (nonprofit_id);
+CREATE INDEX IF NOT EXISTS idx_org_sso_domain_verification_receipts_requested_by ON public.org_sso_domain_verification_receipts (requested_by);
+CREATE INDEX IF NOT EXISTS idx_org_sso_domains_created_by ON public.org_sso_domains (created_by);
+CREATE INDEX IF NOT EXISTS idx_phil_promises_user_id ON public.phil_promises (user_id);
+CREATE INDEX IF NOT EXISTS idx_phil_thread_counters_nonprofit_id ON public.phil_thread_counters (nonprofit_id);
+CREATE INDEX IF NOT EXISTS idx_phil_thread_messages_author_user_id ON public.phil_thread_messages (author_user_id);
+CREATE INDEX IF NOT EXISTS idx_program_field_proposals_channel_id ON public.program_field_proposals (channel_id);
+CREATE INDEX IF NOT EXISTS idx_program_income_limits_created_by ON public.program_income_limits (created_by);
+CREATE INDEX IF NOT EXISTS idx_program_income_limits_nonprofit_id ON public.program_income_limits (nonprofit_id);
+CREATE INDEX IF NOT EXISTS idx_program_surface_notes_created_by ON public.program_surface_notes (created_by);
+CREATE INDEX IF NOT EXISTS idx_resident_consents_enrollment_id ON public.resident_consents (enrollment_id);
+CREATE INDEX IF NOT EXISTS idx_resident_consents_recorded_by ON public.resident_consents (recorded_by);
+CREATE INDEX IF NOT EXISTS idx_task_install_hidden_install_id_nonprofit_id ON public.task_install_hidden (install_id, nonprofit_id);
+CREATE INDEX IF NOT EXISTS idx_task_install_hidden_nonprofit_id ON public.task_install_hidden (nonprofit_id);
+CREATE INDEX IF NOT EXISTS idx_task_installs_installed_by ON public.task_installs (installed_by);
+CREATE INDEX IF NOT EXISTS idx_task_installs_page_id_nonprofit_id_tab ON public.task_installs (page_id, nonprofit_id, tab);
+CREATE INDEX IF NOT EXISTS idx_task_installs_parent_install_id_nonprofit_id ON public.task_installs (parent_install_id, nonprofit_id);
+CREATE INDEX IF NOT EXISTS idx_task_installs_program_id_nonprofit_id ON public.task_installs (program_id, nonprofit_id);
+CREATE INDEX IF NOT EXISTS idx_task_installs_replaced_by_nonprofit_id ON public.task_installs (replaced_by, nonprofit_id);
+CREATE INDEX IF NOT EXISTS idx_task_installs_template_id_pinned_version ON public.task_installs (template_id, pinned_version);
+CREATE INDEX IF NOT EXISTS idx_task_template_versions_template_id_author_nonprofit_id ON public.task_template_versions (template_id, author_nonprofit_id);
+CREATE INDEX IF NOT EXISTS idx_task_templates_author_user_id ON public.task_templates (author_user_id);
+CREATE INDEX IF NOT EXISTS idx_volunteer_enquiries_decided_by ON public.volunteer_enquiries (decided_by);
+CREATE INDEX IF NOT EXISTS idx_wallet_pass_devices_nonprofit_id ON public.wallet_pass_devices (nonprofit_id);
+CREATE INDEX IF NOT EXISTS idx_workspace_pages_created_by ON public.workspace_pages (created_by);
+CREATE INDEX IF NOT EXISTS idx_workspace_setup_assigned_to_profile_id ON public.workspace_setup (assigned_to_profile_id);
+CREATE INDEX IF NOT EXISTS idx_workspace_workflow_placements_created_by ON public.workspace_workflow_placements (created_by);
+CREATE INDEX IF NOT EXISTS idx_workspace_workflow_placements_page_scope ON public.workspace_workflow_placements (page_id, nonprofit_id, workspace_tab);

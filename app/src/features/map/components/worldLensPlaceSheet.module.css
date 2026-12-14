@@ -1,0 +1,321 @@
+/* The place sheet: stands where the filter panel stands, same glass, Fraunces for the name. */
+.sheet {
+  position: absolute;
+  inset-block: 1rem;
+  inset-inline-start: 1rem;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  width: min(25rem, calc(100vw - 2rem));
+  overflow: hidden auto;
+  padding: 0.8rem 0.95rem 0.9rem;
+  border: 1px solid rgba(212, 175, 55, 0.14);
+  border-radius: 18px;
+  background: rgba(2, 2, 2, 0.8);
+  box-shadow: 0 26px 80px rgba(0, 0, 0, 0.55);
+  color: #f5efe0;
+  font-family: 'Manrope', system-ui, sans-serif;
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+}
+.top {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+}
+.back {
+  display: flex;
+  gap: 0.3rem;
+  align-items: center;
+  padding: 0.3rem 0;
+  border: 0;
+  background: transparent;
+  color: #d4af37;
+  font-family: inherit;
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.lensTag {
+  padding: 0.16rem 0.45rem;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 999px;
+  background: rgba(14, 165, 233, 0.14);
+  color: #38bdf8;
+  font-size: 0.5rem;
+  font-weight: 1000;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.name {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin: 0.5rem 0 0;
+  color: #fff;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.7rem;
+  font-weight: 500;
+  line-height: 1.1;
+}
+.nameMeta {
+  color: rgba(245, 239, 224, 0.55);
+  font-family: 'Manrope', system-ui, sans-serif;
+  font-size: 0.62rem;
+  font-weight: 700;
+}
+.skeleton {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+  margin-top: 0.6rem;
+}
+.skeleton span {
+  display: block;
+  height: 3.2rem;
+  border-radius: 0.85rem;
+  background: rgba(255, 255, 255, 0.06);
+}
+.error {
+  margin: 0.6rem 0 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #d4af37;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 0.85rem;
+  background: rgba(255, 255, 255, 0.045);
+}
+.tileGap {
+  border-style: dashed;
+}
+.tileGap .tileValue {
+  color: rgba(245, 239, 224, 0.6);
+  font-size: 0.95rem;
+}
+.tileActive {
+  border-color: rgba(56, 189, 248, 0.4);
+  background: rgba(14, 165, 233, 0.1);
+}
+.tileValue {
+  color: #fff;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.tileCompare {
+  color: rgba(245, 239, 224, 0.7);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+.tileLabel {
+  color: rgba(245, 239, 224, 0.62);
+  font-size: 0.6rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.readLine {
+  margin: 0.45rem 0 0;
+  color: rgba(245, 239, 224, 0.5);
+  font-size: 0.56rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.section {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-top: 0.85rem;
+}
+.sectionHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.eyebrow {
+  color: #d4af37;
+  font-size: 0.54rem;
+  font-weight: 1000;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.count {
+  color: rgba(245, 239, 224, 0.55);
+  font-size: 0.58rem;
+  font-weight: 700;
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.row {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 0.8rem;
+  background: rgba(255, 255, 255, 0.045);
+}
+.rowMore {
+  color: rgba(245, 239, 224, 0.6);
+}
+.tag {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid #82b1ff;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.42);
+  color: #82b1ff;
+  font-size: 0.5rem;
+  font-weight: 1000;
+}
+.rowMain {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.rowName {
+  color: #f5efe0;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+.rowMeta {
+  color: rgba(245, 239, 224, 0.56);
+  font-size: 0.62rem;
+  font-weight: 700;
+}
+.give {
+  flex: 0 0 auto;
+  padding: 0.38rem 0.65rem;
+  border: 0;
+  border-radius: 999px;
+  background: #d4af37;
+  color: #050505;
+  font-family: inherit;
+  font-size: 0.6rem;
+  font-weight: 1000;
+  cursor: pointer;
+}
+.publicRow {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  margin: 0;
+  padding: 0.55rem 0.65rem;
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  border-radius: 0.8rem;
+  color: rgba(245, 239, 224, 0.5);
+  font-size: 0.62rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.publicMark {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1.5px dashed rgba(245, 239, 224, 0.35);
+  border-radius: 999px;
+  color: rgba(245, 239, 224, 0.6);
+  font-size: 0.7rem;
+  font-weight: 1000;
+}
+.gap {
+  margin: 0.2rem 0 0;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 0.8rem;
+  background: rgba(212, 175, 55, 0.08);
+  color: rgba(245, 239, 224, 0.85);
+  font-size: 0.66rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.foot {
+  display: flex;
+  gap: 0.45rem;
+  margin-top: 0.8rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.follow {
+  flex: 1 1 auto;
+  padding: 0.6rem 0.9rem;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(145deg, rgba(212, 175, 55, 0.95), rgba(180, 145, 40, 0.88));
+  color: #050505;
+  font-family: inherit;
+  font-size: 0.68rem;
+  font-weight: 1000;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+.compare {
+  padding: 0.6rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #f5efe0;
+  font-family: inherit;
+  font-size: 0.68rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.compare[aria-pressed='true'] {
+  border-color: rgba(56, 189, 248, 0.5);
+  color: #7cc4f0;
+}
+.footNote {
+  margin: 0.4rem 0 0;
+  color: rgba(245, 239, 224, 0.45);
+  font-size: 0.54rem;
+  font-weight: 600;
+}

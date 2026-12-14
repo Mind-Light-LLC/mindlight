@@ -1,0 +1,135 @@
+/* LanguageSwitcher styling. The glassPill variant reuses the global discovery
+   glass classes (discoveryGlassPanel / discoveryGlassPill); this module only
+   adds layout plus the dark select skin and the visually-hidden label. */
+
+.switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.glassPill {
+  gap: 0.32rem;
+  padding: 0.34rem 0.66rem;
+  border-radius: 999px;
+}
+
+.globeIcon {
+  flex-shrink: 0;
+  color: #d4af37;
+}
+
+/* The shared CustomSelect paints itself with inline styles tuned for light
+   surfaces. Inside the glass pill we re-skin it with scoped rules (inline
+   styles need !important to lose) so the trigger and its options menu read as
+   part of the dark map chrome. Keyboard, aria, and outside-click behavior are
+   untouched; the selected option still reads via its heavier inline weight. */
+.glassPill .select {
+  min-width: 0 !important;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.glassPill .select > button {
+  gap: 0.3rem !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  color: rgba(245, 239, 224, 0.92) !important;
+  font-family: Manrope, system-ui, sans-serif !important;
+  font-size: 0.68rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.03em !important;
+}
+
+.glassPill .select > button svg {
+  stroke: rgba(245, 239, 224, 0.62);
+}
+
+.glassPill .select > button:focus-visible {
+  outline: 2px solid #d4af37;
+  outline-offset: 3px;
+}
+
+/* Options menu: dark glass sheet instead of the stock white popover. Slightly
+   more opaque than the surrounding chrome so the list stays easy to scan. */
+.glassPill .select > div {
+  background: rgba(8, 10, 9, 0.92) !important;
+  border: 1px solid var(--discovery-glass-border, rgba(212, 175, 55, 0.22)) !important;
+  border-radius: 0.85rem !important;
+  box-shadow: var(--discovery-glass-shadow, 0 24px 64px rgba(0, 0, 0, 0.55)) !important;
+  backdrop-filter: var(--discovery-glass-blur, blur(26px));
+  -webkit-backdrop-filter: var(--discovery-glass-blur, blur(26px));
+}
+
+.glassPill .select > div button {
+  background: transparent !important;
+  color: rgba(245, 239, 224, 0.85) !important;
+}
+
+.glassPill .select > div button:hover,
+.glassPill .select > div button[aria-selected='true'] {
+  background: rgba(212, 175, 55, 0.14) !important;
+  color: #fff !important;
+}
+
+/* Light surfaces (account menu, auth footer). No nested field chrome: the
+   Globe to the left already marks this as a language control, so a bordered
+   gray box around "English" is noise. Chip variant starts quiet; these rules
+   keep open/selected states on brand gold instead of the shared select purple.
+   Scoped under :not(.glassPill) so map chrome stays untouched. */
+.switcher:not(.glassPill) .select {
+  min-width: 0;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.switcher:not(.glassPill) .select > button {
+  gap: 0.35rem !important;
+  padding: 0.15rem 0.1rem !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  border-radius: 0.4rem !important;
+  box-shadow: none !important;
+  color: var(--text-secondary, #666) !important;
+  font-family: Manrope, system-ui, sans-serif !important;
+  font-size: 0.85rem !important;
+  font-weight: 600 !important;
+}
+
+.switcher:not(.glassPill) .select > button:hover,
+.switcher:not(.glassPill) .select > button[aria-expanded='true'] {
+  color: var(--color-gold-dark, #b8860b) !important;
+  background: transparent !important;
+}
+
+.switcher:not(.glassPill) .select > button:focus-visible {
+  outline: 2px solid var(--color-gold, #d4af37);
+  outline-offset: 2px;
+}
+
+.switcher:not(.glassPill) .select > button svg {
+  stroke: var(--text-muted, #999);
+}
+
+.switcher:not(.glassPill) .select > div button[aria-selected='true'] {
+  background: rgba(212, 175, 55, 0.14) !important;
+  color: var(--color-gold-dark, #b8860b) !important;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

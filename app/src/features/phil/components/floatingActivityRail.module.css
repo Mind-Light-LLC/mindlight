@@ -1,0 +1,148 @@
+/* Floating vertical pill rail + left-facing semicircle activity fan on hover.
+ * Leaves the right edge completely free for the Reports Side Portal and puts
+ * nothing alongside the left workspace nav bar. */
+
+.anchor {
+  position: fixed;
+  right: 1.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+
+.rail {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 0.35rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ml-color-surface-card) 94%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--ml-color-border-strong);
+  box-shadow: 0 10px 28px rgba(15, 14, 11, 0.12);
+}
+
+.iconBtn {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ml-color-text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+
+.iconBtn:hover {
+  background: var(--ml-color-bg-app);
+  border-color: var(--ml-color-border-subtle);
+}
+
+.iconBtnActive {
+  background: var(--ml-color-bg-app);
+  border-color: var(--ml-color-border-strong);
+}
+
+.divider {
+  width: 20px;
+  height: 1px;
+  background: var(--ml-color-border-subtle);
+  margin: 0.12rem 0;
+}
+
+.countBadge {
+  font-size: 0.64rem;
+  font-weight: 700;
+  padding: 0.08rem 0.36rem;
+  border-radius: 999px;
+  background: var(--ml-color-bg-app);
+  color: var(--ml-color-text-muted);
+  border: 1px solid var(--ml-color-border-subtle);
+}
+
+.fanOrigin {
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: auto;
+}
+
+.arcSvg {
+  position: absolute;
+  right: 0;
+  top: -160px;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.arcPill {
+  position: absolute;
+  transform: translate(-100%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.4rem 0.55rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ml-color-surface-card) 97%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--ml-color-border-strong);
+  box-shadow: 0 10px 26px rgba(15, 14, 11, 0.12);
+  color: var(--ml-color-text-primary);
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: 'Manrope', sans-serif;
+  transition:
+    transform 150ms ease,
+    border-color 150ms ease;
+}
+
+.arcPill:hover {
+  transform: translate(calc(-100% - 3px), -50%);
+}
+
+.actionPill {
+  padding: 0.2rem 0.56rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.arcText {
+  text-align: right;
+  max-width: 14rem;
+}
+
+.arcTitle {
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.arcSub {
+  font-size: 0.67rem;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iconBtn,
+  .arcPill {
+    transition: none;
+  }
+}

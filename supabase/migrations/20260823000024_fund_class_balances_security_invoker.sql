@@ -1,0 +1,109 @@
+-- 20260823000024_fund_class_balances_security_invoker.sql
+--
+-- Allocated by: npm run migrations:new -- fund_class_balances_security_invoker
+--
+-- P0 TENANT ISOLATION. public.v_fund_class_balances was created without
+-- security_invoker (migration 20260805032700), so on prod it runs as its owner
+-- `postgres`, for which pg_roles.rolbypassrls is true. Its body has no WHERE
+-- clause: it sums public.financial_transactions grouped by nonprofit_id. anon,
+-- authenticated and service_role all hold SELECT on it. So any caller, including
+-- an unauthenticated one using the public anon key, reads every organisation's
+-- restriction-class financial rollup. The client-side .eq('nonprofit_id', ...)
+-- in src/api/domains/financials.ts is a display filter, not an isolation
+-- boundary.
+--
+-- The original migration's own comment claimed the opposite: "Created WITHOUT
+-- security definer, so the view executes as the caller and the querying role's
+-- RLS on financial_transactions continues to apply." That is the inverted
+-- Postgres 15 semantics this rule-set exists to catch. A view is owner-executed
+-- and RLS-bypassing UNLESS security_invoker = on is set; the default is off. The
+-- comment was a claim about the running system that the running system did not
+-- hold, and nobody introspected reloptions to check it.
+--
+-- INTROSPECTED ON PROD 2026-08-22 by object, via pg_class / pg_policies / pg_proc:
+--   v_fund_class_balances   reloptions = (none)          -- invoker OFF, lone outlier
+--   v_fund_balances, v_program_net, v_program_budget_vs_actual,
+--   v_contributions_receivable_maturity, v_grant_allocation_coverage
+--                           reloptions = security_invoker=on   -- all five siblings correct
+--   grants on the view:     anon SELECT, authenticated SELECT, service_role SELECT
+--   financial_transactions  relrowsecurity = t
+--     SELECT policy "Financials are viewable by users with capability" TO public
+--       USING user_has_capability(nonprofit_id, 'feature:financial_command_center')
+--   rolbypassrls:           anon=f, authenticated=f, service_role=t, postgres=t
+--
+-- THE FIX. Turn on security_invoker so the view executes as the caller and the
+-- SELECT policy on financial_transactions applies. ALTER ... SET rather than
+-- CREATE OR REPLACE, deliberately: re-emitting the view body to flip one storage
+-- parameter is how a transcription error ships inside a security migration. This
+-- changes the reloption and nothing else. Not the body, not the grants, not the
+-- stored comment.
+--
+-- WHAT THIS CHANGES FOR EACH CALLER, checked against the live SELECT policy and
+-- the live definition of user_has_capability(text, text), not assumed:
+--
+--   anon (public key, browser or curl): runs as anon under invoker. anon lacks
+--     EXECUTE on user_has_capability (has_function_privilege = f, verified live
+--     2026-08-22), so the SELECT policy cannot even evaluate and the read fails
+--     closed with "permission denied for function user_has_capability". No data.
+--     This is the identical behaviour the five sibling views already give anon,
+--     confirmed live against v_program_net. Belt and braces: even with EXECUTE
+--     the function returns false for a null auth.uid(), so anon would still see
+--     zero rows. This is the leak, closed.
+--
+--   authenticated (Finance tab, src/api/domains/financials.ts
+--     listFundClassBalances): runs as authenticated under invoker.
+--     user_has_capability matches the caller's own active nonprofit_team row and
+--     passes only for organisations they belong to with the capability, or a
+--     founder / executive_director / owner / admin role. They see their own
+--     organisation's rows, which is exactly what the client already narrowed to
+--     with .eq('nonprofit_id', ...). No loss of legitimate function.
+--
+--   service_role (Edge): rolbypassrls is true, so RLS does not apply under
+--     invoker either. No behaviour change.
+--
+-- COMPOSITION, stated because the safety of this change is entirely an argument
+-- about another layer. This migration is safe if and only if (a) the SELECT
+-- policy on financial_transactions stays capability-scoped, and (b)
+-- user_has_capability keeps deriving identity from auth.uid() and does not read
+-- user_metadata. Both were introspected today and both are part of this claim,
+-- not background. If either is loosened this view loosens with it, which is the
+-- correct fail-closed behaviour and the whole point of invoker mode. It matches
+-- the five sibling views exactly.
+--
+-- VERB COVERAGE. One reloption on one read-only view. The view has no INSERT,
+-- UPDATE, DELETE or TRUNCATE surface, so there is no write verb a guard could be
+-- too narrow for. Grants are unchanged; anon keeps SELECT, which is the family
+-- norm made safe by invoker + RLS, since all five sibling views grant anon SELECT
+-- too.
+--
+-- Not destructive: one ALTER VIEW, no data touched, no grant changed.
+-- src/types/supabase.ts is unaffected, because a view's reloption is not typed.
+
+alter view public.v_fund_class_balances set (security_invoker = on);
+
+-- Post-apply verification, run these against prod, do not assume.
+--
+-- 1. The reloption is now on:
+--      select relname, reloptions from pg_class
+--       where relnamespace = 'public'::regnamespace
+--         and relname = 'v_fund_class_balances';
+--    Expect reloptions = {security_invoker=on}.
+--
+-- 2. anon can no longer read across orgs. Do this as a real anon REST call, or in
+--    psql with set role, because psql's default postgres role bypasses RLS and
+--    would prove nothing:
+--      set role anon; select count(*) from public.v_fund_class_balances; reset role;
+--    Expect: ERROR "permission denied for function user_has_capability", the same
+--    error public.v_program_net already returns to anon today, because anon holds
+--    no EXECUTE on that function and the invoker view now evaluates the policy.
+--    Before this migration the identical probe returns every org's rows, because
+--    the view runs as owner postgres and bypasses RLS (measured 2026-08-22: 2
+--    grouped rows across 1 org, the whole of that org's ledger).
+--
+-- 3. A signed-in member still sees their own org. Confirm in the Finance tab that
+--    restriction-class balances still load for an organisation the user belongs
+--    to, and that Phil's finance reads through Edge as service_role are unchanged.
+--
+-- 4. security:posture (SEC-01/02/06) is unmoved. This migration adds no INSERT or
+--    DELETE grant and no FOR ALL policy, so the ratchet must read identical before
+--    and after.

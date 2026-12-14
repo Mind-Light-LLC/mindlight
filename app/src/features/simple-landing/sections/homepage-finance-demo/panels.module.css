@@ -1,0 +1,493 @@
+/* Panel bodies for the homepage Finance demo: the cards on the cream plate.
+   Colour comes from the --demo-* custom properties the section declares, so a
+   panel never invents a value the frame does not already carry. Mirrors the
+   finance stencil (docs/product/design-stencils/financials.md): white cards,
+   Fraunces figures, green for the number a person may act on. */
+
+/* Cards on the plate. */
+.card {
+  border: 1px solid var(--demo-line);
+  border-radius: 16px;
+  background: var(--demo-card);
+  box-shadow: 0 1px 2px rgba(26, 26, 26, 0.03);
+}
+.cardPad {
+  padding: 1.15rem 1.25rem;
+}
+.cardHeading {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.cardHeading h4 {
+  margin: 0;
+  color: var(--demo-ink);
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.06rem;
+  font-weight: 600;
+}
+.cardIcon {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  place-items: center;
+  border: 1px solid var(--demo-line);
+  border-radius: 8px;
+  color: var(--demo-accent-ink);
+  background: var(--demo-accent-soft);
+}
+.cardHeading .cardMeta {
+  margin-left: auto;
+  color: var(--demo-faint);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+.warnPill {
+  margin-left: auto;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  color: #92400e;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  font-size: 0.64rem;
+  font-weight: 800;
+}
+
+/* Can we operate */
+.operateGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+.operateLabel {
+  margin: 0;
+  color: var(--demo-muted);
+  font-size: 0.78rem;
+}
+.operateFigure {
+  margin: 0.1rem 0 0;
+  color: var(--demo-accent-ink);
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(2rem, 3.6vw, 2.9rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.operateRunway {
+  margin: 0.35rem 0 0;
+  color: var(--demo-accent-ink);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.operateNote {
+  max-width: 420px;
+  margin: 0.8rem 0 0;
+  color: var(--demo-faint);
+  font-size: 0.72rem;
+  line-height: 1.6;
+}
+.operateRows {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.operateRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--demo-line);
+  font-size: 0.82rem;
+}
+.operateRow:last-child {
+  border-bottom: 0;
+}
+.operateRow span:first-child {
+  color: var(--demo-muted);
+}
+.operateRow span:last-child {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--demo-ink);
+}
+.operateRow .rowWarn {
+  color: var(--demo-warn);
+}
+.operateRow .rowGood {
+  color: var(--demo-accent-ink);
+  font-weight: 800;
+}
+
+/* Money flow band */
+.flowWrap {
+  margin-top: 0.9rem;
+}
+.flow {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.flowBand {
+  cursor: pointer;
+  outline: none;
+}
+.flowBand rect,
+.flowBand path {
+  transition: opacity 0.18s ease;
+}
+.flowBand:hover rect,
+.flowBand:hover path,
+.flowBand:focus-visible rect,
+.flowBand:focus-visible path {
+  opacity: 0.78;
+}
+.flowHead {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  fill: #888888;
+}
+.flowLabel {
+  font-size: 12px;
+  font-weight: 600;
+  fill: #16211c;
+}
+.flowAmount {
+  font-size: 11px;
+  fill: #55635d;
+  font-variant-numeric: tabular-nums;
+}
+.flowSummary {
+  margin: 0.55rem 0 0;
+  color: var(--demo-faint);
+  font-size: 0.7rem;
+  line-height: 1.55;
+}
+
+/* Needs you + approve rows */
+.needsList {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+}
+.needsBtn {
+  display: flex;
+  width: 100%;
+  min-height: 54px;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--demo-line);
+  border-radius: 11px;
+  color: var(--demo-ink);
+  background: #fafafa;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease;
+}
+.needsBtn:hover {
+  border-color: var(--demo-accent-line);
+  background: var(--demo-accent-soft);
+}
+.needsBtn svg {
+  flex: none;
+  color: var(--demo-accent-ink);
+}
+.needsBtn span {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+.needsBtn strong {
+  font-size: 0.78rem;
+}
+.needsBtn small {
+  color: var(--demo-muted);
+  font-size: 0.68rem;
+}
+.needsBtn .needsGo {
+  margin-left: auto;
+  color: var(--demo-faint);
+}
+
+/* The Overview stacks its cards and spans the full plate width whatever grid
+   the content area uses. */
+.overviewStack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  grid-column: 1 / -1;
+}
+
+.twoCol {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr);
+  gap: 0.9rem;
+}
+
+@media (max-width: 1024px) {
+  .twoCol,
+  .operateGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flowBand rect,
+  .flowBand path {
+    transition-duration: 0.01ms;
+  }
+}
+
+/* Ledger rows (Money In) and inbox rows (Spending) */
+.rowList {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.9rem;
+}
+.rowItem {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.7rem 0.2rem;
+  border-bottom: 1px solid var(--demo-line);
+}
+.rowItem:last-child {
+  border-bottom: 0;
+}
+.rowTile {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  place-items: center;
+  border-radius: 10px;
+  color: var(--demo-accent-ink);
+  background: var(--demo-accent-soft);
+  border: 1px solid var(--demo-accent-line);
+  font-size: 0.66rem;
+  font-weight: 800;
+}
+.rowMain {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+}
+.rowMain strong {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--demo-ink);
+  font-size: 0.8rem;
+}
+.rowMain small {
+  color: var(--demo-muted);
+  font-size: 0.7rem;
+}
+.rowAmount {
+  flex: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--demo-ink);
+}
+.pill {
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.6rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.pillGreen {
+  color: var(--demo-accent-ink);
+  background: var(--demo-accent-soft);
+  border: 1px solid var(--demo-accent-line);
+}
+.pillAmber {
+  color: #92400e;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+}
+.pillGrey {
+  color: #666666;
+  background: #f5f5f0;
+  border: 1px solid var(--demo-line);
+}
+.approveBtn,
+.receiptBtn {
+  flex: none;
+  padding: 0.42rem 0.8rem;
+  border: 1px solid var(--demo-accent-line);
+  border-radius: 999px;
+  color: var(--demo-accent-ink);
+  background: #ffffff;
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease;
+}
+.approveBtn:hover,
+.receiptBtn:hover {
+  background: var(--demo-accent-soft);
+}
+.approvedMark {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--demo-accent-ink);
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+/* Funds */
+.fundGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.9rem;
+  margin-top: 0.9rem;
+}
+.fundCard {
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--demo-line);
+  border-radius: 14px;
+  background: #ffffff;
+}
+.fundCard h5 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0;
+  color: var(--demo-ink);
+  font-size: 0.8rem;
+}
+.fundCard .fundAmount {
+  margin: 0.45rem 0 0;
+  color: var(--demo-ink);
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 600;
+}
+.fundCard small {
+  color: var(--demo-muted);
+  font-size: 0.68rem;
+}
+.fundBar {
+  height: 6px;
+  margin-top: 0.7rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #f0ece2;
+}
+.fundBar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--demo-accent);
+}
+
+/* Reporting */
+.reportCheck {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--demo-line);
+  font-size: 0.8rem;
+  color: var(--demo-ink);
+}
+.reportCheck:last-child {
+  border-bottom: 0;
+}
+.reportCheck svg {
+  flex: none;
+}
+.reportCheck .done {
+  color: var(--demo-accent-ink);
+}
+.reportCheck .pending {
+  color: var(--demo-warn);
+}
+.reportCheck small {
+  margin-left: auto;
+  color: var(--demo-faint);
+  font-size: 0.66rem;
+}
+.progressTrack {
+  height: 8px;
+  margin-top: 0.9rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #f0ece2;
+}
+.progressTrack i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--demo-accent), var(--demo-accent-ink));
+}
+
+/* Honest empty state: dashed well, serif heading, one calm line. */
+.emptyWell {
+  display: grid;
+  place-items: center;
+  margin-top: 0.9rem;
+  padding: 2.2rem 1rem;
+  border: 1.5px dashed var(--demo-accent-line);
+  border-radius: 14px;
+  background: var(--demo-accent-soft);
+  text-align: center;
+}
+.emptyWell h5 {
+  margin: 0;
+  color: var(--demo-accent-ink);
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.emptyWell p {
+  margin: 0.4rem 0 0;
+  color: var(--demo-muted);
+  font-size: 0.74rem;
+}
+
+/* Phil dock: white capsule, lit green orb, bottom center of the plate. */
+
+/* Pushes a pill or a button to the trailing edge of its heading or row. */
+.trailing {
+  margin-left: auto;
+}
+
+@media (max-width: 768px) {
+  .rowItem {
+    flex-wrap: wrap;
+  }
+  .rowMain {
+    flex: 1 1 55%;
+  }
+}
+
+.flowBand:focus-visible,
+.needsBtn:focus-visible,
+.approveBtn:focus-visible,
+.receiptBtn:focus-visible {
+  outline: 3px solid rgba(34, 197, 94, 0.45);
+  outline-offset: 2px;
+}
+
+/* Figure rows in the Reports and Portfolio tabs: the operate rows, without the
+   top margin that sits under the operate figure. */
+.statRows {
+  margin-top: 0.9rem;
+}

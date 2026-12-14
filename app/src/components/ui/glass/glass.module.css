@@ -1,0 +1,141 @@
+/**
+ * Workspace glass kit material classes.
+ * Value source: src/styles/theme-contract.css (--ml-glass-* custom properties).
+ * Token mirror for inline-style consumers: src/styles/tokens.glass.ts.
+ *
+ * Rules built in so consumers inherit them:
+ * - no-backdrop-filter fallback swaps each tier to its opaque bgSolid
+ * - prefers-reduced-motion collapses transitions to instant
+ * - focus-visible ring stays visible above glass
+ * - transitions touch opacity and transform only (never blur or layout)
+ */
+
+.chrome {
+  background: var(--ml-glass-chrome-bg, rgba(255, 255, 255, 0.78));
+  border: 1px solid var(--ml-glass-chrome-border, rgba(15, 23, 42, 0.08));
+  box-shadow:
+    inset 0 1px 0 var(--ml-glass-chrome-highlight, rgba(255, 255, 255, 0.65)),
+    var(--ml-glass-chrome-shadow, 0 12px 32px rgba(15, 23, 42, 0.1));
+  backdrop-filter: blur(var(--ml-glass-chrome-blur, 18px))
+    saturate(var(--ml-glass-chrome-saturation, 1.4));
+  -webkit-backdrop-filter: blur(var(--ml-glass-chrome-blur, 18px))
+    saturate(var(--ml-glass-chrome-saturation, 1.4));
+  transition:
+    opacity 200ms ease-out,
+    transform 200ms ease-out;
+}
+
+.surface {
+  background: var(--ml-glass-surface-bg, rgba(255, 255, 255, 0.66));
+  border: 1px solid var(--ml-glass-surface-border, rgba(15, 23, 42, 0.07));
+  box-shadow:
+    inset 0 1px 0 var(--ml-glass-surface-highlight, rgba(255, 255, 255, 0.55)),
+    var(--ml-glass-surface-shadow, 0 8px 24px rgba(15, 23, 42, 0.08));
+  backdrop-filter: blur(var(--ml-glass-surface-blur, 12px))
+    saturate(var(--ml-glass-surface-saturation, 1.2));
+  -webkit-backdrop-filter: blur(var(--ml-glass-surface-blur, 12px))
+    saturate(var(--ml-glass-surface-saturation, 1.2));
+  transition:
+    opacity 200ms ease-out,
+    transform 200ms ease-out;
+}
+
+.overlay {
+  position: relative;
+  isolation: isolate;
+  background: var(--ml-glass-overlay-bg, rgba(255, 255, 255, 0.92));
+  border: 1px solid var(--ml-glass-overlay-border, rgba(15, 23, 42, 0.1));
+  box-shadow:
+    inset 0 1px 0 var(--ml-glass-overlay-highlight, rgba(255, 255, 255, 0.85)),
+    var(--ml-glass-overlay-shadow, 0 18px 48px rgba(15, 23, 42, 0.16));
+  backdrop-filter: blur(var(--ml-glass-overlay-blur, 24px))
+    saturate(var(--ml-glass-overlay-saturation, 1.4));
+  -webkit-backdrop-filter: blur(var(--ml-glass-overlay-blur, 24px))
+    saturate(var(--ml-glass-overlay-saturation, 1.4));
+  transition:
+    opacity 200ms ease-out,
+    transform 200ms ease-out;
+}
+
+/* Contrast plate floor inside the overlay surface; sits under content. */
+.scrim {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--ml-glass-overlay-plate, rgba(255, 255, 255, 0.55));
+  pointer-events: none;
+}
+
+.overlayContent {
+  position: relative;
+}
+
+/* Near-opaque plate behind text that sits directly on busier glass. */
+.textPlate {
+  background: var(--ml-glass-overlay-bg, rgba(255, 255, 255, 0.92));
+  border-radius: 8px;
+  padding: 0.15rem 0.4rem;
+}
+
+/* Focus ring that stays visible above glass surfaces. */
+.focusable:focus-visible {
+  outline: 2px solid var(--ml-color-accent-gold, #8b6c2f);
+  outline-offset: 2px;
+}
+
+/* Tooltip surface (overlay tier material, sized for one-line utility copy). */
+.tooltipContent {
+  max-width: 260px;
+  padding: 0.45rem 0.7rem;
+  border-radius: 10px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  color: var(--ml-color-text-primary, #1a1a1a);
+  background: var(--ml-glass-overlay-bg, rgba(255, 255, 255, 0.92));
+  border: 1px solid var(--ml-glass-overlay-border, rgba(15, 23, 42, 0.1));
+  box-shadow:
+    inset 0 1px 0 var(--ml-glass-overlay-highlight, rgba(255, 255, 255, 0.85)),
+    var(--ml-glass-overlay-shadow, 0 18px 48px rgba(15, 23, 42, 0.16));
+  backdrop-filter: blur(var(--ml-glass-overlay-blur, 24px))
+    saturate(var(--ml-glass-overlay-saturation, 1.4));
+  -webkit-backdrop-filter: blur(var(--ml-glass-overlay-blur, 24px))
+    saturate(var(--ml-glass-overlay-saturation, 1.4));
+  animation: tooltipFade 150ms ease-out;
+}
+
+@keyframes tooltipFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* No backdrop-filter support: swap to opaque solids, keep content readable. */
+@supports (not (backdrop-filter: blur(1px))) and (not (-webkit-backdrop-filter: blur(1px))) {
+  .chrome {
+    background: var(--ml-glass-chrome-bg-solid, #f4f4f5);
+  }
+  .surface {
+    background: var(--ml-glass-surface-bg-solid, #fafafa);
+  }
+  .overlay,
+  .tooltipContent {
+    background: var(--ml-glass-overlay-bg-solid, #ffffff);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chrome,
+  .surface,
+  .overlay {
+    transition: none;
+  }
+  .tooltipContent {
+    animation: none;
+  }
+}

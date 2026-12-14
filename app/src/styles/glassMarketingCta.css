@@ -1,0 +1,827 @@
+/**
+ * Glassmorphic CTAs — shared with nav Log In pill (gold-dark / gold-light).
+ * Use tone modifiers for accent-tinted glass (emerald, cyan, charcoal).
+ *
+ * The MATERIAL here (radius, blur, saturation, specular edge, focus ring) is the
+ * shared liquid-glass standard: values come from the --ml-glass-button-*
+ * properties in theme-contract.css, the same ones GlassButton renders, so a
+ * marketing CTA and a workspace action are the same pane. The tone modifiers
+ * below stay marketing-owned; they tint the pane, they do not redefine it.
+ */
+
+.ml-glass-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  gap: 0.5rem;
+  font-family: 'Manrope', sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  border-radius: var(--ml-glass-button-radius, 9999px);
+  border: 1px solid transparent;
+  backdrop-filter: blur(var(--ml-glass-button-blur, 20px))
+    saturate(var(--ml-glass-button-saturation, 1.8));
+  -webkit-backdrop-filter: blur(var(--ml-glass-button-blur, 20px))
+    saturate(var(--ml-glass-button-saturation, 1.8));
+  transition:
+    background 0.4s ease,
+    border-color 0.5s ease,
+    color 0.5s ease,
+    box-shadow 0.4s ease,
+    transform 0.22s ease;
+}
+
+/* The specular edge that makes the pane read as glass rather than a tinted slab.
+   Tone modifiers set their own background, so the sheen is layered on top of
+   whatever fill they choose instead of being baked into it. */
+.ml-glass-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.26) 0%,
+    rgba(255, 255, 255, 0.05) 45%,
+    rgba(255, 255, 255, 0) 70%
+  );
+  pointer-events: none;
+}
+
+/* Establishes the containing block for ::before and keeps the label above it. */
+.ml-glass-cta {
+  position: relative;
+  isolation: isolate;
+}
+
+.ml-glass-cta > * {
+  position: relative;
+}
+
+.ml-glass-cta:active {
+  transform: translateY(0);
+}
+
+.ml-glass-cta:focus-visible {
+  outline: 2px solid var(--ml-glass-button-focus-ring, rgba(212, 175, 55, 0.65));
+  outline-offset: 3px;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .ml-glass-cta::before {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ml-glass-cta {
+    transition: none;
+  }
+}
+
+/* ── Typography / size ─────────────────────────────────────────── */
+
+.ml-glass-cta--marketing {
+  padding: 1rem 2.5rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ml-glass-cta--nav-pill {
+  min-height: 2.65rem;
+  padding: 0.75rem 2.45rem;
+  font-size: 0.95rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-shadow: 0 0 14px rgba(212, 175, 55, 0.35);
+}
+
+/* Eye-catching gold treatment for the Log In nav-pill (more saturated than
+   the generic --gold-dark while still glass-translucent). The homepage
+   persona doors (--gold-door) share this exact gold skin so they always
+   match the Log In pill. */
+.ml-glass-cta--nav-pill.ml-glass-cta--gold-dark,
+.ml-glass-cta--gold-door {
+  background: linear-gradient(
+    145deg,
+    rgba(212, 175, 55, 0.85) 0%,
+    rgba(212, 175, 55, 0.65) 45%,
+    rgba(230, 200, 100, 0.78) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.7);
+  box-shadow:
+    0 6px 28px rgba(0, 0, 0, 0.28),
+    0 2px 12px rgba(212, 175, 55, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.08);
+}
+
+/* Persona door chips: Log In gold skin (shared above) + bold white label. */
+.ml-glass-cta--gold-door {
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 800;
+}
+
+.ml-glass-cta--gold-door:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.9);
+  background: linear-gradient(
+    145deg,
+    rgba(230, 200, 110, 0.92) 0%,
+    rgba(212, 175, 55, 0.75) 45%,
+    rgba(240, 210, 120, 0.85) 100%
+  );
+  transform: translateY(-2px);
+}
+
+.ml-glass-cta--nav-pill.ml-glass-cta--gold-light {
+  color: #1f1d12;
+  border-color: rgba(31, 29, 18, 0.4);
+  background: linear-gradient(
+    145deg,
+    rgba(212, 175, 55, 0.55) 0%,
+    rgba(212, 175, 55, 0.32) 48%,
+    rgba(230, 200, 100, 0.45) 100%
+  );
+  box-shadow:
+    0 6px 24px rgba(0, 0, 0, 0.08),
+    0 2px 10px rgba(212, 175, 55, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.05);
+}
+
+.ml-glass-cta--nav-pill--changelog {
+  min-height: 2.8rem;
+  padding: 0.82rem 2.65rem;
+  font-size: 1.05rem;
+  letter-spacing: 0.055em;
+}
+
+.ml-glass-cta--nav-compact {
+  min-height: 2.25rem;
+  padding: 0.5rem 1.2rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Navbar pills stay content-width (third grid column is wide). Auth forms use `.ml-auth-glass-cta` for full-width. */
+.ml-glass-cta.ml-glass-cta--nav-pill,
+.ml-glass-cta.ml-glass-cta--nav-compact {
+  width: auto;
+  max-width: max-content;
+  flex: 0 0 auto;
+}
+
+.ml-glass-cta--hero {
+  flex: 1;
+  min-width: 140px;
+  padding: clamp(0.75rem, 1.1vw, 1.05rem) clamp(1.1rem, 2vw, 1.85rem);
+  font-size: clamp(0.6rem, 0.9vw, 0.85rem);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  backdrop-filter: blur(18px) saturate(1.3);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+}
+
+/* ── Hero pane CTAs — thicker 3D slabs that match the glass pane around them. */
+/* Combining `--hero` with the tone modifier outranks the standalone tone rule, */
+/* so the box-shadow stack below replaces the lighter ones above for hero only. */
+
+.ml-glass-cta--hero.ml-glass-cta--gold-dark {
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.22),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05),
+    0 18px 38px -10px rgba(0, 0, 0, 0.5),
+    0 10px 22px -8px rgba(0, 0, 0, 0.35),
+    0 4px 12px -2px rgba(212, 175, 55, 0.28);
+}
+
+.ml-glass-cta--hero.ml-glass-cta--gold-dark:hover {
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.78),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.22),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 22px 44px -10px rgba(0, 0, 0, 0.48),
+    0 12px 26px -8px rgba(0, 0, 0, 0.32),
+    0 4px 14px -2px rgba(212, 175, 55, 0.38);
+  transform: translateY(-3px);
+}
+
+.ml-glass-cta--hero.ml-glass-cta--outline-dark {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0.03) 50%,
+    rgba(255, 255, 255, 0.06) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.22),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 16px 34px -10px rgba(0, 0, 0, 0.45),
+    0 8px 18px -8px rgba(0, 0, 0, 0.32);
+}
+
+.ml-glass-cta--hero.ml-glass-cta--outline-dark:hover {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.06) 50%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.22),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 22px 42px -10px rgba(0, 0, 0, 0.42),
+    0 10px 22px -8px rgba(0, 0, 0, 0.3);
+  transform: translateY(-3px);
+}
+
+/* ── Gold (dark background) ───────────────────────────────────── */
+
+.ml-glass-cta--gold-dark {
+  color: rgba(255, 255, 255, 0.92);
+  border-color: rgba(255, 255, 255, 0.5);
+  background: linear-gradient(
+    145deg,
+    rgba(212, 175, 55, 0.55) 0%,
+    rgba(212, 175, 55, 0.28) 45%,
+    rgba(230, 200, 100, 0.35) 100%
+  );
+  box-shadow:
+    0 6px 28px rgba(0, 0, 0, 0.22),
+    0 2px 8px rgba(212, 175, 55, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.06);
+}
+
+.ml-glass-cta--gold-dark:hover {
+  background: linear-gradient(
+    145deg,
+    rgba(230, 200, 110, 0.72) 0%,
+    rgba(212, 175, 55, 0.45) 50%,
+    rgba(240, 210, 120, 0.5) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.85);
+  color: #ffffff;
+  box-shadow:
+    0 10px 36px rgba(0, 0, 0, 0.2),
+    0 0 0 1px rgba(212, 175, 55, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.05);
+  transform: translateY(-2px);
+}
+
+/* ── Gold (light / vellum nav row) ─────────────────────────────── */
+
+.ml-glass-cta--gold-light {
+  color: #111827;
+  border-color: rgba(17, 24, 39, 0.28);
+  background: linear-gradient(
+    145deg,
+    rgba(212, 175, 55, 0.22) 0%,
+    rgba(212, 175, 55, 0.1) 48%,
+    rgba(230, 200, 100, 0.16) 100%
+  );
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.06),
+    0 1px 4px rgba(212, 175, 55, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.04);
+}
+
+.ml-glass-cta--gold-light:hover {
+  color: #030712;
+  border-color: rgba(17, 24, 39, 0.45);
+  background: linear-gradient(
+    145deg,
+    rgba(230, 200, 110, 0.38) 0%,
+    rgba(212, 175, 55, 0.22) 50%,
+    rgba(240, 210, 120, 0.3) 100%
+  );
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.08),
+    0 0 0 1px rgba(212, 175, 55, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.05);
+  transform: translateY(-2px);
+}
+
+.ml-glass-cta--gold-light:focus-visible {
+  outline-color: rgba(17, 24, 39, 0.45);
+}
+
+/* ── Gold glass (clear frosted, for warm vellum sections) ───────────
+   A cleaner, more see-through take on --gold-light: mostly clear frost with
+   a gold hairline and a whisper of warmth, so it reads as glass on cream
+   rather than a solid gold fill. Pair with --gold-light for the ink text. */
+.ml-glass-cta--gold-glass {
+  color: #3a3320;
+  border-color: rgba(143, 107, 15, 0.35);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0.24) 48%,
+    rgba(212, 175, 55, 0.12) 100%
+  );
+  box-shadow:
+    0 6px 26px rgba(31, 29, 18, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(31, 29, 18, 0.04);
+}
+
+.ml-glass-cta--gold-glass:hover {
+  color: #1f1d12;
+  border-color: rgba(143, 107, 15, 0.5);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.66) 0%,
+    rgba(255, 255, 255, 0.32) 48%,
+    rgba(212, 175, 55, 0.22) 100%
+  );
+  box-shadow:
+    0 10px 32px rgba(31, 29, 18, 0.1),
+    0 0 0 1px rgba(212, 175, 55, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(31, 29, 18, 0.04);
+  transform: translateY(-2px);
+}
+
+.ml-glass-cta--gold-glass:focus-visible {
+  outline-color: rgba(143, 107, 15, 0.5);
+}
+
+/* ── Emerald (grant / green accent pages) ─────────────────────── */
+
+.ml-glass-cta--emerald {
+  color: rgba(255, 255, 255, 0.95);
+  border-color: rgba(167, 243, 208, 0.45);
+  background: linear-gradient(
+    145deg,
+    rgba(52, 211, 153, 0.5) 0%,
+    rgba(16, 185, 129, 0.32) 48%,
+    rgba(5, 150, 105, 0.38) 100%
+  );
+  box-shadow:
+    0 6px 28px rgba(0, 0, 0, 0.22),
+    0 2px 10px rgba(52, 211, 153, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.08);
+}
+
+.ml-glass-cta--emerald:hover {
+  border-color: rgba(209, 250, 229, 0.75);
+  background: linear-gradient(
+    145deg,
+    rgba(110, 231, 183, 0.62) 0%,
+    rgba(52, 211, 153, 0.48) 50%,
+    rgba(5, 150, 105, 0.45) 100%
+  );
+  box-shadow:
+    0 10px 36px rgba(0, 0, 0, 0.2),
+    0 0 0 1px rgba(52, 211, 153, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.06);
+  transform: translateY(-2px);
+}
+
+/* ── Cyan (trust / AI accent pages) ───────────────────────────── */
+
+.ml-glass-cta--cyan {
+  color: rgba(255, 255, 255, 0.96);
+  border-color: rgba(125, 211, 252, 0.5);
+  background: linear-gradient(
+    145deg,
+    rgba(79, 195, 247, 0.48) 0%,
+    rgba(56, 163, 209, 0.3) 50%,
+    rgba(126, 181, 166, 0.36) 100%
+  );
+  box-shadow:
+    0 6px 28px rgba(0, 0, 0, 0.2),
+    0 2px 10px rgba(79, 195, 247, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.06);
+}
+
+.ml-glass-cta--cyan:hover {
+  border-color: rgba(186, 230, 253, 0.85);
+  background: linear-gradient(
+    145deg,
+    rgba(125, 211, 252, 0.55) 0%,
+    rgba(79, 195, 247, 0.42) 50%,
+    rgba(126, 181, 166, 0.45) 100%
+  );
+  box-shadow:
+    0 10px 36px rgba(0, 0, 0, 0.18),
+    0 0 0 1px rgba(79, 195, 247, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.05);
+  transform: translateY(-2px);
+}
+
+/* ── Charcoal (light sections, e.g. platforms) ─────────────────── */
+
+.ml-glass-cta--charcoal {
+  color: rgba(255, 255, 255, 0.94);
+  border-color: rgba(255, 255, 255, 0.14);
+  background: linear-gradient(
+    145deg,
+    rgba(26, 26, 26, 0.78) 0%,
+    rgba(12, 12, 14, 0.72) 55%,
+    rgba(40, 40, 44, 0.68) 100%
+  );
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+}
+
+.ml-glass-cta--charcoal:hover {
+  border-color: rgba(212, 175, 55, 0.35);
+  background: linear-gradient(
+    145deg,
+    rgba(42, 42, 46, 0.88) 0%,
+    rgba(26, 26, 30, 0.82) 50%,
+    rgba(55, 55, 60, 0.78) 100%
+  );
+  box-shadow:
+    0 12px 36px rgba(0, 0, 0, 0.22),
+    0 0 0 1px rgba(212, 175, 55, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.18);
+  transform: translateY(-2px);
+}
+
+/* ── Frosted outline on dark (secondary CTAs) ────────────────── */
+
+.ml-glass-cta--outline-dark {
+  color: rgba(255, 255, 255, 0.92);
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.ml-glass-cta--outline-dark:hover {
+  border-color: rgba(255, 255, 255, 0.42);
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transform: translateY(-2px);
+}
+
+/* ── Gold-outline glass (light backgrounds / outline buttons) ── */
+
+.ml-glass-cta--outline-gold {
+  color: #b8962e;
+  border-color: rgba(212, 175, 55, 0.45);
+  background: linear-gradient(145deg, rgba(212, 175, 55, 0.14) 0%, rgba(212, 175, 55, 0.06) 100%);
+  box-shadow:
+    0 4px 18px rgba(212, 175, 55, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.ml-glass-cta--outline-gold:hover {
+  color: #1a1a1a;
+  border-color: rgba(212, 175, 55, 0.65);
+  background: linear-gradient(145deg, rgba(230, 200, 110, 0.35) 0%, rgba(212, 175, 55, 0.22) 100%);
+  transform: translateY(-2px);
+}
+
+/* ── Aurora Gold ────────────────────────────────────────────────────
+   Liquid-metal gold body (polished face, baked specular, beveled edge) sitting
+   over a slow breathing gold-to-cyan aurora halo. One reusable skin shared by
+   the homepage persona doors, the nav Log In pill, and the waitlist CTAs so
+   they all move as one. The aurora is an animated box-shadow (it escapes the
+   pill and is not clipped by overflow); the specular streak is a clipped sweep
+   on hover. Honors prefers-reduced-motion below. */
+.ml-glass-cta--aurora-gold {
+  position: relative;
+  overflow: hidden;
+  color: #141210;
+  border: 1px solid rgba(255, 240, 200, 0.7);
+  background: linear-gradient(
+    168deg,
+    #f7e39a 0%,
+    #ecce63 28%,
+    #d4af37 52%,
+    #b58a1e 78%,
+    #c9a233 100%
+  );
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.3);
+  animation: mlAuroraGoldBreathe 4.2s ease-in-out infinite;
+}
+
+/* Specular streak — parked off the left edge, sweeps across on hover. */
+.ml-glass-cta--aurora-gold::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.6) 50%,
+    transparent 62%
+  );
+  transform: translateX(-130%) skewX(-15deg);
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ml-glass-cta--aurora-gold:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.07);
+}
+
+.ml-glass-cta--aurora-gold:hover::after {
+  transform: translateX(130%) skewX(-15deg);
+}
+
+/* Breathing aurora: gold to the left, cyan to the right, pulsing out and back.
+   Bevel + drop shadow stay constant; only the two coloured halos breathe. */
+@keyframes mlAuroraGoldBreathe {
+  0%,
+  100% {
+    box-shadow:
+      inset 0 2px 1px rgba(255, 255, 255, 0.85),
+      inset 0 -3px 7px rgba(120, 80, 10, 0.5),
+      -9px 0 22px -8px rgba(212, 175, 55, 0.55),
+      9px 0 22px -8px rgba(110, 196, 255, 0.45),
+      0 10px 24px -10px rgba(0, 0, 0, 0.5);
+  }
+  50% {
+    box-shadow:
+      inset 0 2px 1px rgba(255, 255, 255, 0.85),
+      inset 0 -3px 7px rgba(120, 80, 10, 0.5),
+      -13px 0 34px -6px rgba(212, 175, 55, 0.8),
+      13px 0 34px -6px rgba(110, 196, 255, 0.62),
+      0 10px 24px -10px rgba(0, 0, 0, 0.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ml-glass-cta--aurora-gold {
+    animation: none;
+    box-shadow:
+      inset 0 2px 1px rgba(255, 255, 255, 0.85),
+      inset 0 -3px 7px rgba(120, 80, 10, 0.5),
+      -10px 0 26px -7px rgba(212, 175, 55, 0.6),
+      10px 0 26px -7px rgba(110, 196, 255, 0.5),
+      0 10px 24px -10px rgba(0, 0, 0, 0.5);
+  }
+  .ml-glass-cta--aurora-gold::after {
+    transition: none;
+  }
+  .ml-glass-cta--aurora-gold:hover {
+    transform: none;
+    filter: none;
+  }
+  .ml-glass-cta--aurora-gold:hover::after {
+    transform: translateX(-130%) skewX(-15deg);
+  }
+}
+
+/* ── Nav: MY ACCOUNT ghost ─────────────────────────────────────── */
+
+.ml-glass-cta--ghost-nav-dark {
+  color: rgba(255, 255, 255, 0.95);
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.ml-glass-cta--ghost-nav-dark:hover {
+  border-color: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.ml-glass-cta--ghost-nav-light {
+  color: #111827;
+  border-color: rgba(17, 24, 39, 0.18);
+  background: rgba(255, 255, 255, 0.45);
+  box-shadow:
+    0 2px 12px rgba(0, 0, 0, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.ml-glass-cta--ghost-nav-light:hover {
+  border-color: rgba(17, 24, 39, 0.28);
+  background: rgba(255, 255, 255, 0.62);
+}
+
+.ml-glass-cta--ghost-nav-light:focus-visible {
+  outline-color: rgba(17, 24, 39, 0.35);
+}
+
+/* ── Nav: gold-tint (MY ACCOUNT on dark / light bars) ───────────── */
+
+.ml-glass-cta--gold-tint-nav-dark {
+  color: rgba(255, 253, 248, 0.96);
+  border-color: rgba(212, 175, 55, 0.48);
+  background: linear-gradient(
+    145deg,
+    rgba(212, 175, 55, 0.38) 0%,
+    rgba(212, 175, 55, 0.14) 48%,
+    rgba(40, 34, 20, 0.35) 100%
+  );
+  box-shadow:
+    0 4px 18px rgba(212, 175, 55, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.12);
+}
+
+.ml-glass-cta--gold-tint-nav-dark:hover {
+  border-color: rgba(255, 236, 180, 0.55);
+  background: linear-gradient(
+    145deg,
+    rgba(230, 200, 110, 0.48) 0%,
+    rgba(212, 175, 55, 0.22) 50%,
+    rgba(50, 44, 28, 0.42) 100%
+  );
+  color: #ffffff;
+}
+
+.ml-glass-cta--gold-tint-nav-dark:focus-visible {
+  outline-color: rgba(212, 175, 55, 0.55);
+}
+
+.ml-glass-cta--gold-tint-nav-light {
+  color: #1a1508;
+  border-color: rgba(165, 124, 28, 0.42);
+  background: linear-gradient(
+    145deg,
+    rgba(212, 175, 55, 0.42) 0%,
+    rgba(212, 175, 55, 0.18) 55%,
+    rgba(255, 252, 245, 0.55) 100%
+  );
+  box-shadow:
+    0 3px 14px rgba(212, 175, 55, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.ml-glass-cta--gold-tint-nav-light:hover {
+  border-color: rgba(139, 110, 22, 0.5);
+  background: linear-gradient(
+    145deg,
+    rgba(230, 200, 110, 0.55) 0%,
+    rgba(212, 175, 55, 0.28) 50%,
+    rgba(255, 252, 245, 0.72) 100%
+  );
+  color: #0b0a07;
+}
+
+.ml-glass-cta--gold-tint-nav-light:focus-visible {
+  outline-color: rgba(165, 124, 28, 0.45);
+}
+
+/* ── Cookie consent banner (compact frosted CTAs) ───────────────── */
+
+.ml-cookie-glass-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  font-family: 'Manrope', sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition:
+    background 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease,
+    box-shadow 0.22s ease,
+    transform 0.22s ease;
+}
+
+.ml-cookie-glass-btn:focus-visible {
+  outline: 2px solid rgba(212, 175, 55, 0.55);
+  outline-offset: 2px;
+}
+
+.ml-cookie-glass-btn--primary {
+  padding: 0.62rem 1.35rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #241d06;
+  border-color: rgba(180, 140, 30, 0.45);
+  background: linear-gradient(
+    145deg,
+    rgba(212, 175, 55, 0.58) 0%,
+    rgba(212, 175, 55, 0.3) 45%,
+    rgba(230, 200, 100, 0.4) 100%
+  );
+  box-shadow:
+    0 6px 22px rgba(28, 26, 23, 0.16),
+    0 2px 8px rgba(212, 175, 55, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.08);
+}
+
+.ml-cookie-glass-btn--primary:hover {
+  background: linear-gradient(
+    145deg,
+    rgba(230, 200, 110, 0.72) 0%,
+    rgba(212, 175, 55, 0.48) 50%,
+    rgba(240, 210, 120, 0.55) 100%
+  );
+  border-color: rgba(180, 140, 30, 0.65);
+  color: #1c1605;
+  box-shadow:
+    0 10px 32px rgba(0, 0, 0, 0.22),
+    0 0 0 1px rgba(212, 175, 55, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.62),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.06);
+  transform: translateY(-1px);
+}
+
+.ml-cookie-glass-btn--secondary {
+  padding: 0.62rem 1.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #2b2721;
+  border-color: rgba(28, 26, 23, 0.22);
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow:
+    0 4px 18px rgba(28, 26, 23, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.ml-cookie-glass-btn--secondary:hover {
+  border-color: rgba(28, 26, 23, 0.35);
+  background: rgba(255, 255, 255, 0.85);
+  color: #1c1a17;
+  transform: translateY(-1px);
+}
+
+.ml-cookie-glass-btn--ghost {
+  padding: 0.55rem 0.95rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #6b6560;
+  border-color: rgba(28, 26, 23, 0.14);
+  background: rgba(255, 255, 255, 0.3);
+  gap: 0.4rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.ml-cookie-glass-btn--ghost:hover {
+  color: #1c1a17;
+  border-color: rgba(212, 175, 55, 0.45);
+  background: rgba(212, 175, 55, 0.14);
+}
+
+/* ── Nav intro fade ──────────────────────────────────────────────────
+   The Mind Light logo and the Log In pill ease in on first load, sequenced
+   just after the homepage globe paints. Opacity-only with `backwards` fill so
+   the animated value is released once it completes — the pill's hover
+   translateY (e.g. .ml-glass-cta--gold-dark:hover) stays intact. Honors
+   prefers-reduced-motion by showing both immediately. */
+@keyframes mlNavIntroFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.ml-nav-intro {
+  animation: mlNavIntroFade 0.7s ease backwards;
+}
+
+.ml-nav-intro--logo {
+  animation-delay: 0.25s;
+}
+
+.ml-nav-intro--cta {
+  animation-delay: 0.4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ml-nav-intro {
+    animation: none;
+  }
+}

@@ -1,0 +1,8 @@
+-- Intentionally a no-op migration.
+--
+-- This timestamp was created as a duplicate of
+-- 20260511142000_public_map_items_v1.sql during a dual-pipeline migration
+-- authoring slip. All public_map_items v1 DDL lives in the 20260511142000
+-- migration. This file is retained as a recorded no-op (rather than deleted)
+-- so environments that already applied this version keep a matching file and
+-- need no `supabase migration repair`.

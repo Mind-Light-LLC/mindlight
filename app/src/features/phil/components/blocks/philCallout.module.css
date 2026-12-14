@@ -1,0 +1,96 @@
+/* Phil callout block: tip, info, warning and the human-only `block` tone.
+ * Each tone sets `--callout-accent` from a status token that carries both
+ * scene arms, so the note stays legible on warm paper and on the evening
+ * ground. The wash derives from the same hue via color-mix. No raw hex.
+ */
+
+.callout {
+  --callout-accent: var(--ml-color-info);
+  --callout-wash: 6%;
+  margin-top: 0.3rem;
+  display: flex;
+  gap: 0.55rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 12px;
+  border-left: 3px solid var(--callout-accent);
+  background: color-mix(in srgb, var(--callout-accent) var(--callout-wash), transparent);
+}
+
+.callout[data-callout-tone='tip'] {
+  --callout-accent: var(--ml-color-success);
+  --callout-wash: 7%;
+}
+
+.callout[data-callout-tone='warning'] {
+  --callout-accent: var(--ml-color-warning);
+  --callout-wash: 8%;
+}
+
+.callout[data-callout-tone='block'] {
+  --callout-accent: var(--ml-color-danger);
+  --callout-wash: 8%;
+}
+
+.icon {
+  color: var(--callout-accent);
+  flex-shrink: 0;
+  margin-top: 0.05rem;
+}
+
+.content {
+  min-width: 0;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--ml-color-text-primary);
+}
+
+.heading {
+  display: block;
+  font-weight: 700;
+  color: var(--callout-accent);
+  margin-bottom: 0.1rem;
+}
+
+/* Human-only hand-off: who holds approval rights for the act, and where. */
+.handoff {
+  margin-top: 0.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.handoffLabel {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ml-color-text-muted);
+}
+
+.people {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.person {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  max-width: 100%;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--callout-accent) 26%, transparent);
+  background: var(--ml-color-surface-card);
+  font-size: 0.74rem;
+}
+
+.personName {
+  font-weight: 700;
+  color: var(--ml-color-text-primary);
+}
+
+.personRole {
+  color: var(--ml-color-text-muted);
+}

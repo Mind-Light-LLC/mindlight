@@ -1,0 +1,230 @@
+.card {
+  margin-top: 0.6rem;
+  overflow: hidden;
+  border: 1px solid var(--ml-color-border-subtle);
+  border-radius: 16px;
+  background: var(--ml-color-bg-surface, var(--ml-elev-2));
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--ml-color-text-primary) 6%, transparent);
+  font-family: 'Manrope', sans-serif;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem 0.55rem;
+}
+
+.title {
+  margin: 0;
+  color: var(--ml-color-text-primary);
+  font:
+    700 0.97rem/1.3 'Fraunces',
+    Georgia,
+    serif;
+}
+
+.subject,
+.byline {
+  margin: 0.2rem 0 0;
+  color: var(--ml-color-text-muted);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.byline strong {
+  color: var(--ml-color-text-primary);
+  font-weight: 700;
+}
+
+.tally {
+  flex: 0 0 auto;
+  border-radius: 999px;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.74rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tallyOk {
+  background: color-mix(in srgb, var(--ml-color-success) 12%, transparent);
+  color: var(--ml-color-success);
+}
+
+.tallyWarn {
+  background: color-mix(in srgb, var(--ml-color-warning) 12%, transparent);
+  color: var(--ml-color-warning);
+}
+
+.meter {
+  height: 6px;
+  margin: 0 1rem 0.4rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ml-color-text-primary) 7%, transparent);
+  overflow: hidden;
+}
+
+.meterFill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--ml-workspace-accent, var(--ml-color-accent-gold));
+}
+
+.checks {
+  margin: 0;
+  padding: 0.2rem 1rem 0.6rem;
+  list-style: none;
+}
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 0.4rem 0;
+}
+
+.check + .check {
+  border-top: 1px solid var(--ml-color-border-subtle);
+}
+
+.icon {
+  flex: 0 0 auto;
+  display: inline-flex;
+  margin-top: 0.12rem;
+}
+
+.iconPass {
+  color: var(--ml-color-success);
+}
+
+.iconFlag {
+  color: var(--ml-color-warning);
+}
+
+.iconUnknown {
+  color: var(--ml-color-text-muted);
+}
+
+.checkBody {
+  flex: 1;
+  min-width: 0;
+}
+
+.checkLabel {
+  margin: 0;
+  color: var(--ml-color-text-primary);
+  font-size: 0.86rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.checkReason {
+  margin: 0.1rem 0 0;
+  color: var(--ml-color-text-muted);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+
+.checkReason strong {
+  color: var(--ml-color-text-primary);
+}
+
+.section {
+  padding: 0.7rem 1rem 0.8rem;
+  border-top: 1px solid var(--ml-color-border-subtle);
+}
+
+.sectionTitle {
+  margin: 0 0 0.35rem;
+  color: var(--ml-color-text-primary);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.prose {
+  margin: 0;
+  color: var(--ml-color-text-muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.diff {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.25rem 0.6rem;
+  margin: 0.5rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+
+.diff dt {
+  color: var(--ml-color-text-muted);
+  font-weight: 800;
+}
+
+.diff dd {
+  margin: 0;
+  color: var(--ml-color-text-primary);
+}
+
+.fixFooter {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.6rem;
+}
+
+.fixButton {
+  min-height: 36px;
+  border-radius: 10px;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--ml-color-accent-gold);
+  background: var(--ml-color-accent-gold);
+  color: var(--ml-color-accent-gold-ink, var(--ml-color-bg-surface));
+  font:
+    700 0.82rem/1 'Manrope',
+    sans-serif;
+  cursor: pointer;
+}
+
+.fixButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.needsPerson {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--ml-color-warning) 8%, transparent);
+}
+
+.needsPerson + .needsPerson {
+  margin-top: 0.4rem;
+}
+
+.needsPerson svg {
+  flex: 0 0 auto;
+  margin-top: 0.12rem;
+  color: var(--ml-color-warning);
+}
+
+.citations {
+  margin-top: 0.3rem;
+}
+
+@media (max-width: 639px) {
+  .header {
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .diff {
+    grid-template-columns: 1fr;
+  }
+}

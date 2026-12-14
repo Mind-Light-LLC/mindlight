@@ -1,0 +1,392 @@
+/* Canonical 4-tab Records-First Workbook Inspector and CardFrame-aligned card badges. */
+.cardFooterRight,
+.pdfFooterActions,
+.inspectorTabBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.tabularNums {
+  font-variant-numeric: tabular-nums;
+}
+
+.cardOpenArrow {
+  margin-left: auto;
+  opacity: 0.65;
+  flex-shrink: 0;
+}
+
+.honestEmptyLabel {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--v8-border, rgba(9, 9, 11, 0.12));
+  background: var(--v8-card-sunk, #f5f5f0);
+  color: var(--v8-ink, #09090b);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.quietProvenancePill {
+  opacity: 0.85;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.viewOnlyBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--v8-border, rgba(9, 9, 11, 0.14));
+  background: var(--v8-card-sunk, #f5f5f0);
+  color: var(--v8-ink, #09090b);
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+
+.authorityBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--v8-border-strong, rgba(9, 9, 11, 0.18));
+  background: var(--v8-card-sunk, #f5f5f0);
+  color: var(--v8-ink, #09090b);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.authorityBadge[data-authority='approve'],
+.authorityBadge[data-authority='human_only'] {
+  background: var(--v8-accent-soft, rgba(5, 150, 105, 0.12));
+  border-color: var(--v8-accent, #059669);
+}
+
+.relayQuickBtn {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 1px solid var(--v8-border, rgba(9, 9, 11, 0.1));
+  background: var(--v8-card-sunk, #f5f5f0);
+  color: var(--v8-ink, #09090b);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.disciplineDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.relayBanner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--v8-accent, #059669);
+  background: var(--v8-accent-soft, rgba(5, 150, 105, 0.12));
+  color: var(--v8-ink, #09090b);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.inspectorTabBar {
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid var(--v8-border, rgba(9, 9, 11, 0.1));
+  background: var(--v8-card-sunk, #f5f5f0);
+}
+
+.inspectorTabBtn {
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--v8-ink, #09090b);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.inspectorTabBtn[aria-selected='true'] {
+  background: var(--v8-card-bg, #ffffff);
+  border-color: var(--v8-border-strong, rgba(9, 9, 11, 0.18));
+}
+
+.pdfSheet {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--v8-border-strong, rgba(9, 9, 11, 0.18));
+  background: var(--v8-card-bg, #ffffff);
+}
+
+.pdfHeader,
+.pdfScheduleRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pdfEyebrow {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.pdfTitle {
+  margin: 2px 0 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.pdfClauseBox {
+  padding: 9px 11px;
+  border-radius: 10px;
+  border-left: 3px solid var(--v8-accent, #059669);
+  background: var(--v8-accent-soft, rgba(5, 150, 105, 0.12));
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+.pdfSchedule,
+.mobileCompanionBox,
+.relayFieldLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.76rem;
+}
+
+.pdfScheduleRow {
+  padding: 5px 0;
+  border-bottom: 1px dashed var(--v8-border, rgba(9, 9, 11, 0.1));
+}
+
+.relayTextarea {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--v8-border-strong, rgba(9, 9, 11, 0.18));
+  background: var(--v8-card-sunk, #f5f5f0);
+  color: var(--v8-ink, #09090b);
+  font: inherit;
+  font-size: 0.76rem;
+}
+
+.mobileActionList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.mobileActionItem,
+.attestCheckboxRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.75rem;
+}
+
+.recordsEmptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--v8-border, rgba(9, 9, 11, 0.1));
+  background: var(--v8-card-bg, #ffffff);
+}
+
+.recordsToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.recordsSearchWrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 200px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--v8-border-strong, rgba(9, 9, 11, 0.18));
+  background: var(--v8-card-sunk, #f5f5f0);
+  color: var(--v8-ink, #09090b);
+}
+
+.recordsSearchInput {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.76rem;
+  width: 100%;
+  outline: none;
+}
+
+.recordsFilterRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.recordsFilterBtn {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--v8-border, rgba(9, 9, 11, 0.12));
+  background: var(--v8-card-sunk, #f5f5f0);
+  color: var(--v8-ink, #09090b);
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.recordsFilterBtn[aria-pressed='true'] {
+  border-color: var(--v8-accent, #059669);
+  background: var(--v8-accent-soft, rgba(5, 150, 105, 0.12));
+}
+
+.recordsTableWrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.recordsTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.76rem;
+}
+
+.recordsTable th {
+  text-align: left;
+  padding: 6px 8px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--v8-border-strong, rgba(9, 9, 11, 0.18));
+}
+
+.recordsTable td {
+  padding: 8px;
+  border-bottom: 1px solid var(--v8-border, rgba(9, 9, 11, 0.1));
+  vertical-align: middle;
+}
+
+.recordsTable tr[data-selected='true'] td {
+  background: var(--v8-accent-soft, rgba(5, 150, 105, 0.08));
+}
+
+.numericHeader,
+.numericCell {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.recordTitleCell {
+  font-weight: 700;
+}
+
+.recordCategoryCell {
+  font-size: 0.68rem;
+  opacity: 0.72;
+}
+
+.recordStatusPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--v8-border, rgba(9, 9, 11, 0.14));
+  background: var(--v8-card-sunk, #f5f5f0);
+  font-size: 0.68rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.recordStatusPill[data-status='Staged'] {
+  border-color: var(--v8-accent, #059669);
+  background: var(--v8-accent-soft, rgba(5, 150, 105, 0.12));
+}
+
+.recordProvenanceBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--v8-border, rgba(9, 9, 11, 0.14));
+  background: var(--v8-card-sunk, #f5f5f0);
+  color: var(--v8-ink, #09090b);
+  font: inherit;
+  font-size: 0.68rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.recordProvenanceCard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--v8-accent, #059669);
+  background: var(--v8-accent-soft, rgba(5, 150, 105, 0.08));
+}
+
+.recordProvenanceHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.78rem;
+}
+
+.recordsNoMatches {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px dashed var(--v8-border-strong, rgba(9, 9, 11, 0.18));
+}

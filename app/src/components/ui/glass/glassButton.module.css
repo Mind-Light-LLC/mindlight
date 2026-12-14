@@ -1,0 +1,240 @@
+/**
+ * Liquid-glass action material.
+ * Value source: src/styles/theme-contract.css (--ml-glass-button-* properties).
+ *
+ * Rules built in so consumers inherit them (same contract as glass.module.css):
+ * - no-backdrop-filter fallback swaps to the opaque bgSolid
+ * - prefers-reduced-motion collapses transitions and drops the lift
+ * - focus-visible ring stays visible above glass
+ * - transitions touch opacity, transform, background and shadow only, never blur
+ */
+
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  isolation: isolate;
+
+  border-radius: var(--ml-glass-button-radius, 9999px);
+  border: 1px solid var(--ml-glass-button-border, rgba(255, 255, 255, 0.7));
+  color: var(--ml-glass-button-ink, #2a261d);
+  background: var(--ml-glass-button-bg, rgba(255, 255, 255, 0.42));
+  box-shadow:
+    var(--ml-glass-button-specular, inset 0 1px 0 rgba(255, 255, 255, 0.85)),
+    var(--ml-glass-button-underline, inset 0 -1px 0 rgba(15, 23, 42, 0.06)),
+    var(--ml-glass-button-shadow, 0 6px 20px rgba(15, 23, 42, 0.1));
+  backdrop-filter: blur(var(--ml-glass-button-blur, 20px))
+    saturate(var(--ml-glass-button-saturation, 1.8));
+  -webkit-backdrop-filter: blur(var(--ml-glass-button-blur, 20px))
+    saturate(var(--ml-glass-button-saturation, 1.8));
+
+  transition:
+    background 220ms ease-out,
+    box-shadow 220ms ease-out,
+    transform 160ms ease-out;
+}
+
+/**
+ * The specular sheen: a soft light pooling in the top half of the pane, which is
+ * what separates liquid glass from a flat translucent fill. Pointer-events off and
+ * z-index below the label so it never intercepts a click.
+ */
+.button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.06) 45%,
+    rgba(255, 255, 255, 0) 70%
+  );
+  pointer-events: none;
+  z-index: -1;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--ml-glass-button-bg-hover, rgba(255, 255, 255, 0.56));
+  box-shadow:
+    var(--ml-glass-button-specular, inset 0 1px 0 rgba(255, 255, 255, 0.85)),
+    var(--ml-glass-button-underline, inset 0 -1px 0 rgba(15, 23, 42, 0.06)),
+    var(--ml-glass-button-shadow-hover, 0 12px 30px rgba(15, 23, 42, 0.14));
+  transform: translateY(-1.5px);
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--ml-glass-button-focus-ring, rgba(184, 134, 11, 0.6));
+  outline-offset: 2px;
+}
+
+.button:disabled,
+.button[aria-disabled='true'] {
+  cursor: default;
+  color: var(--ml-glass-button-disabled-ink, rgba(42, 38, 29, 0.42));
+  background: var(--ml-glass-button-disabled-bg, rgba(244, 244, 245, 0.6));
+  transform: none;
+}
+
+/* ── Gold (primary) ──────────────────────────────────────────────────────── */
+
+.gold {
+  color: var(--ml-glass-button-gold-ink, #3a2c05);
+  border-color: var(--ml-glass-button-gold-border, rgba(255, 245, 214, 0.72));
+  background: var(--ml-glass-button-gold-bg);
+  box-shadow:
+    var(--ml-glass-button-gold-specular, inset 0 1px 0 rgba(255, 255, 255, 0.8)),
+    var(--ml-glass-button-underline, inset 0 -1px 0 rgba(15, 23, 42, 0.06)),
+    var(--ml-glass-button-gold-shadow, 0 8px 24px rgba(176, 141, 42, 0.26));
+}
+
+.gold:hover:not(:disabled) {
+  background: var(--ml-glass-button-gold-bg-hover);
+  box-shadow:
+    var(--ml-glass-button-gold-specular, inset 0 1px 0 rgba(255, 255, 255, 0.8)),
+    var(--ml-glass-button-underline, inset 0 -1px 0 rgba(15, 23, 42, 0.06)),
+    var(--ml-glass-button-gold-shadow-hover, 0 14px 34px rgba(176, 141, 42, 0.34));
+}
+
+.gold:disabled,
+.gold[aria-disabled='true'] {
+  color: var(--ml-glass-button-disabled-ink, rgba(42, 38, 29, 0.42));
+  background: var(--ml-glass-button-disabled-bg, rgba(244, 244, 245, 0.6));
+  border-color: var(--ml-glass-button-border, rgba(255, 255, 255, 0.7));
+}
+
+/* ── Accent (per-workspace) ──────────────────────────────────────────────────
+ *
+ * The same liquid-glass material tinted by ONE custom property, `--ml-glass-
+ * button-accent`, which the caller sets to its workspace accent hex.
+ *
+ * WHY THIS TONE EXISTS. The kit shipped `gold` and `clear` only, so a workspace
+ * on any other accent (Programs is green) had no way to use the primitive and
+ * hand-rolled a flat button instead. That is exactly what happened: 38 files
+ * under src/features/programs carried inline `<button>` elements and ZERO used
+ * GlassButton, so none of them had the sheen, the hover lift, the press, the
+ * focus ring, the reduced-motion rule, or the no-backdrop-filter fallback that
+ * the material contract guarantees.
+ *
+ * The tint stays LOW alpha on purpose. Glass is a material, not a fill: the
+ * accent belongs in the border, the ink and a soft glow, while the pane itself
+ * stays mostly clear so the warm paper reads through it. A high-alpha accent
+ * background is the flat button this tone replaces.
+ *
+ * color-mix keeps one hex driving every derived value. Browsers without it fall
+ * back to the base `.button` material, which is correct rather than broken.
+ */
+
+.accent {
+  /* Ink, border and pane are BLENDED TOWARD THE THEME's own tokens, never toward
+     a literal white. `--ml-glass-button-ink` is near-black in light and cream in
+     dark, and `--ml-glass-button-bg` is already theme-aware, so these rules
+     self-adapt and need no dark-mode override.
+
+     Corrected 2026-08-04, the same day the tone shipped. The first version mixed
+     against a hardcoded `rgba(255,255,255,0.5)`, which at this ratio is over 90%
+     literal white: in dark mode it rendered a near-white pill instead of glass,
+     with the dark accent hex as ink on top of it. It was written and checked
+     entirely in light mode. This is the hazard the theme note already records,
+     that a static color vanishes on dark glass, reached from the other side: a
+     static WHITE that refuses to. */
+  color: color-mix(
+    in srgb,
+    var(--ml-glass-button-accent, #2a261d) 62%,
+    var(--ml-glass-button-ink, #2a261d)
+  );
+  border-color: color-mix(
+    in srgb,
+    var(--ml-glass-button-accent, #2a261d) 32%,
+    var(--ml-glass-button-border, rgba(255, 255, 255, 0.7))
+  );
+  background: color-mix(
+    in srgb,
+    var(--ml-glass-button-accent, #2a261d) 10%,
+    var(--ml-glass-button-bg, rgba(255, 255, 255, 0.42))
+  );
+  box-shadow:
+    var(--ml-glass-button-specular, inset 0 1px 0 rgba(255, 255, 255, 0.85)),
+    var(--ml-glass-button-underline, inset 0 -1px 0 rgba(15, 23, 42, 0.06)),
+    0 6px 20px color-mix(in srgb, var(--ml-glass-button-accent, #2a261d) 16%, transparent);
+}
+
+.accent:hover:not(:disabled) {
+  background: color-mix(
+    in srgb,
+    var(--ml-glass-button-accent, #2a261d) 16%,
+    var(--ml-glass-button-bg-hover, rgba(255, 255, 255, 0.56))
+  );
+  box-shadow:
+    var(--ml-glass-button-specular, inset 0 1px 0 rgba(255, 255, 255, 0.85)),
+    var(--ml-glass-button-underline, inset 0 -1px 0 rgba(15, 23, 42, 0.06)),
+    0 12px 30px color-mix(in srgb, var(--ml-glass-button-accent, #2a261d) 24%, transparent);
+}
+
+.accent:focus-visible {
+  outline-color: color-mix(in srgb, var(--ml-glass-button-accent, #2a261d) 60%, transparent);
+}
+
+.accent:disabled,
+.accent[aria-disabled='true'] {
+  color: var(--ml-glass-button-disabled-ink, rgba(42, 38, 29, 0.42));
+  background: var(--ml-glass-button-disabled-bg, rgba(244, 244, 245, 0.6));
+  border-color: var(--ml-glass-button-border, rgba(255, 255, 255, 0.7));
+}
+
+/* ── Sizes ───────────────────────────────────────────────────────────────── */
+
+.sm {
+  padding: 0.45rem 0.95rem;
+  font-size: 0.8rem;
+}
+
+.md {
+  padding: 0.65rem 1.35rem;
+  font-size: 0.875rem;
+}
+
+.lg {
+  padding: 0.9rem 1.6rem;
+  font-size: clamp(14px, 13.4px + 0.28vw, 16.5px);
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+/* ── Fallbacks ───────────────────────────────────────────────────────────── */
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .button {
+    background: var(--ml-glass-button-bg-solid, #f4f4f5);
+  }
+
+  .gold {
+    background: var(--ml-glass-button-gold-bg-solid, #d8b445);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+
+  .button:hover:not(:disabled),
+  .button:active:not(:disabled) {
+    transform: none;
+  }
+}

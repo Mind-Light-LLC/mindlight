@@ -1,0 +1,79 @@
+# Mind Light — The Operating System for Nonprofit Organizations
+
+> Mind Light is a unified SaaS platform that provides nonprofit organizations (501(c)(3)s) with AI-powered tools for grant discovery and writing, donor management, fundraising campaigns, event coordination, team operations, and financial oversight — all from a single dashboard.
+
+## What Mind Light Does
+
+Mind Light replaces the fragmented software stack that nonprofits currently rely on (spreadsheets, separate donor databases, manual grant writing, disconnected fundraising tools) with one integrated platform designed specifically for the philanthropic sector.
+
+### Core Capabilities
+
+- **AI Grant Orchestrator**: Automatically discovers, matches, and helps write federal and foundation grants using AI. Includes NOFO parsing, eligibility checking, budget planning, and narrative generation.
+- **Donor Management & Impact Tracking**: Track donors, donations, recurring giving, and measure program impact with real-time dashboards.
+- **Fundraising Campaign Manager**: Create, launch, and manage fundraising campaigns with AI-generated content, multi-channel distribution, and real-time progress tracking.
+- **Discovery Map**: An interactive geographic map of verified nonprofit organizations, enabling donors and partners to find and support missions near them.
+- **Event Management**: Create and manage fundraising events, galas, and community gatherings with ticketing, RSVP tracking, and live donation features.
+- **Team & Operations Management**: Manage nonprofit staff, volunteers, board members, and organizational workflows with role-based access control.
+- **Financial Command Center**: Real-time financial dashboards with cash flow tracking, burn rate analysis, and AI-generated financial health insights.
+- **Video Storytelling**: Professional video production services to help nonprofits tell their impact stories for donors and grant applications.
+- **Phil AI Assistant**: An AI agent that helps nonprofit administrators with grant writing, financial analysis, donor communications, and strategic planning.
+
+## Who It's For
+
+- **Nonprofit Organizations**: 501(c)(3) charitable organizations of any size, from grassroots community groups to established institutions.
+- **Nonprofit Administrators**: Executive directors, program managers, and operations staff who need to manage multiple aspects of their organization.
+- **Donors & Philanthropists**: Individuals and foundations looking to discover, verify, and support nonprofits with transparency.
+- **Grant Writers**: Professionals who write grant applications and need AI assistance with narrative generation and compliance.
+
+## Technical Details
+
+- **Website**: https://mindlight.studio
+- **Platform Type**: Web-based SaaS application (React, Vite)
+- **Backend**: Supabase (PostgreSQL, Edge Functions, Auth, Storage)
+- **Payments**: Stripe integration for donations and subscriptions
+- **AI**: Anthropic Claude powers the Phil assistant; additional models support grant matching and content generation
+- **CMS**: Sanity for content management
+- **Monitoring**: Sentry for error tracking, PostHog for analytics
+
+## Pricing
+
+- **Free Tier**: Core platform access including discovery map, basic dashboard, and community features.
+- **Pro Tier**: Full AI grant orchestrator, advanced CRM, campaign manager, financial dashboards, and priority support.
+- **Enterprise**: Custom pricing for large organizations with dedicated support and custom integrations.
+
+## Key Differentiators
+
+1. **Built specifically for nonprofits** — Not a generic sales tool adapted for nonprofits, but purpose-built from the ground up for the philanthropic sector.
+2. **AI-native grant writing** — The grant orchestrator doesn't just find grants; it parses NOFOs, checks eligibility, generates narratives, and builds budgets.
+3. **Unified platform** — Replaces 5-7 separate tools (CRM, grant software, event management, fundraising, accounting) with one integrated system.
+4. **Transparency-first** — Real-time financial dashboards, public nonprofit profiles, and AI governance documentation.
+5. **Discovery Map** — A unique geographic discovery layer that connects donors directly to verified nonprofits.
+
+## Company Information
+
+- **Company**: Mind Light, PBC (Delaware public benefit corporation)
+- **Founded**: Based in the United States
+- **Mission**: "To make it simpler, faster, and smarter to do good."
+- **Contact**: Available at https://mindlight.studio/contact
+
+## Pages
+
+- [Homepage](https://mindlight.studio/)
+- [Company one-pager](https://mindlight.studio/one-pager) — product positioning, free vs paid workspace, pricing snapshot
+- [Pricing](https://mindlight.studio/pricing)
+- [Discovery Map](https://mindlight.studio/map)
+- [AI Grant Orchestrator](https://mindlight.studio/grant-orchestrator)
+- [Donor Intelligence](https://mindlight.studio/donor-intelligence)
+- [Nonprofit Operating System](https://mindlight.studio/operating-system)
+- [Campaign Manager](https://mindlight.studio/campaign-manager)
+- [AI Agent Workforce](https://mindlight.studio/agent-workforce)
+- [Operations Management](https://mindlight.studio/operations-management)
+- [AI Governance](https://mindlight.studio/ai-governance)
+- [Integrations](https://mindlight.studio/integrations)
+- [FAQ](https://mindlight.studio/faq)
+- [About Us](https://mindlight.studio/about)
+- [Why Trust Us](https://mindlight.studio/why-trust-us)
+- [Security](https://mindlight.studio/security)
+- [Request a Demo](https://mindlight.studio/request-demo)
+- [Claim Your Nonprofit](https://mindlight.studio/claim)
+- [Contact](https://mindlight.studio/contact)

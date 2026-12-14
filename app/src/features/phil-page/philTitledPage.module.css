@@ -1,0 +1,33 @@
+/*
+ * Restores the canonical v8 workspace title bar (3px gold left accent bar, 27px Fraunces h1,
+ * and 14.5px subtitle) when PhilPage borrows `data-page="home"` for brand-gold card chrome.
+ */
+.titledGold :global([data-page='home']) > header > div:first-child {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+  border-left: 3px solid var(--wg-accent);
+  padding: 2px 0 2px 14px;
+}
+
+.titledGold :global([data-page='home']) > header > div:first-child h1 {
+  margin: 0;
+  font-family: var(--wg-display);
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  text-transform: none;
+  color: var(--wg-ink);
+}
+
+.titledGold :global([data-page='home']) > header > div:first-child p {
+  max-width: none;
+  margin: 3px 0 0;
+  font-size: 14.5px;
+  color: var(--wg-muted);
+}

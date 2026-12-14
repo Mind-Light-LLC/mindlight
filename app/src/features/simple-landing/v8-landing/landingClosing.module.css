@@ -1,0 +1,223 @@
+.section {
+  position: relative;
+  width: 100%;
+  background: #12110e;
+  color: #f8f6f0;
+  border-top: 1px solid rgba(255, 250, 240, 0.08);
+  padding: clamp(68px, 9.5vh, 108px) clamp(20px, 4vw, 48px) clamp(32px, 4.5vh, 48px);
+  box-sizing: border-box;
+  overflow: hidden;
+  font-family:
+    'Manrope',
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+}
+
+.section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 65% 75% at 84% 12%, rgba(196, 154, 62, 0.14) 0%, transparent 62%),
+    radial-gradient(ellipse 45% 55% at 14% 88%, rgba(160, 126, 52, 0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(44px, 6.5vh, 68px);
+}
+
+.topBand {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+  align-items: end;
+  gap: clamp(28px, 4vw, 56px);
+}
+
+.brandBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.brandEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(248, 244, 234, 0.62);
+}
+
+.brandMark {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.heading {
+  margin: 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(2.45rem, 4.6vw, 3.85rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.028em;
+  color: #fcfbf8;
+}
+
+.subcopy {
+  margin: 0;
+  max-width: 470px;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: rgba(245, 240, 230, 0.68);
+}
+
+.actionsBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.buttonRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.scheduleWhiteBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 8px;
+  border: 1px solid #ffffff;
+  background: #ffffff;
+  color: #14120f;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    transform 160ms ease;
+}
+
+.scheduleWhiteBtn:hover {
+  background: #f3efe6;
+  transform: translateY(-1px);
+}
+
+.scheduleWhiteBtn:focus-visible {
+  outline: 2px solid #f0ca63;
+  outline-offset: 3px;
+}
+
+.secondaryOutlineBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 250, 240, 0.22);
+  background: rgba(255, 250, 240, 0.04);
+  color: #f4f0e8;
+  font-size: 0.86rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease;
+}
+
+.secondaryOutlineBtn:hover {
+  border-color: rgba(255, 250, 240, 0.48);
+  background: rgba(255, 250, 240, 0.09);
+}
+
+.textPhilLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 0;
+  padding: 4px 2px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: rgba(243, 213, 122, 0.88);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+
+.textPhilLink:hover {
+  color: #f7e19c;
+}
+
+.bottomBar {
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 250, 240, 0.1);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  font-size: 0.78rem;
+  color: rgba(245, 240, 230, 0.54);
+}
+
+.linksGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+
+.footerLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 0 2px;
+  background: transparent;
+  border: 0;
+  font-size: 0.78rem;
+  color: rgba(245, 240, 230, 0.64);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+
+.footerLink:hover {
+  color: #fcfbf8;
+}
+
+@media (max-width: 1023px) {
+  .topBand {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .actionsBlock {
+    align-items: flex-start;
+  }
+
+  .buttonRow {
+    justify-content: flex-start;
+  }
+}

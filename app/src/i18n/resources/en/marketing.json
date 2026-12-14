@@ -1,0 +1,21 @@
+{
+  "impactCrm": {
+    "deserve": {
+      "prefix": "Nonprofits deserve",
+      "highlight": "better tools",
+      "suffix": ".",
+      "body": "Mind Light is designed from day one for mission-driven teams. Grants, programs, donors, and finances live in one workspace with real widgets, and Phil is grounded in your ledger so the numbers always agree."
+    },
+    "modules": {
+      "eyebrow": "Phil at work",
+      "heading": "One teammate, every domain.",
+      "body": "Pick a domain and watch Phil work the way you would in the product. He drafts grant narratives, onboards volunteers, and audits your ledger, all grounded in your data."
+    },
+    "cta": {
+      "heading": "Built for impact. Ready for you.",
+      "body": "Join the network of organizations using Mind Light to power their mission.",
+      "requestDemo": "REQUEST A DEMO",
+      "viewPricing": "VIEW PRICING"
+    }
+  }
+}

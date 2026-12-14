@@ -1,0 +1,978 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   MIND LIGHT DESIGN SYSTEM — UTILITY CLASSES
+   ═══════════════════════════════════════════════════════════════════════════
+   
+   These classes replace the 8,752 inline style={{}} blocks across components.
+   All values reference the design tokens in index.css :root.
+
+   Usage:
+     BEFORE: <div style={{ display: 'flex', gap: '1rem', color: '#D4AF37' }}>
+     AFTER:  <div className="flex gap-md text-gold">
+
+   Naming convention:
+     Layout:     flex, flex-col, grid, grid-2, grid-3
+     Spacing:    gap-{xs|sm|md|lg|xl}, p-{xs|sm|md|lg|xl}, m-{xs|sm|md|lg}
+     Typography: text-{xs|sm|base|md|lg|xl|2xl}, fw-{300|400|500|600|700}
+     Colors:     text-{primary|muted|gold|white|red|green|blue}
+                 bg-{primary|secondary|tertiary|white|gold}
+     Borders:    rounded-{sm|md|lg|xl|full}, border-glass, border-gold
+     Effects:    shadow-{sm|md|lg|gold}, glass, glass-subtle
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── LAYOUT ────────────────────────────────────────────────────────────── */
+
+.flex {
+  display: flex;
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-row {
+  display: flex;
+  flex-direction: row;
+}
+
+.flex-wrap {
+  flex-wrap: wrap;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flex-start {
+  display: flex;
+  align-items: flex-start;
+}
+
+.flex-end {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.items-start {
+  align-items: flex-start;
+}
+
+.items-end {
+  align-items: flex-end;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.justify-end {
+  justify-content: flex-end;
+}
+
+.grid {
+  display: grid;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.grid-auto {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+.relative {
+  position: relative;
+}
+
+.absolute {
+  position: absolute;
+}
+
+.sticky {
+  position: sticky;
+}
+
+.overflow-auto {
+  overflow: auto;
+}
+
+.overflow-hidden {
+  overflow: hidden;
+}
+
+.w-full {
+  width: 100%;
+}
+
+.h-full {
+  height: 100%;
+}
+
+.min-h-screen {
+  min-height: 100vh;
+}
+
+/* ── GAP ───────────────────────────────────────────────────────────────── */
+
+.gap-xs {
+  gap: 0.25rem;
+}
+
+.gap-sm {
+  gap: 0.5rem;
+}
+
+.gap-md {
+  gap: 1rem;
+}
+
+.gap-lg {
+  gap: 1.5rem;
+}
+
+.gap-xl {
+  gap: 2rem;
+}
+
+.gap-2xl {
+  gap: 3rem;
+}
+
+/* ── PADDING ───────────────────────────────────────────────────────────── */
+
+.p-0 {
+  padding: 0;
+}
+
+.p-xs {
+  padding: 0.25rem;
+}
+
+.p-sm {
+  padding: 0.5rem;
+}
+
+.p-md {
+  padding: 1rem;
+}
+
+.p-lg {
+  padding: 1.5rem;
+}
+
+.p-xl {
+  padding: 2rem;
+}
+
+.p-2xl {
+  padding: 3rem;
+}
+
+.px-sm {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+
+.px-md {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.px-lg {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.px-xl {
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+.py-sm {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.py-md {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.py-lg {
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+
+.py-xl {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+/* ── MARGIN ────────────────────────────────────────────────────────────── */
+
+.m-0 {
+  margin: 0;
+}
+
+.m-sm {
+  margin: 0.5rem;
+}
+
+.m-md {
+  margin: 1rem;
+}
+
+.m-lg {
+  margin: 1.5rem;
+}
+
+.mt-0 {
+  margin-top: 0;
+}
+
+.mt-xs {
+  margin-top: 0.25rem;
+}
+
+.mt-sm {
+  margin-top: 0.5rem;
+}
+
+.mt-md {
+  margin-top: 1rem;
+}
+
+.mt-lg {
+  margin-top: 1.5rem;
+}
+
+.mt-xl {
+  margin-top: 2rem;
+}
+
+.mb-0 {
+  margin-bottom: 0;
+}
+
+.mb-xs {
+  margin-bottom: 0.25rem;
+}
+
+.mb-sm {
+  margin-bottom: 0.5rem;
+}
+
+.mb-md {
+  margin-bottom: 1rem;
+}
+
+.mb-lg {
+  margin-bottom: 1.5rem;
+}
+
+.mb-xl {
+  margin-bottom: 2rem;
+}
+
+.ml-auto {
+  margin-left: auto;
+}
+
+.mr-auto {
+  margin-right: auto;
+}
+
+.mx-auto {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ── TYPOGRAPHY — Font Size ────────────────────────────────────────────── */
+
+.text-2xs {
+  font-size: 0.6rem;
+}
+
+.text-xs {
+  font-size: 0.7rem;
+}
+
+.text-sm {
+  font-size: 0.75rem;
+}
+
+.text-base {
+  font-size: 0.85rem;
+}
+
+.text-md {
+  font-size: 0.9rem;
+}
+
+.text-lg {
+  font-size: 1rem;
+}
+
+.text-xl {
+  font-size: 1.1rem;
+}
+
+.text-2xl {
+  font-size: 1.2rem;
+}
+
+.text-3xl {
+  font-size: 1.5rem;
+}
+
+.text-4xl {
+  font-size: 1.8rem;
+}
+
+.text-5xl {
+  font-size: 2rem;
+}
+
+.text-6xl {
+  font-size: 2.5rem;
+}
+
+/* ── TYPOGRAPHY — Font Weight ──────────────────────────────────────────── */
+
+.fw-light {
+  font-weight: 300;
+}
+
+.fw-normal {
+  font-weight: 400;
+}
+
+.fw-medium {
+  font-weight: 500;
+}
+
+.fw-semibold {
+  font-weight: 600;
+}
+
+.fw-bold {
+  font-weight: 700;
+}
+
+.fw-black {
+  font-weight: 900;
+}
+
+/* ── TYPOGRAPHY — Style ────────────────────────────────────────────────── */
+
+.uppercase {
+  text-transform: uppercase;
+}
+
+.capitalize {
+  text-transform: capitalize;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ls-wide {
+  letter-spacing: 0.05em;
+}
+
+.ls-wider {
+  letter-spacing: 0.1em;
+}
+
+.lh-tight {
+  line-height: 1.2;
+}
+
+.lh-normal {
+  line-height: 1.5;
+}
+
+.lh-relaxed {
+  line-height: 1.8;
+}
+
+.no-wrap {
+  white-space: nowrap;
+}
+
+/* ── TEXT COLORS — Theme-Aware ─────────────────────────────────────────── */
+
+.text-primary {
+  color: var(--text-primary);
+}
+
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.text-inverse {
+  color: var(--text-inverse);
+}
+
+.text-gold {
+  color: var(--accent-gold);
+}
+
+.text-white {
+  color: #fff;
+}
+
+.text-green {
+  color: var(--accent-green);
+}
+
+.text-red {
+  color: var(--accent-red);
+}
+
+.text-blue {
+  color: var(--accent-blue);
+}
+
+.text-dim {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.text-dimmer {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* ── BACKGROUND COLORS — Theme-Aware ──────────────────────────────────── */
+
+.bg-primary {
+  background: var(--bg-primary);
+}
+
+.bg-secondary {
+  background: var(--bg-secondary);
+}
+
+.bg-tertiary {
+  background: var(--bg-tertiary);
+}
+
+.bg-white {
+  background: #fff;
+}
+
+.bg-black {
+  background: #000;
+}
+
+.bg-gold {
+  background: var(--accent-gold);
+}
+
+.bg-gold-subtle {
+  background: var(--accent-gold-subtle);
+}
+
+.bg-green-subtle {
+  background: var(--accent-green-subtle);
+}
+
+.bg-red-subtle {
+  background: var(--accent-red-subtle);
+}
+
+.bg-blue-subtle {
+  background: var(--accent-blue-subtle);
+}
+
+.bg-transparent {
+  background: transparent;
+}
+
+.bg-none {
+  background: none;
+}
+
+/* Glass backgrounds (most common rgba patterns) */
+.bg-glass-01 {
+  background: rgba(255, 255, 255, 0.01);
+}
+
+.bg-glass-02 {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.bg-glass-03 {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.bg-glass-05 {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.bg-glass-08 {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.bg-glass-10 {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ── BORDER RADIUS ─────────────────────────────────────────────────────── */
+
+.rounded-none {
+  border-radius: 0;
+}
+
+.rounded-sm {
+  border-radius: 4px;
+}
+
+.rounded-md {
+  border-radius: 8px;
+}
+
+.rounded {
+  border-radius: 12px;
+}
+
+.rounded-lg {
+  border-radius: 16px;
+}
+
+.rounded-xl {
+  border-radius: 20px;
+}
+
+.rounded-2xl {
+  border-radius: 24px;
+}
+
+.rounded-3xl {
+  border-radius: 32px;
+}
+
+.rounded-full {
+  border-radius: 50%;
+}
+
+.rounded-pill {
+  border-radius: 50px;
+}
+
+/* ── BORDERS — Theme-Aware ─────────────────────────────────────────────── */
+
+.border-none {
+  border: none;
+}
+
+.border-glass {
+  border: 1px solid var(--glass-border);
+}
+
+.border-gold {
+  border: 1px solid var(--accent-gold-border);
+}
+
+.border-panel {
+  border: 1px solid var(--panel-border);
+}
+
+.border-card {
+  border: 1px solid var(--card-border);
+}
+
+.border-input {
+  border: 1px solid var(--input-border);
+}
+
+.border-divider {
+  border-top: 1px solid var(--divider);
+}
+
+.border-bottom {
+  border-bottom: 1px solid var(--divider);
+}
+
+/* ── SHADOWS — Theme-Aware ─────────────────────────────────────────────── */
+
+.shadow-none {
+  box-shadow: none;
+}
+
+.shadow-sm {
+  box-shadow: var(--shadow-sm);
+}
+
+.shadow-md {
+  box-shadow: var(--shadow-md);
+}
+
+.shadow-lg {
+  box-shadow: var(--shadow-lg);
+}
+
+.shadow-gold {
+  box-shadow: var(--shadow-gold);
+}
+
+.shadow-card {
+  box-shadow: var(--card-shadow);
+}
+
+/* ── GLASS EFFECTS ─────────────────────────────────────────────────────── */
+
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+}
+
+.glass-subtle {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+}
+
+.glass-heavy {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur-heavy);
+  -webkit-backdrop-filter: var(--glass-blur-heavy);
+  border: 1px solid var(--glass-border);
+}
+
+/* ── PANELS & CARDS ────────────────────────────────────────────────────── */
+
+.panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 16px;
+  padding: 1.5rem;
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: var(--card-shadow);
+}
+
+.card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-hover:hover {
+  background: var(--card-bg-hover);
+  border-color: var(--card-border-hover);
+  box-shadow: var(--card-shadow-hover);
+}
+
+/* ── INPUTS ────────────────────────────────────────────────────────────── */
+
+.input {
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  color: var(--input-text);
+  font-size: 0.85rem;
+  width: 100%;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.input:focus {
+  background: var(--input-bg-focus);
+  border-color: var(--input-border-focus);
+}
+
+.input::placeholder {
+  color: var(--text-placeholder);
+}
+
+/* ── STATUS BADGES ─────────────────────────────────────────────────────── */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 50px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.badge-gold {
+  background: var(--accent-gold-subtle);
+  color: var(--accent-gold);
+  border: 1px solid var(--accent-gold-border);
+}
+
+.badge-green {
+  background: var(--accent-green-subtle);
+  color: var(--accent-green);
+}
+
+.badge-red {
+  background: var(--accent-red-subtle);
+  color: var(--accent-red);
+}
+
+.badge-blue {
+  background: var(--accent-blue-subtle);
+  color: var(--accent-blue);
+}
+
+.badge-neutral {
+  background: var(--glass-bg);
+  color: var(--text-muted);
+  border: 1px solid var(--glass-border);
+}
+
+/* ── DIVIDERS ──────────────────────────────────────────────────────────── */
+
+.divider {
+  width: 100%;
+  height: 1px;
+  background: var(--divider);
+  margin: 1rem 0;
+}
+
+.divider-gold {
+  width: 100%;
+  height: 1px;
+  background: var(--divider-gold);
+  margin: 1rem 0;
+}
+
+/* ── TRANSITIONS ───────────────────────────────────────────────────────── */
+
+.transition {
+  transition: all 0.3s ease;
+}
+
+.transition-fast {
+  transition: all 0.15s ease;
+}
+
+.transition-slow {
+  transition: all 0.5s ease;
+}
+
+/* ── CURSOR & INTERACTION ──────────────────────────────────────────────── */
+
+.pointer {
+  cursor: pointer;
+}
+
+/**
+ * Dashboard / Phil workspace sidebar: UA styles and nested SVGs often keep the
+ * default arrow over <button>. Force the hand cursor on the full hit target.
+ */
+.ml-sidebar-clickable {
+  cursor: pointer !important;
+}
+.ml-sidebar-clickable * {
+  cursor: inherit !important;
+}
+
+.no-select {
+  user-select: none;
+}
+
+.no-pointer {
+  pointer-events: none;
+}
+
+/* ── OPACITY ───────────────────────────────────────────────────────────── */
+
+.opacity-0 {
+  opacity: 0;
+}
+
+.opacity-30 {
+  opacity: 0.3;
+}
+
+.opacity-50 {
+  opacity: 0.5;
+}
+
+.opacity-70 {
+  opacity: 0.7;
+}
+
+.opacity-100 {
+  opacity: 1;
+}
+
+/* ── SECTION HEADER (extremely common pattern) ─────────────────────────── */
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.section-subtitle {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+/* ── STAT CARD (dashboard pattern) ─────────────────────────────────────── */
+
+.stat-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent-gold);
+}
+
+.stat-label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ── EMPTY STATE ───────────────────────────────────────────────────────── */
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2rem;
+  text-align: center;
+  color: var(--text-muted);
+  gap: 0.75rem;
+}
+
+.empty-state-icon {
+  font-size: 2rem;
+  opacity: 0.5;
+}
+
+/* ── SCROLLABLE CONTAINER ──────────────────────────────────────────────── */
+
+.scroll-y {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.scroll-x {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* ── RESPONSIVE GRID COLLAPSES ─────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  .grid-2,
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .hide-mobile {
+    display: none !important;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

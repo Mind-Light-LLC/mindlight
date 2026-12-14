@@ -1,0 +1,406 @@
+/* Ask-first: clarifying questions sit above the composer one at a time in a
+ * stepped carousel, painted in the active domain's workspaceAccent
+ * (--phil-ask-accent / --phil-ask-accent-soft). Theme tokens only (DR-001). */
+
+.askFirst {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  margin: 0 0 0.625rem;
+  padding: 0.875rem 1rem;
+  border-radius: 16px;
+  border: 1px solid
+    color-mix(
+      in srgb,
+      var(--phil-ask-accent, var(--ml-color-accent-gold)) 20%,
+      var(--ml-color-border-subtle)
+    );
+  background: var(--ml-color-surface-elevated);
+}
+
+.carouselHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.stepCounter {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--ml-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.stepDots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+}
+
+.stepDotButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.375rem 0.25rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 999px;
+}
+
+.stepDotButton:focus-visible,
+.option:focus-visible,
+.customSendButton:focus-visible,
+.submitBatchButton:focus-visible,
+.navButton:focus-visible {
+  outline: 2px solid var(--phil-ask-accent, var(--ml-color-accent-gold));
+  outline-offset: 2px;
+}
+
+.stepDotButton:disabled,
+.option:disabled,
+.customInput:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.stepDotPip {
+  display: block;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ml-color-text-muted) 32%, transparent);
+  transition:
+    width 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.stepDotAnswered {
+  background: color-mix(
+    in srgb,
+    var(--phil-ask-accent, var(--ml-color-accent-gold)) 52%,
+    transparent
+  );
+}
+
+.stepDotActive {
+  width: 1.25rem;
+  background: var(--phil-ask-accent, var(--ml-color-accent-gold));
+}
+
+.questionBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.questionHeaderRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.question {
+  margin: 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.03125rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--ml-color-text-primary);
+  overflow-wrap: anywhere;
+}
+
+.multiHint {
+  flex-shrink: 0;
+  font-size: 0.71875rem;
+  font-weight: 600;
+  color: var(--ml-color-text-muted);
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.375rem 0.875rem 0.375rem 0.5rem;
+  border-radius: 12px;
+  border: 1px solid
+    color-mix(in srgb, var(--phil-ask-accent, var(--ml-color-accent-gold)) 24%, transparent);
+  background: var(--ml-color-surface-elevated);
+  color: var(--ml-color-text-primary);
+  font: inherit;
+  font-size: 0.84375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.option:hover:not(:disabled) {
+  border-color: color-mix(
+    in srgb,
+    var(--phil-ask-accent, var(--ml-color-accent-gold)) 55%,
+    transparent
+  );
+}
+
+.optionSelected {
+  border-color: var(--phil-ask-accent, var(--ml-color-accent-gold));
+  background: var(
+    --phil-ask-accent-soft,
+    color-mix(in srgb, var(--phil-ask-accent, var(--ml-color-accent-gold)) 14%, transparent)
+  );
+}
+
+.key {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 1.5rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 7px;
+  background: var(
+    --phil-ask-accent-soft,
+    color-mix(in srgb, var(--phil-ask-accent, var(--ml-color-accent-gold)) 14%, transparent)
+  );
+  color: color-mix(
+    in srgb,
+    var(--phil-ask-accent, var(--ml-color-accent-gold)) 75%,
+    var(--ml-color-text-primary)
+  );
+  font-size: 0.71875rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.keySelected {
+  background: var(--phil-ask-accent, var(--ml-color-accent-gold));
+  color: var(--ml-color-surface-elevated);
+}
+
+.label {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.detail {
+  max-width: 45%;
+  font-size: 0.78125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ml-color-text-muted);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.customRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.customInput {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.25rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid
+    color-mix(in srgb, var(--phil-ask-accent, var(--ml-color-accent-gold)) 22%, transparent);
+  background: var(--ml-color-surface-elevated);
+  color: var(--ml-color-text-primary);
+  font: inherit;
+  font-size: 0.84375rem;
+  line-height: 1.35;
+  transition: border-color 0.15s ease;
+}
+
+.customInput::placeholder {
+  color: var(--ml-color-text-muted);
+}
+
+.customInput:focus {
+  outline: none;
+  border-color: var(--phil-ask-accent, var(--ml-color-accent-gold));
+}
+
+.customSendButton,
+.submitBatchButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.25rem;
+  padding: 0.375rem 0.875rem;
+  border-radius: 10px;
+  border: none;
+  background: var(--phil-ask-accent, var(--ml-color-accent-gold));
+  color: var(--ml-color-surface-elevated);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.customSendButton:disabled,
+.submitBatchButton:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.carouselFooter,
+.batchFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.25rem;
+}
+
+.navControls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.navButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 2rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 9px;
+  border: 1px solid var(--ml-color-border-strong);
+  background: transparent;
+  color: var(--ml-color-text-primary);
+  font: inherit;
+  font-size: 0.78125rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.navButton:hover:not(:disabled) {
+  background: var(--ml-color-surface-muted);
+  border-color: color-mix(
+    in srgb,
+    var(--phil-ask-accent, var(--ml-color-accent-gold)) 45%,
+    var(--ml-color-border-strong)
+  );
+}
+
+.navButton:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--ml-color-text-muted);
+}
+
+/* Ask-first v2: why line, Suggested tag and "Use my usual". Rendered only when
+ * the envelope carries `why`, `recommended`, or both. */
+
+.why {
+  margin: -0.25rem 0 0;
+  font-size: 0.78125rem;
+  line-height: 1.45;
+  color: var(--ml-color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.suggestedTag {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.0625rem 0.4375rem;
+  border-radius: 999px;
+  background: var(
+    --phil-ask-accent-soft,
+    color-mix(in srgb, var(--phil-ask-accent, var(--ml-color-accent-gold)) 14%, transparent)
+  );
+  color: color-mix(
+    in srgb,
+    var(--phil-ask-accent, var(--ml-color-accent-gold)) 70%,
+    var(--ml-color-text-primary)
+  );
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.defaultsRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.625rem;
+}
+
+.defaultsButton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9px;
+  border: 1px solid
+    color-mix(in srgb, var(--phil-ask-accent, var(--ml-color-accent-gold)) 45%, transparent);
+  background: var(
+    --phil-ask-accent-soft,
+    color-mix(in srgb, var(--phil-ask-accent, var(--ml-color-accent-gold)) 14%, transparent)
+  );
+  color: var(--ml-color-text-primary);
+  font: inherit;
+  font-size: 0.78125rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.defaultsButton:focus-visible {
+  outline: 2px solid var(--phil-ask-accent, var(--ml-color-accent-gold));
+  outline-offset: 2px;
+}
+
+.defaultsButton:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.defaultsHint {
+  font-size: 0.71875rem;
+  line-height: 1.4;
+  color: var(--ml-color-text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stepDotPip,
+  .option,
+  .customInput,
+  .customSendButton,
+  .submitBatchButton,
+  .navButton {
+    transition: none;
+  }
+}

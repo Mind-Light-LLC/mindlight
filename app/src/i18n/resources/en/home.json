@@ -1,0 +1,133 @@
+{
+  "mood": {
+    "morning": "Starting fresh",
+    "afternoon": "Hitting your stride",
+    "evening": "Winding down",
+    "night": "The quiet hours"
+  },
+  "greeting": {
+    "morning": "Morning, {{name}}",
+    "afternoon": "Afternoon, {{name}}",
+    "evening": "Evening, {{name}}",
+    "night": "Still up, {{name}}"
+  },
+  "lede": {
+    "setup": "Your workspace is ready. Start with your <tab>programs</tab>, because everything else here works from them: funders get matched to real work, and Phil writes about you in your own words.",
+    "caughtUp": "You’re all caught up. ",
+    "attention_one": "{{count}} thing needs you",
+    "attention_other": "{{count}} things need you",
+    "attentionToday": " today. ",
+    "attentionThen": ". ",
+    "joinLast": ", and ",
+    "joinMore": ", ",
+    "donationsFlowing": "Gifts are flowing straight into your finances.",
+    "donationsNotConnected": "Donations aren’t connected yet. <tab>One step</tab>, and every gift lands in your finances on its own.",
+    "closer": {
+      "morning": " this morning. ",
+      "afternoon": " this afternoon. ",
+      "evening": " tonight. ",
+      "night": " tonight. "
+    }
+  },
+  "figure": {
+    "programs_one": "{{count}} program",
+    "programs_other": "{{count}} programs",
+    "programsPredicate_one": "is live",
+    "programsPredicate_other": "are live",
+    "campaigns_one": "{{count}} campaign",
+    "campaigns_other": "{{count}} campaigns",
+    "campaignsPredicate_one": "is running",
+    "campaignsPredicate_other": "are running",
+    "grants_one": "{{count}} grant opportunity",
+    "grants_other": "{{count}} grant opportunities",
+    "grantsPredicate_one": "is open",
+    "grantsPredicate_other": "are open",
+    "programsPlain": "programs"
+  },
+  "facts": {
+    "programs": "Programs",
+    "programsSub": "live",
+    "campaigns": "Campaigns",
+    "campaignsSub": "active",
+    "grants": "Grants",
+    "grantsSub": "open",
+    "grantsSubDrafted_one": "open · {{count}} drafted",
+    "grantsSubDrafted_other": "open · {{count}} drafted",
+    "donations": "Donations",
+    "donationsSub": "received",
+    "donationsNotConnected": "Not connected",
+    "donationsConnect": "Connect"
+  },
+  "records": {
+    "ariaLabel": "On record",
+    "memoryTitle": "Memory",
+    "memoryBody": "Your organization, written down. Programs, people, and funders, with every fact linked to its source.",
+    "filesTitle": "Files",
+    "filesBody": "Filings, reports, letters, and minutes, kept where Phil can cite them. Preview any document in place."
+  },
+  "trail": {
+    "heading": "On the trail"
+  },
+  "quickFactsAriaLabel": "Quick facts",
+  "nextActionAriaLabel": "Suggested next step",
+  "loading": "Loading your workspace.",
+  "kicker": {
+    "firstMove": "First move",
+    "beforeYouGo": "Before you go"
+  },
+  "nextAction": {
+    "needsYou": {
+      "kicker": "Needs you",
+      "title_one": "{{count}} action is waiting on your approval.",
+      "title_other": "{{count}} actions are waiting on your approval.",
+      "body": "Phil prepared work that only runs after you say so. Review each one and approve or dismiss it.",
+      "primary": "Review approvals",
+      "footnote": "Nothing runs without your approval."
+    },
+    "drafts": {
+      "kicker": "Pick up where you left off",
+      "title_one": "{{count}} grant draft is in progress.",
+      "title_other": "{{count}} grant drafts are in progress.",
+      "body": "The closest deadline is the best place to spend the next half hour. Phil can tighten a draft with you.",
+      "primary": "Open drafts",
+      "secondary": "Ask Phil to review one"
+    },
+    "firstProgram": {
+      "title": "Add your first program.",
+      "body": "Your programs are what the rest of the workspace works from. Once one is here, Phil can match funders to it and write about it in your own words.",
+      "primary": "Add a program",
+      "secondary": "Have Phil draft one with you",
+      "footnote": "Phil asks before anything is saved."
+    },
+    "findGrant": {
+      "title": "Find your next grant.",
+      "body_one": "Phil can scan for open grant opportunities that fit your {{count}} program and bring back the strongest matches, with sources cited.",
+      "body_other": "Phil can scan for open grant opportunities that fit your {{count}} programs and bring back the strongest matches, with sources cited.",
+      "primary": "Ask Phil to scan",
+      "secondary": "Browse grants",
+      "footnote": "Phil asks before anything leaves the workspace."
+    },
+    "addGrantNoSource": {
+      "title": "Add the grant you’re working on.",
+      "body_one": "No grant source for your country is in our registry yet, so a scan would come back empty. Drop in the NOFO or RFP you already have and Phil can write against your {{count}} program, in your own words.",
+      "body_other": "No grant source for your country is in our registry yet, so a scan would come back empty. Drop in the NOFO or RFP you already have and Phil can write against your {{count}} programs, in your own words.",
+      "primary": "Add a grant",
+      "secondary": "Ask Phil to help write it",
+      "footnote": "Phil asks before anything is saved."
+    },
+    "connectDonations": {
+      "kicker": "One step open",
+      "title": "Connect donations.",
+      "body": "Link your giving so every gift lands in your finances on its own, with receipts handled.",
+      "primary": "Connect"
+    },
+    "keepMoving": {
+      "kicker": "Keep it moving",
+      "title_one": "{{count}} opportunity is open.",
+      "title_other": "{{count}} opportunities are open.",
+      "body": "Check the pipeline for the closest deadline, or have Phil summarize where each one stands.",
+      "primary": "Open grants",
+      "secondary": "Ask Phil for a summary"
+    }
+  }
+}

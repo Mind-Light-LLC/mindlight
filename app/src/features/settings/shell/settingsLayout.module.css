@@ -1,0 +1,55 @@
+.row {
+  display: flex;
+  gap: 1.75rem;
+  align-items: stretch;
+  flex: 1;
+  min-height: 0;
+}
+
+.rail,
+.railCollapsed {
+  flex-shrink: 0;
+  padding-top: 0.2rem;
+  padding-right: 1.25rem;
+  transition: width 160ms ease;
+  border-right: 1px solid var(--ml-color-border-subtle, rgba(15, 23, 42, 0.09));
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  max-height: 100%;
+  overflow-y: auto;
+}
+
+/* 240, not 196: two-word labels with a trailing lock ellipsized at 196. */
+.rail {
+  width: 240px;
+}
+
+.railCollapsed {
+  width: 56px;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  overflow: auto;
+  padding-bottom: 2rem;
+}
+
+@media (max-width: 767px) {
+  .row {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .rail,
+  .railCollapsed {
+    width: 100%;
+    max-height: 40%;
+    border-right: none;
+    border-bottom: 1px solid var(--ml-color-border-subtle, rgba(15, 23, 42, 0.09));
+    padding-right: 0;
+    position: static;
+  }
+}

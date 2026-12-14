@@ -1,0 +1,50 @@
+{
+  "eyebrow": "Day one",
+  "title": "Your record",
+  "lede": "Five objects. What we know, where it came from, and the gaps that still need you. Nothing else is required today.",
+  "ariaLabel": "Organization record",
+  "source": {
+    "provided": "You entered this",
+    "inferred": "From public filings",
+    "connected": "Connected",
+    "empty": "None on file",
+    "gap": "Not on the record"
+  },
+  "objects": {
+    "identity": {
+      "label": "Identity",
+      "value": "Name, EIN, and mission",
+      "valueEmpty": "Not confirmed",
+      "valueGap": "Not confirmed",
+      "cta": "Confirm name, EIN, mission"
+    },
+    "programs": {
+      "label": "Programs",
+      "value": "On file",
+      "valueEmpty": "None confirmed",
+      "valueGap": "Listed publicly, not confirmed",
+      "cta": "Confirm or correct"
+    },
+    "money": {
+      "label": "Money",
+      "value": "Books connected",
+      "valueEmpty": "Books connected",
+      "valueGap": "Not connected",
+      "cta": "Connect QuickBooks, or upload a statement"
+    },
+    "grants": {
+      "label": "Grants",
+      "value": "On file",
+      "valueEmpty": "None on file",
+      "valueGap": "Not loaded",
+      "cta": "Add an award letter, or mark none open"
+    },
+    "knowledge": {
+      "label": "Knowledge",
+      "value": "Files you own",
+      "valueEmpty": "No files yet",
+      "valueGap": "No files yet",
+      "cta": "Drop mission, last grant, or budget"
+    }
+  }
+}

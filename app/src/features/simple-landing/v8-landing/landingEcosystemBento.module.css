@@ -1,0 +1,613 @@
+.bentoSection {
+  position: relative;
+  width: 100%;
+  min-height: 92svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: linear-gradient(180deg, #fcfbf8 0%, #f6f1e6 55%, #f3ece0 100%);
+  color: #161411;
+  padding: 64px 28px 64px;
+  scroll-snap-align: start;
+  scroll-margin-top: 0;
+}
+
+.bentoContainer {
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sectionTopBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.roleFilterRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.roleFilterPill {
+  padding: 7px 14px;
+  border-radius: 10px;
+  border: 1px solid #e2dacb;
+  background: #ffffff;
+  color: #4a443c;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color 180ms ease,
+    background 180ms ease,
+    color 180ms ease;
+}
+
+.roleFilterPill:hover {
+  border-color: #c5b8a0;
+  background: #faf6ee;
+  color: #161411;
+}
+
+.roleFilterPillActive {
+  border-color: #161411;
+  background: #161411;
+  color: #fcfbf8;
+}
+
+/* Distinct role-specific bento rectangle arrangements */
+.roleBentoGrid {
+  display: grid;
+  gap: 18px;
+  animation: mlRoleBentoIn 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes mlRoleBentoIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.layoutDonorsTallLeft {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    'a b b'
+    'a c d';
+}
+
+.layoutFoundationsAsymmetric {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-areas:
+    'a a b'
+    'c d d';
+}
+
+.layoutBoardFeaturedRight {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  grid-template-areas:
+    'a c'
+    'b c'
+    'd d';
+}
+
+.layoutCorporateWideBottom {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-areas:
+    'a b c'
+    'd d d';
+}
+
+.layoutBeneficiariesMosaic {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-areas:
+    'a a a b b'
+    'c c d d d';
+}
+
+.roleCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 24px 26px;
+  border-radius: 22px;
+  border: 1px solid #e5ddd0;
+  background:
+    radial-gradient(
+      340px 160px at 88% 0%,
+      rgba(var(--card-rgb, 184, 142, 45), 0.1),
+      transparent 70%
+    ),
+    #ffffff;
+  box-shadow: 0 12px 32px rgba(24, 18, 9, 0.05);
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease,
+    box-shadow 220ms ease;
+}
+
+.roleCard:hover {
+  transform: translateY(-3px);
+  border-color: rgba(var(--card-rgb, 184, 142, 45), 0.55);
+  box-shadow: 0 18px 40px rgba(24, 18, 9, 0.09);
+}
+
+.roleCardBadge {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  background: rgba(var(--card-rgb, 184, 142, 45), 0.12);
+  border: 1px solid rgba(var(--card-rgb, 184, 142, 45), 0.28);
+  color: #3f362a;
+}
+
+.roleCardTitle {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.15;
+  color: #161411;
+}
+
+.roleCardDesc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #5b5349;
+}
+
+.sectionKicker {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8f6b21;
+}
+
+.sectionTitle {
+  margin: 4px 0 0;
+  font-size: clamp(1.65rem, 2.5vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.022em;
+  color: #161411;
+}
+
+.bentoGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.integrationsHeroCard {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 1.15fr);
+  gap: 28px;
+  align-items: center;
+  padding: 32px;
+  border-radius: 24px;
+  border: 1px solid #e5ddd0;
+  background:
+    radial-gradient(520px 260px at 78% 50%, rgba(212, 175, 55, 0.14), transparent 72%), #ffffff;
+  box-shadow: 0 16px 44px rgba(24, 18, 9, 0.06);
+  cursor: pointer;
+  text-align: left;
+  color: #161411;
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    box-shadow 260ms ease;
+}
+
+.integrationsHeroCard:hover {
+  transform: translateY(-3px);
+  border-color: rgba(184, 142, 45, 0.55);
+  box-shadow: 0 22px 54px rgba(24, 18, 9, 0.1);
+}
+
+.hubStage3d {
+  position: relative;
+  height: 292px;
+  width: 100%;
+  perspective: 1100px;
+}
+
+.hubPlane3d {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 50%, rgba(235, 201, 105, 0.14) 0%, transparent 64%);
+  border: 0;
+  transform: rotateX(14deg) rotateY(-8deg);
+  transform-style: preserve-3d;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: visible;
+}
+
+.beamLine {
+  animation: mlBeamFlow 2.6s linear infinite;
+}
+
+@keyframes mlBeamFlow {
+  from {
+    stroke-dashoffset: 12;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.miniWell {
+  margin-top: auto;
+  padding: 12px 13px;
+  border-radius: 14px;
+  background: rgba(8, 10, 15, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.timelineWell {
+  list-style: none;
+  margin: auto 0 0;
+  padding: 14px 15px;
+  border-radius: 14px;
+  background: #faf6ee;
+  border: 1px solid #ece4d6;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.timelineStep {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  gap: 11px;
+  align-items: stretch;
+}
+
+.timelineRail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 4px;
+}
+
+.timelineDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.timelineLine {
+  width: 1.5px;
+  flex: 1;
+  min-height: 16px;
+  margin: 4px 0 2px;
+  border-radius: 999px;
+}
+
+.timelineContent {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 12px;
+}
+
+.timelineStep:last-child .timelineContent {
+  padding-bottom: 0;
+}
+
+.timelineWhen {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.timelineText {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: #3a342c;
+}
+
+.miniRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  color: rgba(244, 244, 245, 0.82);
+}
+
+.miniBadge {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.roleFlowRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.roleFlowPill {
+  flex: 1;
+  text-align: center;
+  padding: 5px 6px;
+  border-radius: 9px;
+  font-size: 10.5px;
+  font-weight: 700;
+  background: rgba(192, 132, 252, 0.12);
+  border: 1px solid rgba(192, 132, 252, 0.32);
+  color: #e9d5ff;
+}
+
+.flowPulseBar {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  position: relative;
+}
+
+.flowPulseFill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 42%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #c084fc, #ebc969, transparent);
+  animation: mlFlowSlide 2.4s ease-in-out infinite;
+}
+
+@keyframes mlFlowSlide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+.communityRing {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.communityChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  background: rgba(94, 234, 212, 0.1);
+  border: 1px solid rgba(94, 234, 212, 0.28);
+  color: #ccfbf1;
+}
+
+.communityDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #5eead4;
+  animation: mlPulseDot 2.2s ease-in-out infinite;
+}
+
+@keyframes mlPulseDot {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.integrationsHeroCard:hover .hubPlane3d {
+  transform: rotateX(4deg) rotateY(-2deg);
+}
+
+.hubSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hubCore {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #24221a 0%, #121318 100%);
+  border: 1.5px solid rgba(235, 201, 105, 0.72);
+  box-shadow:
+    0 0 32px rgba(235, 201, 105, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
+}
+
+.hubNode {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #e2dacb;
+  font-size: 11px;
+  font-weight: 700;
+  color: #1c1915;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(24, 18, 9, 0.08);
+  z-index: 3;
+}
+
+.hubNodeDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.pillarCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px 24px;
+  border-radius: 22px;
+  border: 1px solid #e5ddd0;
+  background: #ffffff;
+  color: #161411;
+  box-shadow: 0 12px 30px rgba(24, 18, 9, 0.05);
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease,
+    box-shadow 220ms ease;
+}
+
+.pillarCard:hover {
+  transform: translateY(-3px);
+  border-color: #cbbda6;
+  box-shadow: 0 18px 40px rgba(24, 18, 9, 0.09);
+}
+
+.icon3dTile {
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform: perspective(420px) rotateX(12deg) rotateY(-10deg);
+  box-shadow:
+    0 12px 24px rgba(24, 18, 9, 0.16),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.45),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.25);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pillarCard:hover .icon3dTile {
+  transform: perspective(420px) rotateX(0deg) rotateY(0deg) translateY(-2px);
+}
+
+.pointList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: rgba(244, 244, 245, 0.8);
+}
+
+.pointItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(5, 7, 11, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.modalPanel {
+  width: 100%;
+  max-width: 920px;
+  max-height: 86vh;
+  overflow-y: auto;
+  border-radius: 26px;
+  padding: 28px;
+  background: linear-gradient(165deg, #161923 0%, #0d0f16 100%);
+  border: 1px solid rgba(235, 201, 105, 0.4);
+  box-shadow: 0 36px 90px rgba(0, 0, 0, 0.72);
+  color: #f8f7f4;
+}
+
+.modalGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.modalItem {
+  padding: 15px 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+@media (max-width: 1023px) {
+  .integrationsHeroCard {
+    grid-template-columns: 1fr;
+  }
+  .bentoGrid,
+  .layoutDonorsTallLeft,
+  .layoutFoundationsAsymmetric,
+  .layoutBoardFeaturedRight,
+  .layoutCorporateWideBottom,
+  .layoutBeneficiariesMosaic {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'a'
+      'b'
+      'c'
+      'd';
+  }
+}

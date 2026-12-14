@@ -1,0 +1,318 @@
+-- 20260803044500_require_active_admin_for_org_update.sql
+--
+-- SECURITY: a revoked organization admin keeps UPDATE on the organization.
+-- Add the missing status test to the "Nonprofit owners and admins can update
+-- their org" policy on public.nonprofits.
+--
+-- PROPOSED. NOT APPLIED. Human-gated (ESCALATE-class: RLS on public.nonprofits).
+-- APPLIED TO PRODUCTION, AND CURRENTLY INEFFECTIVE. The line above was true when
+-- written and is kept for history. Confirmed 2026-08-03 by ledger (version
+-- 20260803044500) and BY OBJECT:
+--   * the policy this file creates, "Nonprofit owners and admins can update
+--     their org", IS live TO authenticated FOR UPDATE and DOES carry the status
+--     test. pg_get_expr on both USING and WITH CHECK shows
+--     `... and nonprofit_admins.status = 'active'::text`.
+-- 2026-08-03 is the confirmation date. The ledger has no applied-at column, so
+-- the date this was actually applied is not recoverable from it.
+--
+-- READ THIS BEFORE TRUSTING THE FIX: the predicate landed, and it does not take
+-- effect. A SECOND permissive UPDATE policy on the same table,
+-- `nonprofits_update_authenticated_norm`, is live TO authenticated, and its
+-- USING and WITH CHECK contain
+--
+--   id in (select nonprofit_id from nonprofit_admins where user_id = auth.uid())
+--
+-- with NO status test. Permissive policies are OR-ed, so a revoked or pending
+-- admin still passes, which is precisely the hole this migration was written to
+-- close. `authenticated` still holds UPDATE on public.nonprofits after
+-- 20260803033000, so the path is reachable.
+--
+-- This is the lesson 20260731184500 already recorded, hit a second time on a
+-- different table: adding a tight policy beside a loose one changes nothing, the
+-- loose one has to go. Nothing in the gate catches it. SEC-01 only looks for FOR
+-- ALL, and no detector compares two policies on the same table and verb.
+--
+-- Where the loose copy came from. `nonprofits_update_authenticated_norm` is
+-- created by 20260803044000_normalize_permissive_policies.sql, which collapses
+-- every (role, command) pair to one permissive policy whose USING is the OR of
+-- the originals. Its own comment names what it swallowed here:
+--
+--   normalized 2026-08-03, OR of: Admins have full control | Nonprofit owners
+--   and admins can update their org | Owners can update their own nonprofit
+--
+-- The middle source is the PRE-FIX version of the very policy this file
+-- replaces. So the order was: normalize ran, merging the status-test-free
+-- predicate into `_norm`; then this migration dropped and recreated the policy
+-- under its original name WITH the status test. Dropping a source policy does
+-- not touch the merged copy, so the old predicate simply outlived the fix.
+--
+-- Do not search for the policy by name to find its owner. The normalizer builds
+-- names by interpolation (tablename || '_' || cmd || '_' || role || '_norm'), so
+-- no literal grep in this repo hits it. The policy COMMENT is the provenance.
+--
+-- THE GENERAL TRAP, which outlives this one policy: on any table the normalizer
+-- touched (302 policies carry its comment), tightening RLS by drop-and-recreate
+-- under the ORIGINAL policy name is a silent no-op. The merged `_norm` policy
+-- still ORs in the old predicate. This file is the first casualty; it will not
+-- be the last unless the normalizer's residue is resolved.
+--
+-- Why it is not fixed here. The residual overlap is already recorded, but as a
+-- RENAME HAZARD rather than as a live gap: see the allowlist entry for the
+-- normalizer in scripts/audit/migration_version_allowlist.json (owner
+-- dpujara@mindlight.studio, expires 2026-09-01), which names
+-- "nonprofits / authenticated / UPDATE, 2 policies" and states a decision is
+-- owed. That decision is now also a security decision, not only a bookkeeping
+-- one. Narrowing or dropping `nonprofits_update_authenticated_norm` is an
+-- ESCALATE-class RLS change on a core table (.claude/rules/supabase.md), so it
+-- belongs in its own migration under human review, not in a header correction.
+--
+-- NOT exploitable as of 2026-08-03: all 4 rows in public.nonprofit_admins are
+-- status='active', so no revoked admin currently exists to walk through the gap.
+-- That is a property of today's data, not a control.
+--
+-- SEPARATE FILE FROM 20260803044000, DELIBERATELY. The companion migration is a
+-- grant change across six workspace tables. This one is a predicate change to a
+-- single policy on public.nonprofits, which is a different table, a different
+-- bug class, and a different blast radius: eleven live UI call sites edit the
+-- organization through this policy, and none of them touch the six tables in
+-- the other file. Bundling them would mean a revert of either fix reverts both,
+-- and .claude/rules/supabase.md asks for one migration per logical change.
+--
+-- ---------------------------------------------------------------------------
+-- THE HOLE
+--
+-- Live, introspected 2026-08-03 immediately before this file was written
+-- (project zdcbqrqriawuutsbambd). The policy, verbatim from pg_get_expr on both
+-- polqual and polwithcheck, which are identical:
+--
+--   "Nonprofit owners and admins can update their org"  FOR UPDATE  TO PUBLIC
+--     USING / WITH CHECK
+--       ((owner_id = ( SELECT auth.uid() AS uid))
+--        OR (id IN ( SELECT nonprofit_admins.nonprofit_id
+--                    FROM nonprofit_admins
+--                    WHERE (nonprofit_admins.user_id = ( SELECT auth.uid() AS uid)))))
+--
+-- The nonprofit_admins subquery filters on user_id and nothing else. The column
+-- that says whether that admin still has access is not consulted.
+--
+-- public.nonprofit_admins.status is real, and it was introspected rather than
+-- assumed, because inventing a column here would be the worst possible failure:
+--   * text, NOT NULL, DEFAULT 'active'
+--   * CHECK (status = ANY (ARRAY['active', 'pending', 'revoked']))
+-- So "revoked" is not a hypothetical value. It is one of exactly three the
+-- schema permits, and the product has a name for it.
+--
+-- The reachable outcome: revoking an admin by setting their nonprofit_admins
+-- row to 'revoked' removes them from every server-side surface, because every
+-- Edge read of that table already filters on status='active'
+-- (nonprofit-api/workspaceMemberships.ts:59, nonprofit-api/index.ts:775, :1068,
+-- :1605, :2921, :3542, _shared/createAccountEinAffiliation.ts:225). It does not
+-- remove their ability to UPDATE the organization row directly through
+-- PostgREST, because this policy is the one place that does not ask. Revocation
+-- therefore looks complete in the product and is not complete in the database.
+--
+-- This is the gap 20260731185500 found and deliberately did not fix. Its header
+-- says so in as many words: "the same UPDATE policy filters nonprofit_admins by
+-- user_id only, with no status test. A row whose status is 'revoked', 'pending'
+-- or anything else still grants full UPDATE over the organization." It was
+-- carried forward again by 20260803033000. This file is the pick-up.
+--
+-- ---------------------------------------------------------------------------
+-- THE FIX BITES: NO SIBLING POLICY GRANTS THE SAME THING
+--
+-- Permissive policies are OR-combined, so a predicate fix is worthless if
+-- another policy independently reaches the same caller. All four UPDATE-capable
+-- policies on public.nonprofits were introspected for exactly this reason:
+--
+--   "Nonprofit owners and admins can update their org"  UPDATE   <- fixed here
+--   "Owners can update their own intake data"           UPDATE
+--       (owner_id = auth.uid() OR pending_owner_id = auth.uid())
+--   "Owners can manage their own nonprofit"             ALL
+--       (owner_id = auth.uid())        <- dropped by 20260803033000
+--   "Admins have full control"                          ALL
+--       is_admin()                     <- PLATFORM admin, not org admin
+--
+-- The two owner policies key on owner_id and pending_owner_id, so they do not
+-- reach an org admin at all. "Admins have full control" is is_admin(), which is
+-- the platform staff check, not membership in nonprofit_admins. So for a
+-- revoked org admin who is neither the owner nor platform staff, the policy
+-- fixed here is the only grant of UPDATE, and adding the status test genuinely
+-- closes it. This holds whether or not 20260803033000 has been applied, since
+-- the FOR ALL policy it drops is owner-only either way.
+--
+-- ---------------------------------------------------------------------------
+-- WHY THIS IS SAFE, AND WHAT WAS CHECKED
+--
+-- Could this lock out a legitimate flow? This is the direction that matters
+-- here, because the change removes access rather than adding it, and a wrong
+-- answer locks a real customer out of editing their own organization. Four
+-- independent checks, all against the live system or the actual writers:
+--
+--   1. No live row is affected. select status, role, count(*) from
+--      nonprofit_admins returns exactly two groups: status='active' role='admin'
+--      (3 rows) and status='active' role='owner' (1 row). Four rows, zero
+--      non-active. Nobody loses access on the day this is applied.
+--   2. Nothing in the codebase creates a non-active row. Every write to
+--      nonprofit_admins anywhere in the repo sets status='active' explicitly:
+--      nonprofit-api/index.ts:471 inline, and index.ts:534 and :907 through
+--      buildJoinNonprofitAdminRecord, whose literal is at
+--      nonprofit-api/joinAccess.ts:96. The column default is 'active' as well,
+--      so even a write that omits status produces an active row. The
+--      status:'pending' literals nearby in nonprofit-api belong to
+--      nonprofit_join_requests and protocol_requests, different tables.
+--   3. There is no pending-admin flow that would need to edit the org before
+--      approval. A user awaiting approval is represented in
+--      nonprofit_join_requests with status 'pending', not by a pending
+--      nonprofit_admins row. The claim and join paths write the
+--      nonprofit_admins row only at the point of approval, already active.
+--   4. The rest of the system already treats 'active' as the bar. Seven
+--      server-side reads listed above filter on it. This migration makes the
+--      UPDATE policy agree with them rather than introducing a new rule.
+--
+-- Who is unaffected, one role at a time:
+--   * Organization owners: unaffected. The owner_id branch is untouched, and
+--     they are additionally covered by "Owners can update their own intake
+--     data" and, after 20260803033000, "Owners can update their own nonprofit".
+--   * Active org admins (all four live rows): unaffected. They satisfy the new
+--     predicate exactly as they satisfied the old one.
+--   * Platform admins: unaffected. They reach the row through "Admins have full
+--     control", which this file does not touch.
+--   * anon: unaffected in the sense that nothing changes for it. The predicate
+--     was already false for a null auth.uid(), and 20260803033000 removes the
+--     UPDATE grant as well.
+--   * service_role: unaffected. It holds its grants independently and
+--     rolbypassrls is true for it on this database (introspected), so every Edge
+--     function and cron job keeps working.
+--
+-- The policy is recreated TO authenticated rather than TO PUBLIC, matching the
+-- replacement policy 20260803033000 creates on the same table. anon's result is
+-- unchanged, because the predicate is false for a null uid either way.
+--
+-- Named cost, so it is not a surprise later: if a future flow does introduce a
+-- 'pending' nonprofit_admins row and expects that person to edit the
+-- organization, this policy will deny it with 42501 and the correct fix is to
+-- decide deliberately whether 'pending' should confer write access, not to drop
+-- the status test again.
+--
+-- ---------------------------------------------------------------------------
+-- COMPOSITION WITH THE FIVE TRIGGERS ON public.nonprofits
+--
+-- Introspected live, all enabled:
+--   tr_enforce_nonprofit_owner_column  BEFORE INSERT OR UPDATE OR DELETE, ROW
+--   prevent_mass_delete_nonprofits     AFTER DELETE, STATEMENT
+--   tr_audit_nonprofits                AFTER INSERT OR DELETE OR UPDATE, ROW
+--   tr_public_map_items_nonprofits     AFTER INSERT OR UPDATE OF <cols>, ROW
+--   plus the stats triggers noted in 20260731185500
+--
+-- This migration performs NO DML and creates no trigger or function. It drops
+-- and recreates one policy. Policies are evaluated before a row is ever
+-- presented to a trigger, so there is no ordering question to resolve and
+-- nothing for the five to compete with: a caller the policy now rejects fails
+-- at row-security-check time, the BEFORE trigger never runs, and no AFTER
+-- trigger fires, so no audit row is written for an update that never happened.
+--
+-- prevent_mass_delete_nonprofits and tr_audit_nonprofits are the two documented
+-- in .claude/rules/supabase.md as blocking legitimate writes. Both fire on
+-- DELETE (tr_audit_nonprofits also on UPDATE). This file changes no DELETE
+-- surface and can only reduce the number of UPDATE statements that reach
+-- tr_audit_nonprofits, so it leaves both strictly better off. The disable and
+-- re-enable workaround in that rule is deliberately NOT used: it exists for
+-- migrations performing DML on public.nonprofits, this one performs none, and
+-- disabling a trigger it does not need would only open a window.
+--
+-- ---------------------------------------------------------------------------
+-- VERIFIED ON THE LIVE DATABASE, 2026-08-03, BEFORE WRITING
+--   1. pg_policy with pg_get_expr on polqual AND polwithcheck for all six
+--      policies on public.nonprofits. The two expressions on the policy fixed
+--      here are identical and neither tests status.
+--   2. pg_attribute and pg_constraint on public.nonprofit_admins: status is text
+--      NOT NULL, default 'active', CHECK IN ('active','pending','revoked').
+--   3. Live rows: 4, all status='active' (3 admin, 1 owner).
+--   4. pg_trigger on public.nonprofits: the five triggers above.
+--   5. pg_roles: service_role and postgres have rolbypassrls = true;
+--      authenticated and anon do not.
+--   6. SEC-01 detector SQL run verbatim against prod: this policy is cmd=UPDATE,
+--      so it is not one of the six SEC-01 findings and this file does not move
+--      that count.
+-- ---------------------------------------------------------------------------
+
+begin;
+
+drop policy if exists "Nonprofit owners and admins can update their org" on public.nonprofits;
+
+create policy "Nonprofit owners and admins can update their org"
+  on public.nonprofits for update to authenticated
+  using (
+    owner_id = (select auth.uid())
+    or id in (
+      select nonprofit_admins.nonprofit_id
+      from nonprofit_admins
+      where nonprofit_admins.user_id = (select auth.uid())
+        and nonprofit_admins.status = 'active'
+    )
+  )
+  with check (
+    owner_id = (select auth.uid())
+    or id in (
+      select nonprofit_admins.nonprofit_id
+      from nonprofit_admins
+      where nonprofit_admins.user_id = (select auth.uid())
+        and nonprofit_admins.status = 'active'
+    )
+  );
+
+commit;
+
+-- NOT changed here, on purpose:
+--
+--  * nonprofit_admins.role is still not consulted. A row with role 'member' and
+--    status 'active' confers the same org UPDATE as 'owner'. That is a
+--    separate, narrower question about what an org "member" should be able to
+--    edit, and answering it means a product decision about the role ladder, not
+--    a status test. Recorded rather than silently widened or narrowed.
+--  * "Admins have full control" on public.nonprofits is still FOR ALL to
+--    authenticated using is_admin(), which is one of the two SEC-01 findings
+--    that survive 20260803033000 and 20260803044000. Untouched here.
+--  * is_admin() returns NULL rather than false for a caller with no profiles
+--    row. Pre-existing defense-in-depth debt, unchanged by this file.
+--  * The same missing-status-test shape exists on nonprofit_board's write
+--    predicate, which keys on nonprofit_team membership without a status test.
+--    Named in 20260803044000 and left for a follow-up.
+--
+-- Expected posture movement (npm run security:posture): NONE. This policy is
+-- FOR UPDATE, so it was never a SEC-01 finding, and this file changes no grant,
+-- so SEC-06 is unmoved. The improvement it makes is real and is simply not one
+-- the three live detectors measure. Do not read a flat posture number as this
+-- migration having done nothing.
+--
+-- Apply order: AFTER 20260803033000, which is what the filename timestamp
+-- encodes. Both touch policies on public.nonprofits, but different ones
+-- (20260803033000 drops "Owners can manage their own nonprofit" and creates
+-- "Owners can update their own nonprofit"; this file replaces "Nonprofit owners
+-- and admins can update their org"), so there is no conflict in either order.
+-- The recommended order is simply timestamp order. It is independent of
+-- 20260803044000, which touches six other tables.
+--
+-- Post-apply verification (run all six):
+--   1. An ACTIVE org admin (a nonprofit_admins row with status='active', not the
+--      owner) can still edit the organization: change the description from the
+--      workspace and confirm it saves. This is the flow that would break if the
+--      predicate is wrong, so check it first.
+--   2. The organization OWNER can still edit the organization.
+--   3. A platform admin can still edit any organization.
+--   4. Flip one non-owner admin's nonprofit_admins.status to 'revoked' in a
+--      transaction, confirm that user's UPDATE of public.nonprofits now fails
+--      with 42501, then roll back. There are only four live rows, so this is
+--      checkable by hand.
+--   5. Confirm reads did not change: that same revoked user still sees the
+--      organization, because "Anyone can view nonprofits" is USING (true) and is
+--      untouched.
+--   6. Re-introspect the policy and confirm the status test is present on BOTH
+--      expressions, not just USING. A WITH CHECK that lost the test would let a
+--      revoked admin write rows it cannot read:
+--        select polname,
+--               pg_get_expr(polqual, polrelid)      as using_expr,
+--               pg_get_expr(polwithcheck, polrelid) as check_expr
+--        from pg_policy
+--        where polrelid = 'public.nonprofits'::regclass
+--          and polname = 'Nonprofit owners and admins can update their org';

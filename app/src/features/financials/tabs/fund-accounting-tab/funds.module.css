@@ -1,0 +1,79 @@
+/* The fund ledger's table: a six-column grid at laptop width and above, and
+   below lg (1024, DR-009) a two-row card per fund so nothing crushes. The
+   column heads are for the wide layout only; a narrow row labels its own
+   figures. Colours are contract tokens; the restriction hue on the row's
+   edge comes from the fund type at the call site. */
+
+.head,
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) 1fr 0.8fr 0.8fr 0.9fr auto;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.head {
+  padding: 0 0.5rem 0.35rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ml-color-text-muted);
+}
+
+.row {
+  padding: 1rem 1.1rem;
+  border-radius: 12px;
+  background: var(--ml-color-surface-muted);
+  border-left: 4px solid var(--fund-hue, var(--ml-color-border-strong));
+}
+
+.cell {
+  min-width: 0;
+}
+.cellLabel {
+  display: none;
+}
+.right {
+  text-align: right;
+}
+
+@media (max-width: 1023px) {
+  .head {
+    display: none;
+  }
+  .row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 0.6rem;
+  }
+  .row .fund {
+    grid-column: 1 / -1;
+  }
+  .row .links {
+    grid-column: 1 / -1;
+  }
+  .cellLabel {
+    display: block;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ml-color-text-muted);
+  }
+  .right {
+    text-align: left;
+  }
+}
+
+/* Restriction class tiles. */
+.classGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.75rem;
+}
+.classTile {
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  background: var(--ml-color-surface-muted);
+  border-left: 3px solid var(--fund-hue, var(--ml-color-border-strong));
+}

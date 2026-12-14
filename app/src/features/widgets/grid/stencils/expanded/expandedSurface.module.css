@@ -1,0 +1,328 @@
+/*
+ * The in-place expanded surface: the dim veil over the grid, the three widths, the card
+ * chrome, the lens bar and the action buttons. Morning light tokens (--wg-accent,
+ * --wg-accent-ink, --wg-accent-soft) come from the page's v8 scope. Every bubble sizes
+ * from its content (min-height and padding, never a clipped fixed height).
+ */
+.layer {
+  position: relative;
+  height: 0;
+  z-index: 30;
+}
+.gridDimVeil {
+  position: absolute;
+  top: -10px;
+  left: -24px;
+  right: -24px;
+  height: 100vh;
+  background: rgba(247, 248, 249, 0.58);
+  backdrop-filter: blur(2.5px);
+  -webkit-backdrop-filter: blur(2.5px);
+  animation: surfaceFade 180ms ease-out both;
+}
+.shape {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  min-width: 0;
+  animation: surfaceRise 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.shapeCompact {
+  max-width: 860px;
+}
+.shapeLedger {
+  max-width: 980px;
+}
+.shapeWide {
+  max-width: 1060px;
+}
+.embedded {
+  position: relative;
+  min-width: 0;
+}
+.card {
+  background: var(--wg-card, #ffffff);
+  border-radius: 20px;
+  border: 1.5px solid var(--wg-line-2);
+  box-shadow:
+    0 26px 64px rgba(15, 23, 42, 0.13),
+    0 4px 16px rgba(15, 23, 42, 0.05),
+    0 0 0 3px var(--wg-accent-soft);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  outline: none;
+}
+.embedded .card {
+  box-shadow: none;
+  border-radius: 14px;
+}
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 18px;
+  border-bottom: 1px solid var(--wg-line);
+  min-width: 0;
+}
+.titleCluster {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.iconTile {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--wg-accent-soft);
+  color: var(--wg-accent-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.title {
+  margin: 0;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--wg-ink);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  padding-bottom: 2px;
+}
+.headline {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  padding-left: 8px;
+  border-left: 1px solid var(--wg-line);
+  white-space: nowrap;
+}
+.headlineValue {
+  font-family: var(--wg-display);
+  font-size: 18.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--wg-ink);
+  font-variant-numeric: tabular-nums;
+}
+.headlineDelta,
+.statusPill {
+  font-size: 11.5px;
+  font-weight: 650;
+  color: var(--wg-accent-ink);
+  white-space: nowrap;
+}
+.statusPill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 3px 9px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background: var(--wg-accent-soft);
+  font-size: 11px;
+}
+.headerControls {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+.lensBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 9px 18px;
+  background: rgba(24, 24, 27, 0.02);
+  border-bottom: 1px solid var(--wg-line);
+}
+.chipRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 4px 10px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  border: 1px solid var(--wg-line-2);
+  background: var(--wg-card, #ffffff);
+  color: var(--wg-muted);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+.chipActive {
+  border-color: var(--wg-accent-ink);
+  background: var(--wg-accent-soft);
+  color: var(--wg-accent-ink);
+  font-weight: 700;
+}
+.btnPrimary,
+.btnOutline,
+.btnQuiet,
+.closeBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 5px 12px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.btnPrimary {
+  border: 1px solid var(--wg-accent-ink);
+  background: var(--wg-accent-ink);
+  color: var(--wg-on-btn, #ffffff);
+}
+.btnOutline {
+  border: 1px solid var(--wg-accent);
+  background: var(--wg-accent-soft);
+  color: var(--wg-accent-ink);
+}
+.btnQuiet {
+  border: 1px solid var(--wg-line-2);
+  background: var(--wg-card, #ffffff);
+  color: var(--wg-ink);
+}
+.closeBtn {
+  width: 30px;
+  padding: 0;
+  border: 1px solid var(--wg-line);
+  background: var(--wg-card, #ffffff);
+  color: var(--wg-muted);
+}
+.btnPrimary:disabled,
+.btnOutline:disabled,
+.btnQuiet:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.donePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 27px;
+  padding: 4px 10px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background: var(--wg-ok-soft);
+  color: var(--wg-ok);
+  font-size: 11px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.actionWrap,
+.confirmRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.confirmRow {
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+/* The approval question wraps to its own height: the amount and recipient are never cut. */
+.confirmPrompt {
+  flex: 1 1 180px;
+  min-width: 0;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--wg-ink);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.readOnlyNote {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 10px 18px 0;
+  padding: 7px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--wg-line);
+  background: var(--wg-accent-soft);
+  color: var(--wg-ink);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.actionError {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--wg-warn);
+  white-space: nowrap;
+}
+.stateLine {
+  padding: 28px 18px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--wg-muted);
+  text-align: center;
+}
+.stateError {
+  color: var(--wg-warn);
+}
+.loadingBar {
+  height: 12px;
+  margin: 18px;
+  border-radius: 6px;
+  background: var(--wg-well);
+}
+
+@keyframes surfaceFade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes surfaceRise {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gridDimVeil,
+  .shape,
+  .chip {
+    animation-duration: 0ms !important;
+    transition-duration: 0ms !important;
+  }
+}
+:global([data-motion='settled']) .gridDimVeil,
+:global([data-motion='settled']) .shape,
+:global([data-motion='settled']) .chip {
+  animation-duration: 0ms !important;
+  transition-duration: 0ms !important;
+}

@@ -1,0 +1,201 @@
+.labelText {
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ml-color-text-muted) 88%, var(--ml-color-text-primary));
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.control {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.62rem 0.78rem;
+  font-size: 0.84rem;
+  font-weight: 500;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  font-family: inherit;
+  background: rgba(255, 255, 255, 0.52);
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  color: var(--ml-color-text-primary);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 1px 2px rgba(15, 23, 42, 0.04);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease;
+}
+
+.control:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--ml-color-border-strong) 65%, transparent);
+  background: rgba(255, 255, 255, 0.68);
+}
+
+.control::placeholder {
+  color: color-mix(in srgb, var(--ml-color-text-muted) 75%, transparent);
+}
+
+.control:focus-visible {
+  outline: none;
+  border-color: color-mix(in srgb, var(--ml-color-accent-gold) 42%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    0 0 0 3px color-mix(in srgb, var(--ml-color-accent-gold) 18%, transparent);
+}
+
+.control:disabled {
+  opacity: 0.72;
+  cursor: wait;
+}
+
+textarea.control {
+  min-height: 0;
+  resize: vertical;
+}
+
+/* Currency wrapper: $ prefix sits inside the control. */
+.currencyWrapper {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+}
+
+.currencyPrefix {
+  position: absolute;
+  left: 0.78rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-weight: 700;
+  color: color-mix(in srgb, var(--ml-color-text-muted) 75%, var(--ml-color-text-primary));
+  font-size: 0.84rem;
+  pointer-events: none;
+}
+
+.currencyControl {
+  padding-left: 1.4rem;
+}
+
+/* Address autocomplete dropdown */
+.addressWrapper {
+  position: relative;
+}
+
+.addressSuggestionList {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  margin: 0;
+  padding: 0.25rem 0;
+  list-style: none;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.addressSuggestionItem {
+  padding: 0.55rem 0.78rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #0f172a;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.addressSuggestionItem:hover,
+.addressSuggestionItem[data-active='true'] {
+  background: rgba(212, 175, 55, 0.18);
+}
+
+.addressHint {
+  margin-top: 0.25rem;
+  font-size: 0.66rem;
+  color: color-mix(in srgb, var(--ml-color-text-muted) 80%, var(--ml-color-text-primary));
+}
+
+/* High-contrast controls when intake uses paper shell (see PhilDomainIntakeCard data-phil-intake-paper). */
+:global([data-phil-intake-paper='true']) .labelText {
+  color: #475569;
+}
+
+:global([data-phil-intake-paper='true']) .control {
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+:global([data-phil-intake-paper='true']) .control:hover:not(:disabled) {
+  border-color: rgba(15, 23, 42, 0.22);
+  background: #fafafa;
+}
+
+:global([data-phil-intake-paper='true']) .control::placeholder {
+  color: #94a3b8;
+}
+
+:global([data-phil-intake-paper='true']) .control:focus-visible {
+  border-color: color-mix(in srgb, var(--ml-color-accent-gold) 55%, #0f172a);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 0 0 3px color-mix(in srgb, var(--ml-color-accent-gold) 22%, transparent);
+}
+
+:root[data-theme='dark'] .control {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(15, 23, 42, 0.42);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+:root[data-theme='dark'] .control:hover:not(:disabled) {
+  background: rgba(15, 23, 42, 0.55);
+}
+
+:root[data-theme='dark'] .control:focus-visible {
+  border-color: color-mix(in srgb, var(--ml-color-accent-gold) 45%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ml-color-accent-gold) 15%, transparent);
+}
+
+/* Paper intake beats global dark control skin (higher specificity than rules above). */
+:root[data-theme='dark'] :global([data-phil-intake-paper='true']) .labelText {
+  color: #475569;
+}
+
+:root[data-theme='dark'] :global([data-phil-intake-paper='true']) .control {
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+:root[data-theme='dark'] :global([data-phil-intake-paper='true']) .control:hover:not(:disabled) {
+  border-color: rgba(15, 23, 42, 0.22);
+  background: #fafafa;
+}
+
+:root[data-theme='dark'] :global([data-phil-intake-paper='true']) .control::placeholder {
+  color: #94a3b8;
+}
+
+:root[data-theme='dark'] :global([data-phil-intake-paper='true']) .control:focus-visible {
+  border-color: color-mix(in srgb, var(--ml-color-accent-gold) 55%, #0f172a);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 0 0 3px color-mix(in srgb, var(--ml-color-accent-gold) 22%, transparent);
+}

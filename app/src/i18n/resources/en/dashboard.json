@@ -1,0 +1,60 @@
+{
+  "nav": {
+    "home": "Home",
+    "grants": "Grants",
+    "donors": "Donors",
+    "discovery-map": "Giving Map",
+    "programs": "Programs",
+    "financials": "Finances",
+    "events": "Events",
+    "campaigns": "Campaigns",
+    "impact": "Impact",
+    "team": "Team",
+    "team-chat": "Team Chat",
+    "volunteers": "Volunteers",
+    "verification": "Compliance",
+    "platform-admin": "Admin HQ"
+  },
+  "rail": {
+    "ariaLabel": "Workspace navigation",
+    "workspace": "Workspace",
+    "workspaceLogo": "Workspace logo",
+    "memory": "Memory",
+    "files": "Files",
+    "chat": "Chat",
+    "chatWithPhil": "Chat with Phil",
+    "memoryAndFiles": "Memory and files",
+    "openMenu": "Open workspace navigation",
+    "closeMenu": "Close workspace navigation"
+  },
+  "menu": {
+    "settings": "Settings",
+    "myProfile": "My profile",
+    "billing": "Billing and subscription",
+    "help": "Help and support",
+    "accountMenu": "Account menu",
+    "accountMenuFor": "Account menu for {{name}}",
+    "verifiedNonprofit": "Verified nonprofit",
+    "userFallback": "User"
+  },
+  "switcher": {
+    "heading": "Workspaces",
+    "yourOrganization": "Your organization",
+    "currentWorkspace": "Current workspace"
+  },
+  "scene": {
+    "timeOfDay": "Time of day",
+    "morning": "Morning",
+    "evening": "Evening"
+  },
+  "logout": {
+    "unsavedTitle": "You have unsaved changes",
+    "confirmTitle": "Log out of Mind Light?",
+    "unsavedBody": "If you log out now, you will lose your progress. Please save your work first if you want to keep these changes.",
+    "confirmBody": "You can always log back in to access your dashboard.",
+    "unsavedWork": "Unsaved Work",
+    "moreChanges": "+ {{count}} more changes",
+    "cancel": "Cancel",
+    "logOutAnyhow": "Log Out Anyhow"
+  }
+}

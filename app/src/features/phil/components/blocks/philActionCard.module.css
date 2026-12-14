@@ -1,0 +1,299 @@
+/* Phil's action card, drawn as the editable draft card (Main artboard, beat 3,
+ * 2026-11-13): a gold-ink eyebrow that names the draft, a lock line that says
+ * nothing happens until a person approves, a Fraunces title, one line of
+ * detail, the draft's fields and message preview where it has them, then the
+ * decision. The card sits one step up the elevation ladder with a gold hairline
+ * so it reads lighter than whatever holds it, a page or a block (UI-TOK-06); an
+ * approved card turns to the success hue and shows its receipt. Every colour is
+ * a theme token, so both scenes get their own ink (DR-001). */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1rem 1.125rem;
+  border-radius: 18px;
+  border: 1px solid
+    color-mix(in srgb, var(--phil-block-accent, var(--ml-color-accent-gold)) 26%, transparent);
+  background: var(--ml-elev-3, var(--ml-color-surface-card));
+  box-shadow: var(--ml-shadow-soft);
+}
+
+.card[data-state='approved'] {
+  border-color: color-mix(in srgb, var(--ml-color-success) 45%, transparent);
+  background: color-mix(in srgb, var(--ml-color-success) 8%, var(--ml-color-surface-card));
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.625rem;
+  min-width: 0;
+}
+
+/* The icon tile (the bubble thread mockup, 2026-11-16): a draft drawn on a
+ * gold-tinted tile, so the card reads as something Phil wrote for you. */
+.top::before {
+  content: '';
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background-color: var(
+    --phil-block-accent-soft,
+    color-mix(in srgb, var(--ml-color-accent-gold) 12%, transparent)
+  );
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238b6c2f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22h6a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v10'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3Cpath d='M10.4 12.6a2 2 0 1 1 3 3L8 21l-4 1 1-4Z'/%3E%3C/svg%3E");
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+:global([data-ml-scene='evening']) .top::before,
+:global([data-isl-scene='evening']) .top::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23e8d48b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22h6a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v10'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3Cpath d='M10.4 12.6a2 2 0 1 1 3 3L8 21l-4 1 1-4Z'/%3E%3C/svg%3E");
+}
+
+.eyebrow {
+  margin: 0 auto 0 0;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--phil-block-accent, var(--ml-color-accent-gold));
+}
+
+.card[data-state='approved'] .eyebrow {
+  color: color-mix(in srgb, var(--ml-color-success) 70%, var(--ml-color-text-primary));
+}
+
+.lock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--ml-color-text-muted);
+}
+
+.lock svg {
+  flex-shrink: 0;
+}
+
+/* While the card waits on a yes, the lock line is the "needs your OK" badge:
+ * amber, so the one thing waiting on the person stands out from the thread.
+ * Both scene pairs are held to 4.5:1 by philReplyBubble.contrast.test.ts. */
+.card[data-state='staged'] .lock {
+  --phil-ok-fill: #fef3c7;
+  --phil-ok-ink: #92400e;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--phil-ok-fill);
+  color: var(--phil-ok-ink);
+  font-weight: 700;
+}
+
+:global([data-ml-scene='evening']) .card[data-state='staged'] .lock,
+:global([data-isl-scene='evening']) .card[data-state='staged'] .lock {
+  --phil-ok-fill: #3d2e10;
+  --phil-ok-ink: #f5d58a;
+}
+
+/* One dark primary decision, as in the thread mockup: Approve paints on ink,
+ * the secondary actions stay clear glass. */
+.controls {
+  --ml-glass-button-gold-bg: #18181b;
+  --ml-glass-button-gold-bg-hover: #27272a;
+  --ml-glass-button-gold-ink: #fafafa;
+  --ml-glass-button-gold-border: #18181b;
+}
+
+:global([data-ml-scene='evening']) .controls,
+:global([data-isl-scene='evening']) .controls {
+  --ml-glass-button-gold-bg: #f4f4f5;
+  --ml-glass-button-gold-bg-hover: #e4e4e7;
+  --ml-glass-button-gold-ink: #09090b;
+  --ml-glass-button-gold-border: #f4f4f5;
+}
+
+.title {
+  margin: 0.5rem 0 0;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  color: var(--ml-color-text-primary);
+  overflow-wrap: anywhere;
+}
+
+.detail {
+  margin: 0.25rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--ml-color-text-muted);
+}
+
+/* Filled-in fields (To, Sends, Signed): a label over a pill, three to a row. */
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.625rem;
+  margin: 0.875rem 0 0;
+}
+
+.field {
+  min-width: 0;
+  margin: 0;
+}
+
+.label {
+  display: block;
+  margin: 0 0 0.3125rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ml-color-text-muted);
+}
+
+.pill {
+  display: flex;
+  align-items: center;
+  min-height: 2.125rem;
+  margin: 0;
+  padding: 0.375rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid
+    color-mix(in srgb, var(--phil-block-accent, var(--ml-color-accent-gold)) 24%, transparent);
+  background: var(--ml-color-surface-elevated);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ml-color-text-primary);
+  overflow-wrap: anywhere;
+}
+
+/* The message the draft sends, one recipient at a time. */
+.preview {
+  margin: 0.875rem 0 0;
+}
+
+.previewHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0 0 0.375rem;
+}
+
+.previewHead .label {
+  margin: 0;
+}
+
+.pager {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.75rem;
+  color: var(--ml-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.pageButton {
+  display: inline-grid;
+  place-items: center;
+  width: 1.375rem;
+  height: 1.375rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(
+    in srgb,
+    var(--phil-block-accent, var(--ml-color-accent-gold)) 10%,
+    transparent
+  );
+  color: var(--ml-color-text-primary);
+  cursor: pointer;
+}
+
+.pageButton:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.pageButton:focus-visible {
+  outline: 2px solid var(--phil-block-accent, var(--ml-color-accent-gold));
+  outline-offset: 2px;
+}
+
+.message {
+  margin: 0;
+  padding: 0.6875rem 0.875rem;
+  border-radius: 12px;
+  border: 1px solid
+    color-mix(in srgb, var(--phil-block-accent, var(--ml-color-accent-gold)) 20%, transparent);
+  background: var(--ml-color-surface-elevated);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--ml-color-text-primary);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.body {
+  min-width: 0;
+  margin-top: 0.75rem;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem;
+  margin-top: 0.875rem;
+}
+
+/* A quiet note and Reject sit at the far end, away from Approve. */
+.end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem;
+  margin-left: auto;
+}
+
+.aside {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--ml-color-text-muted);
+}
+
+.receipt,
+.outcome {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.875rem 0 0;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--ml-color-text-primary);
+}
+
+.receipt svg {
+  color: color-mix(in srgb, var(--ml-color-success) 70%, var(--ml-color-text-primary));
+  flex-shrink: 0;
+}
+
+.outcome {
+  font-weight: 600;
+  color: var(--ml-color-danger-ink, var(--ml-color-text-primary));
+}
+
+/* A rejected staged card: it writes nothing and says so in one quiet line. */
+.rejected {
+  margin: 0;
+  padding: 0.6rem 1rem;
+  border-radius: 16px;
+  border: 1px dashed var(--ml-color-border-subtle);
+  font-size: 0.8rem;
+  color: var(--ml-color-text-muted);
+}

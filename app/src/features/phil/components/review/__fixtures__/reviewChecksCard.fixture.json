@@ -1,0 +1,56 @@
+{
+  "id": "review-checks-hartwell-budget",
+  "kind": "review_checks",
+  "title": "Hartwell budget check",
+  "data": {
+    "subject": "Maria Chen's version, against Hartwell's 2027 guidelines",
+    "author": {
+      "name": "Maria Chen",
+      "editedAt": "2026-12-09T18:20:00.000Z"
+    },
+    "checks": [
+      {
+        "id": "line_items_sum",
+        "label": "Line items add up to the request",
+        "status": "pass",
+        "reason": "$45,000 across 6 lines"
+      },
+      {
+        "id": "under_funder_cap",
+        "label": "Request is under the funder cap",
+        "status": "pass",
+        "reason": "Hartwell's cap is $50,000"
+      },
+      {
+        "id": "indirect_rate",
+        "label": "Indirect rate is over Hartwell's limit",
+        "status": "flag",
+        "reason": "**18%** used. Hartwell allows **15%**. That is $1,350 too much."
+      },
+      {
+        "id": "audit_attached",
+        "label": "Audit attached and current",
+        "status": "pass",
+        "reason": "2025 audited financials, uploaded today"
+      },
+      {
+        "id": "board_approval",
+        "label": "Board approval not on file",
+        "status": "flag",
+        "reason": "Your policy needs a board vote for requests over $40,000."
+      }
+    ],
+    "needsPerson": [
+      {
+        "label": "Board approval",
+        "reason": "Phil can't give board approval. I can draft the email to the board for you to send."
+      }
+    ],
+    "fix": {
+      "title": "Fix the indirect rate",
+      "summary": "Moves $1,350 into program staff, so the total stays $45,000.",
+      "before": "Indirect $8,100 (18%), Program staff $21,000",
+      "after": "Indirect $6,750 (15%), Program staff $22,350"
+    }
+  }
+}

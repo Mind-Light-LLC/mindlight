@@ -1,0 +1,466 @@
+{
+  "id": "spring-gala",
+  "org": {
+    "name": "Lumen Arts Alliance",
+    "city": "San Jose, CA",
+    "category": "Arts and culture"
+  },
+  "workspace": {
+    "name": "Spring Gala",
+    "subtitle": "Guests, sponsors, auction items, and what the night should raise.",
+    "intro": "April 18, 2027 at the San Jose Museum of Art. $102,000 of $150,000 raised so far.",
+    "iconId": "events",
+    "colorId": "events",
+    "phil_placeholder": "Ask about guests, sponsors, or the auction"
+  },
+  "lists": [
+    {
+      "key": "guests",
+      "label": "Guests",
+      "importedFrom": null,
+      "rowCount": 212,
+      "fields": [
+        {
+          "key": "guest_name",
+          "label": "Guest name",
+          "kind": "text",
+          "sensitivity": "staff",
+          "lockLabel": null
+        },
+        {
+          "key": "table_number",
+          "label": "Table",
+          "kind": "number",
+          "sensitivity": "everyone",
+          "lockLabel": null
+        }
+      ]
+    },
+    {
+      "key": "run_of_show",
+      "label": "Run of show",
+      "importedFrom": "Gala run of show.xlsx",
+      "rowCount": 5,
+      "fields": [
+        {
+          "key": "segment",
+          "label": "Segment",
+          "kind": "text",
+          "sensitivity": "everyone",
+          "lockLabel": null
+        },
+        {
+          "key": "starts_at",
+          "label": "Starts",
+          "kind": "text",
+          "sensitivity": "everyone",
+          "lockLabel": null
+        },
+        {
+          "key": "ends_at",
+          "label": "Ends",
+          "kind": "text",
+          "sensitivity": "everyone",
+          "lockLabel": null
+        }
+      ]
+    },
+    {
+      "key": "auction_items",
+      "label": "Auction items",
+      "importedFrom": "Auction items 2027.xlsx",
+      "rowCount": 34,
+      "fields": [
+        {
+          "key": "item_name",
+          "label": "Item",
+          "kind": "text",
+          "sensitivity": "everyone",
+          "lockLabel": null
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "kind": "enum",
+          "options": ["Needs value", "Valued", "Assigned"],
+          "sensitivity": "everyone",
+          "lockLabel": null
+        },
+        {
+          "key": "value_cents",
+          "label": "Value",
+          "kind": "money_cents",
+          "sensitivity": "everyone",
+          "lockLabel": null
+        },
+        {
+          "key": "auction_slot",
+          "label": "Auction slot",
+          "kind": "enum",
+          "options": ["Live auction"],
+          "sensitivity": "everyone",
+          "lockLabel": null
+        }
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "key": "raise-goal",
+      "title": "Raise goal",
+      "grid": {
+        "cols": 2,
+        "rows": 2
+      },
+      "face": "rings",
+      "source": {
+        "kind": "existing",
+        "dataset": "donations_ledger",
+        "listKey": null,
+        "label": "From Donors, gala pledges, 47 gifts and pledges."
+      },
+      "headline": "$102,000",
+      "rows": [
+        {
+          "kind": "sub",
+          "text": "raised of the $150,000 goal, 68%"
+        },
+        {
+          "kind": "pill",
+          "text": "Ahead of pace",
+          "tone": "ok"
+        },
+        {
+          "kind": "ring",
+          "label": "Sponsorships",
+          "raised": 64000,
+          "target": 90000,
+          "pct": 71,
+          "display": "$64,000",
+          "of": "$90,000"
+        },
+        {
+          "kind": "ring",
+          "label": "Tickets",
+          "raised": 26000,
+          "target": 37500,
+          "pct": 69,
+          "display": "$26,000",
+          "of": "$37,500"
+        },
+        {
+          "kind": "ring",
+          "label": "Paddle raise pledges",
+          "raised": 12000,
+          "target": 22500,
+          "pct": 53,
+          "display": "$12,000",
+          "of": "$22,500"
+        },
+        {
+          "kind": "pace",
+          "label": "Time to the gala used",
+          "pct": 47,
+          "display": "47%",
+          "tail": ", 137 days left",
+          "daysLeft": 137
+        },
+        {
+          "kind": "note",
+          "text": "Totals only for everyone else."
+        }
+      ],
+      "lockPill": "Pledger names: Maya and Tomas",
+      "actions": [],
+      "footnote": "Sponsorships count once invoiced.",
+      "outcome": "card"
+    },
+    {
+      "key": "seats-sold",
+      "title": "Seats sold",
+      "grid": {
+        "cols": 1,
+        "rows": 1
+      },
+      "face": "meters",
+      "source": {
+        "kind": "list",
+        "dataset": null,
+        "listKey": "guests",
+        "label": "From your Guests list, 212 rows"
+      },
+      "headline": null,
+      "rows": [
+        {
+          "kind": "meter",
+          "label": "Seats",
+          "value": 212,
+          "max": 300,
+          "boardPct": 70.7
+        },
+        {
+          "kind": "meter",
+          "label": "Tables with guests",
+          "value": 26,
+          "max": 30,
+          "boardPct": 86.7
+        }
+      ],
+      "lockPill": null,
+      "actions": [],
+      "footnote": null,
+      "outcome": "card"
+    },
+    {
+      "key": "sponsor-pledges",
+      "title": "Sponsor pledges",
+      "grid": {
+        "cols": 1,
+        "rows": 2
+      },
+      "face": "funnel",
+      "source": {
+        "kind": "existing",
+        "dataset": "donations_ledger",
+        "listKey": null,
+        "label": "From Donors, 11 sponsors"
+      },
+      "headline": "$86,000",
+      "rows": [
+        {
+          "kind": "unit",
+          "text": "committed"
+        },
+        {
+          "kind": "stage",
+          "label": "Committed",
+          "count": 11,
+          "amount": 86000,
+          "display": "$86,000",
+          "boardPct": 100
+        },
+        {
+          "kind": "stage",
+          "label": "Invoiced",
+          "count": 8,
+          "amount": 64000,
+          "display": "$64,000",
+          "boardPct": 74.4
+        },
+        {
+          "kind": "stage",
+          "label": "Paid",
+          "count": 5,
+          "amount": 41000,
+          "display": "$41,000",
+          "boardPct": 47.7
+        },
+        {
+          "kind": "locked_caption",
+          "text": "Not paid yet"
+        },
+        {
+          "kind": "locked_row",
+          "label": "Bayline Credit Union",
+          "amount": 10000,
+          "display": "$10,000"
+        },
+        {
+          "kind": "locked_row",
+          "label": "Ortega Family Foundation",
+          "amount": 8000,
+          "display": "$8,000"
+        },
+        {
+          "kind": "locked_row",
+          "label": "Studio Nine Architects",
+          "amount": 5000,
+          "display": "$5,000"
+        }
+      ],
+      "lockPill": "Finance team",
+      "actions": [],
+      "footnote": null,
+      "outcome": "card"
+    },
+    {
+      "key": "ticket-check-in",
+      "title": "Ticket check-in",
+      "grid": {
+        "cols": 1,
+        "rows": 1
+      },
+      "face": "cantshow",
+      "source": {
+        "kind": "list",
+        "dataset": null,
+        "listKey": "guests",
+        "label": "From your Guests list, 212 rows"
+      },
+      "headline": "Phil can't show this yet",
+      "rows": [
+        {
+          "kind": "message",
+          "text": "Want a check-in list for the night, made from your 212 guests?"
+        }
+      ],
+      "lockPill": null,
+      "actions": ["Make the list", "Not now"],
+      "footnote": null,
+      "outcome": "needs_data"
+    },
+    {
+      "key": "run-of-show",
+      "title": "Run of show",
+      "grid": {
+        "cols": 2,
+        "rows": 2
+      },
+      "face": "gantt",
+      "source": {
+        "kind": "list",
+        "dataset": null,
+        "listKey": "run_of_show",
+        "label": "From your Run of show list, 5 rows, imported from Gala run of show.xlsx"
+      },
+      "headline": "6:00 to 11:00 PM",
+      "rows": [
+        {
+          "kind": "pill",
+          "text": "April 18",
+          "tone": "muted"
+        },
+        {
+          "kind": "lane",
+          "label": "Doors and reception",
+          "range": "6:00 to 6:45 PM",
+          "startMin": 0,
+          "durationMin": 45,
+          "startPct": 0,
+          "widthPct": 15,
+          "duration": "45m",
+          "tone": "mid"
+        },
+        {
+          "kind": "lane",
+          "label": "Dinner",
+          "range": "6:45 to 8:00 PM",
+          "startMin": 45,
+          "durationMin": 75,
+          "startPct": 15,
+          "widthPct": 25,
+          "duration": "1h 15m",
+          "tone": "deep"
+        },
+        {
+          "kind": "lane",
+          "label": "Paddle raise",
+          "range": "8:00 to 8:30 PM",
+          "startMin": 120,
+          "durationMin": 30,
+          "startPct": 40,
+          "widthPct": 10,
+          "duration": "30m",
+          "tone": "ink"
+        },
+        {
+          "kind": "lane",
+          "label": "Live auction",
+          "range": "8:30 to 9:15 PM",
+          "startMin": 150,
+          "durationMin": 45,
+          "startPct": 50,
+          "widthPct": 15,
+          "duration": "45m",
+          "tone": "mid"
+        },
+        {
+          "kind": "lane",
+          "label": "Dancing",
+          "range": "9:15 to 11:00 PM",
+          "startMin": 195,
+          "durationMin": 105,
+          "startPct": 65,
+          "widthPct": 35,
+          "duration": "1h 45m",
+          "tone": "deep"
+        },
+        {
+          "kind": "axis",
+          "labels": ["6 PM", "8:30 PM", "11 PM"]
+        }
+      ],
+      "lockPill": null,
+      "actions": [],
+      "footnote": null,
+      "outcome": "card"
+    },
+    {
+      "key": "auction-items",
+      "title": "Auction items",
+      "grid": {
+        "cols": 2,
+        "rows": 2
+      },
+      "face": "table",
+      "source": {
+        "kind": "list",
+        "dataset": null,
+        "listKey": "auction_items",
+        "label": "From your Auction items list, 34 items, imported from Auction items 2027.xlsx"
+      },
+      "headline": "34 items",
+      "rows": [
+        {
+          "kind": "sub",
+          "text": "21 valued, 9 need a value, 4 set for the live auction"
+        },
+        {
+          "kind": "pill",
+          "text": "9 need a value",
+          "tone": "warn"
+        },
+        {
+          "kind": "columns",
+          "labels": ["Item", "Status", "Value"]
+        },
+        {
+          "kind": "item",
+          "name": "Weekend at a Carmel cottage",
+          "status": "Needs value",
+          "tone": "warn",
+          "value": "Not set"
+        },
+        {
+          "kind": "item",
+          "name": "Chef's table for 8",
+          "status": "Valued",
+          "tone": "ok",
+          "value": "$2,400"
+        },
+        {
+          "kind": "item",
+          "name": "Signed print by a local artist",
+          "status": "Needs value",
+          "tone": "warn",
+          "value": "Not set"
+        },
+        {
+          "kind": "item",
+          "name": "Private studio tour",
+          "status": "Assigned",
+          "tone": "accent",
+          "value": "Live auction"
+        },
+        {
+          "kind": "more",
+          "text": "and 30 more"
+        }
+      ],
+      "lockPill": null,
+      "actions": [],
+      "footnote": null,
+      "outcome": "card"
+    }
+  ]
+}

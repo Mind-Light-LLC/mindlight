@@ -1,0 +1,41 @@
+.table {
+  background: var(--ml-glass-surface-bg, var(--ml-color-surface-card));
+  border-radius: 12px;
+  border: 1px solid var(--ml-color-border-subtle);
+  overflow-x: auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns:
+    minmax(9rem, 2fr) minmax(8.5rem, 1.6fr) minmax(5.5rem, 1fr) minmax(4.5rem, 1fr)
+    minmax(5rem, 0.8fr) 2.5rem;
+  column-gap: 0.75rem;
+  align-items: center;
+  min-width: 36rem;
+}
+
+.head {
+  padding: 0.75rem 1.5rem;
+  border-bottom: 2px solid var(--ml-color-border-subtle);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ml-color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.row {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--ml-color-border-subtle);
+  cursor: pointer;
+}
+
+.row:hover {
+  background: var(--ml-color-bg-muted);
+}
+
+.clip {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

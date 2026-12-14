@@ -1,0 +1,68 @@
+/* Changelog title word typewriter + gold glow cursor (scoped). */
+
+.ml-changelog-typewriter--title.ml-changelog-typewriter {
+  margin: 0;
+  max-width: none;
+  min-height: 0;
+}
+
+.ml-changelog-typewriter--title .ml-changelog-typewriter-line {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0;
+  min-width: 0;
+}
+
+.ml-changelog-typewriter--title .ml-changelog-typewriter-text {
+  white-space: nowrap;
+}
+
+.ml-changelog-typewriter-line {
+  display: block;
+  min-width: 0;
+}
+
+.ml-changelog-typewriter-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.ml-changelog-typewriter-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.12em;
+  margin-left: 4px;
+  vertical-align: -0.12em;
+  border-radius: 1px;
+  background: linear-gradient(180deg, #f0d060 0%, #d4af37 42%, #a67c00 100%);
+  box-shadow:
+    0 0 3px rgba(240, 208, 96, 0.95),
+    0 0 10px rgba(212, 175, 55, 0.75),
+    0 0 20px rgba(166, 124, 0, 0.45);
+  animation: ml-changelog-cursor-blink 0.95s step-end infinite;
+}
+
+/* Keep the cursor blinking after typing finishes, too. */
+.ml-changelog-typewriter-cursor.is-done {
+  animation: ml-changelog-cursor-blink 1.05s step-end infinite;
+}
+
+@keyframes ml-changelog-cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+    filter: drop-shadow(0 0 4px rgba(212, 175, 55, 0.9));
+  }
+  50%,
+  100% {
+    opacity: 0.2;
+    filter: drop-shadow(0 0 2px rgba(212, 175, 55, 0.35));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ml-changelog-typewriter-cursor {
+    animation: none;
+    opacity: 1;
+  }
+}

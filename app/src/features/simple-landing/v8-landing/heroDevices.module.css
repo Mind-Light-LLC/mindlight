@@ -1,0 +1,847 @@
+.heroStageSection {
+  --cursor-x: 50%;
+  --cursor-y: 38%;
+  --beam-angle: 18deg;
+  --beam-boost: 1;
+  --service-rgb: 212, 175, 55;
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  background: linear-gradient(180deg, #090b10 0%, #0e1118 58%, #13141a 100%);
+  color: #f8f7f4;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 96px 28px 36px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Interactive Cursor-Tracking Ray of Light Background */
+.lightGridLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(
+    480px circle at var(--cursor-x) var(--cursor-y),
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.35) 50%,
+    rgba(0, 0, 0, 0.04) 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    480px circle at var(--cursor-x) var(--cursor-y),
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.35) 50%,
+    rgba(0, 0, 0, 0.04) 100%
+  );
+}
+
+.lightBeamLayer {
+  position: absolute;
+  inset: -15%;
+  z-index: 0;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--beam-angle) at var(--cursor-x) var(--cursor-y),
+    rgba(var(--service-rgb), 0) 0deg,
+    rgba(var(--service-rgb), calc(0.28 * var(--beam-boost))) 18deg,
+    rgba(253, 230, 138, calc(0.22 * var(--beam-boost))) 34deg,
+    rgba(var(--service-rgb), 0) 68deg,
+    rgba(255, 255, 255, 0) 180deg,
+    rgba(var(--service-rgb), calc(0.14 * var(--beam-boost))) 208deg,
+    rgba(var(--service-rgb), 0) 248deg
+  );
+  filter: blur(44px);
+  will-change: background;
+}
+
+.cursorHalo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      260px circle at var(--cursor-x) var(--cursor-y),
+      rgba(var(--service-rgb), calc(0.32 * var(--beam-boost))) 0%,
+      rgba(var(--service-rgb), calc(0.14 * var(--beam-boost))) 44%,
+      rgba(13, 16, 20, 0) 76%
+    ),
+    radial-gradient(
+      540px circle at var(--cursor-x) var(--cursor-y),
+      rgba(253, 230, 138, calc(0.16 * var(--beam-boost))) 0%,
+      rgba(var(--service-rgb), calc(0.1 * var(--beam-boost))) 42%,
+      rgba(13, 16, 20, 0) 76%
+    );
+}
+
+.heroStageInner {
+  position: relative;
+  z-index: 2;
+  max-width: 1320px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.heroHeader {
+  text-align: center;
+  max-width: 1180px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.heroTitle {
+  margin: 0;
+  font-size: clamp(1.65rem, 2.95vw, 2.78rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.024em;
+  color: #f8f7f4;
+  white-space: nowrap;
+}
+
+.serviceCarouselWord {
+  display: inline-block;
+  color: var(--service-accent, #ebc969);
+  text-shadow: 0 0 36px rgba(var(--service-rgb), 0.36);
+  animation: mlServiceSwap 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes mlServiceSwap {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.ctaRow {
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.getStartedBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(253, 230, 138, 0.65);
+  background: linear-gradient(180deg, #f3d57a 0%, #d4af37 100%);
+  color: #09090b;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  box-shadow:
+    0 14px 34px rgba(212, 175, 55, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms ease;
+}
+
+.getStartedBtn:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow:
+    0 18px 42px rgba(212, 175, 55, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* Apple-style Interactive Use-Case Dock */
+.useCaseDock {
+  width: 100%;
+  max-width: 1180px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  position: relative;
+  z-index: 12;
+}
+
+.useCaseItemWrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.useCaseCardBtn {
+  width: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 8px 15px 8px 10px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.085) 0%,
+    rgba(255, 255, 255, 0.03) 100%
+  );
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #f8f7f4;
+  text-align: left;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 10px 24px rgba(0, 0, 0, 0.28);
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease,
+    background 200ms ease,
+    box-shadow 220ms ease;
+}
+
+.useCaseCardBtn:hover,
+.useCaseCardBtn:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--card-accent, rgba(235, 201, 105, 0.7));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 18px 34px rgba(0, 0, 0, 0.42);
+  outline: none;
+}
+
+.useCaseCardBtnActive {
+  border-color: var(--card-accent, #ebc969);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.06) 100%);
+  box-shadow:
+    0 0 0 1px var(--card-accent, #ebc969),
+    0 16px 34px rgba(0, 0, 0, 0.44);
+}
+
+.useCaseIconBox {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.useCaseTextCol {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+
+.useCaseLabel {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #f8f7f4;
+  white-space: nowrap;
+}
+
+.useCaseSub {
+  font-size: 11px;
+  color: rgba(244, 244, 245, 0.65);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Floating Apple-like Mini-Screen Popover on Hover */
+.useCaseHoverPreview {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 12px);
+  width: 248px;
+  border-radius: 16px;
+  background: rgba(20, 22, 30, 0.94);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 24px 54px rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-50%, 10px, 0) scale(0.94);
+  transition:
+    opacity 220ms ease,
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 30;
+}
+
+.useCaseItemWrap:hover .useCaseHoverPreview,
+.useCaseItemWrap:focus-within .useCaseHoverPreview {
+  opacity: 1;
+  transform: translate3d(-50%, 0, 0) scale(1);
+}
+
+.miniWindowChrome {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 11px;
+  background: rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.miniDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+}
+
+.miniWindowTitle {
+  margin-left: 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: rgba(244, 244, 245, 0.86);
+}
+
+.miniWindowBody {
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.miniMetricRow {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.miniMetricLabel {
+  font-size: 10.5px;
+  color: rgba(244, 244, 245, 0.66);
+}
+
+.miniMetricVal {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.miniBarTrack {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.miniBarFill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.miniFooterRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.miniPill {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.miniPerson {
+  font-size: 10px;
+  color: rgba(244, 244, 245, 0.62);
+}
+
+/* 3D Angled Side-by-Side Stage: True iPhone scale Left + Mac Right */
+.devicesStage {
+  position: relative;
+  width: 100%;
+  max-width: 1180px;
+  display: grid;
+  grid-template-columns: 262px minmax(0, 1fr);
+  gap: 24px;
+  align-items: end;
+  padding: 4px 8px 4px;
+  perspective: 1900px;
+}
+
+.phoneTiltWrap {
+  transform-style: preserve-3d;
+  transform: rotateY(11deg) rotateX(4deg);
+  transition:
+    transform 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 360ms ease;
+}
+
+.phoneTiltWrap:hover,
+.phoneTiltWrap:focus-within {
+  transform: rotateY(2deg) rotateX(0deg) translateY(-6px);
+  filter: drop-shadow(0 28px 42px rgba(var(--service-rgb), 0.24));
+}
+
+.laptopTiltWrap {
+  min-width: 0;
+  transform-style: preserve-3d;
+  transform: rotateY(-13deg) rotateX(5.5deg);
+  transition:
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 360ms ease;
+}
+
+.laptopTiltWrap:hover,
+.laptopTiltWrap:focus-within {
+  transform: rotateY(-3deg) rotateX(1deg) translateY(-6px);
+  filter: drop-shadow(0 28px 46px rgba(var(--service-rgb), 0.2));
+}
+
+.workspaceCrossfade {
+  width: 100%;
+  height: 100%;
+  animation: mlWorkspaceCrossfade 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes mlWorkspaceCrossfade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Realistic 3D iPhone Frame (true iPhone 16 Pro proportions) */
+.iphone3dShell {
+  position: relative;
+  width: 262px;
+  max-width: 100%;
+  border-radius: 42px;
+  padding: 8px;
+  background: linear-gradient(145deg, #626775 0%, #242730 35%, #12141a 70%, #434857 100%);
+  box-shadow:
+    -12px 22px 48px rgba(0, 0, 0, 0.68),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.42),
+    inset 0 -1px 1.5px rgba(255, 255, 255, 0.14);
+}
+
+.iphoneSideBtn {
+  position: absolute;
+  right: -3px;
+  top: 114px;
+  width: 3px;
+  height: 44px;
+  border-radius: 0 3px 3px 0;
+  background: #525663;
+}
+
+.iphoneScreen {
+  position: relative;
+  width: 100%;
+  height: 512px;
+  border-radius: 35px;
+  background: #ffffff;
+  color: #09090b;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.iphoneSleepVeil {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  border-radius: inherit;
+  background: radial-gradient(circle at 50% 30%, #11131a 0%, #040508 70%, #000000 100%);
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.iphoneSleepVeilOn {
+  opacity: 1;
+}
+
+.dynamicIsland {
+  position: relative;
+  width: 72px;
+  height: 19px;
+  border-radius: 999px;
+  background: #09090b;
+  margin: 0 auto;
+}
+
+.iosTopChrome {
+  padding: 7px 14px 7px;
+  background: rgba(246, 246, 248, 0.96);
+  border-bottom: 1px solid rgba(24, 24, 27, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.iosStatusRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #09090b;
+}
+
+.iosMessagesNav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.iosBackBtn {
+  width: 24px;
+  display: inline-flex;
+  align-items: center;
+  color: #007aff;
+}
+
+.iosCenterContact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.iosComposerBar {
+  padding: 6px 10px 6px;
+  background: rgba(248, 248, 250, 0.96);
+  border-top: 1px solid rgba(24, 24, 27, 0.08);
+}
+
+.iosPlusCircle {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: rgba(24, 24, 27, 0.09);
+  color: #52525b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.iosInputPill {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 3px 3px 11px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(24, 24, 27, 0.16);
+}
+
+.iosSendCircle {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 0;
+  background: #007aff;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.typingBubble {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 9px 12px;
+}
+
+.typingDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #8e8e93;
+  animation: mlTypingBounce 1.1s infinite ease-in-out;
+}
+
+.typingDot:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.typingDot:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+@keyframes mlTypingBounce {
+  0%,
+  80%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+.tapbackPop {
+  animation: mlTapbackPop 340ms cubic-bezier(0.22, 1.4, 0.36, 1) both;
+}
+
+@keyframes mlTapbackPop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.iosSwipeBody {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  cursor: grab;
+  user-select: none;
+  scroll-behavior: smooth;
+}
+
+.iosSwipeBody::-webkit-scrollbar {
+  display: none;
+}
+
+.iosSwipeBody:active {
+  cursor: grabbing;
+}
+
+.walletCard {
+  border-radius: 20px;
+  padding: 16px;
+  color: #f8f7f4;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 16px 30px rgba(9, 9, 11, 0.24);
+}
+
+.walletBarcode {
+  height: 40px;
+  border-radius: 8px;
+  background: repeating-linear-gradient(
+    90deg,
+    #09090b 0px,
+    #09090b 2px,
+    #ffffff 2px,
+    #ffffff 4px,
+    #09090b 4px,
+    #09090b 7px,
+    #ffffff 7px,
+    #ffffff 9px
+  );
+  border: 6px solid #ffffff;
+}
+
+/* 3D Mac Frame */
+.laptopWrap {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  perspective: 1500px;
+  transform-style: preserve-3d;
+}
+
+.laptopBezel {
+  position: relative;
+  width: 100%;
+  border-radius: 20px 20px 6px 6px;
+  background: linear-gradient(180deg, #1d2028 0%, #111318 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.19);
+  border-bottom: 0;
+  padding: 10px 10px 8px;
+  box-shadow:
+    12px 26px 70px rgba(0, 0, 0, 0.66),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transform-origin: bottom center;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.laptopBezelClosed {
+  transform: rotateX(86deg);
+}
+
+.laptopBezelReopening {
+  animation: mlLaptopLidOpen 680ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+}
+
+@keyframes mlLaptopLidOpen {
+  0% {
+    transform: rotateX(86deg);
+  }
+  100% {
+    transform: rotateX(0deg);
+  }
+}
+
+.laptopLidBack {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(145deg, #4b505d 0%, #2a2d36 52%, #1d1f27 100%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  transform: rotateX(180deg) translateZ(1px);
+  backface-visibility: hidden;
+  pointer-events: none;
+}
+
+.laptopScreenSleepVeil {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  background: radial-gradient(circle at 50% 40%, #0e1017 0%, #040508 85%);
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.laptopScreenSleepVeilOn {
+  opacity: 0.96;
+}
+
+.laptopScreenViewport {
+  position: relative;
+  width: 100%;
+  height: 482px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #faf6ea;
+}
+
+.laptopScreenInner {
+  width: 132%;
+  height: 132%;
+  transform: scale(0.7575);
+  transform-origin: top left;
+}
+
+.laptopBase {
+  width: 104%;
+  max-width: calc(100% + 28px);
+  height: 16px;
+  border-radius: 3px 3px 14px 14px;
+  background: linear-gradient(180deg, #565a66 0%, #31343d 48%, #1e2027 100%);
+  box-shadow:
+    0 22px 40px rgba(0, 0, 0, 0.54),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34);
+  display: flex;
+  justify-content: center;
+}
+
+.laptopThumbNotch {
+  width: 88px;
+  height: 4px;
+  border-radius: 0 0 6px 6px;
+  background: #1b1d24;
+}
+
+.scrollCueBtn {
+  margin-top: 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(244, 244, 245, 0.8);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.scrollCueBtn:hover {
+  background: rgba(255, 255, 255, 0.11);
+  color: #ffffff;
+}
+
+@media (max-width: 1279px) {
+  .useCaseDock {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1023px) {
+  .heroTitle {
+    white-space: normal;
+  }
+  .useCaseDock {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .devicesStage {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 28px;
+  }
+  .phoneTiltWrap,
+  .laptopTiltWrap {
+    transform: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .useCaseDock {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phoneTiltWrap,
+  .laptopTiltWrap,
+  .serviceCarouselWord {
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+  .lightBeamLayer {
+    display: none;
+  }
+}

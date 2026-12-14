@@ -1,0 +1,57 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "grants": "Subvenciones",
+    "donors": "Donantes",
+    "discovery-map": "Mapa de donaciones",
+    "programs": "Programas",
+    "financials": "Finanzas",
+    "events": "Eventos",
+    "campaigns": "Recaudación",
+    "impact": "Impacto",
+    "team": "Equipo",
+    "team-chat": "Chat del equipo",
+    "volunteers": "Voluntarios",
+    "verification": "Verificación",
+    "platform-admin": "Admin HQ"
+  },
+  "rail": {
+    "ariaLabel": "Navegación del espacio de trabajo",
+    "workspace": "Espacio de trabajo",
+    "workspaceLogo": "Logo del espacio de trabajo",
+    "memory": "Memoria",
+    "files": "Archivos",
+    "chat": "Chat",
+    "chatWithPhil": "Chatear con Phil"
+  },
+  "menu": {
+    "settings": "Ajustes",
+    "myProfile": "Mi perfil",
+    "billing": "Facturación y suscripción",
+    "help": "Ayuda y soporte",
+    "accountMenu": "Menú de cuenta",
+    "accountMenuFor": "Menú de cuenta de {{name}}",
+    "verifiedNonprofit": "Organización verificada",
+    "userFallback": "Usuario"
+  },
+  "switcher": {
+    "heading": "Espacios de trabajo",
+    "yourOrganization": "Tu organización",
+    "currentWorkspace": "Espacio de trabajo actual"
+  },
+  "scene": {
+    "timeOfDay": "Momento del día",
+    "morning": "Mañana",
+    "evening": "Noche"
+  },
+  "logout": {
+    "unsavedTitle": "Tienes cambios sin guardar",
+    "confirmTitle": "¿Cerrar sesión en Mind Light?",
+    "unsavedBody": "Si cierras sesión ahora, perderás tu progreso. Guarda tu trabajo primero si quieres conservar estos cambios.",
+    "confirmBody": "Siempre puedes volver a iniciar sesión para acceder a tu panel.",
+    "unsavedWork": "Trabajo sin guardar",
+    "moreChanges": "+ {{count}} cambios más",
+    "cancel": "Cancelar",
+    "logOutAnyhow": "Cerrar sesión de todos modos"
+  }
+}

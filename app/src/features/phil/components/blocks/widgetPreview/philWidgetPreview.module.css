@@ -1,0 +1,131 @@
+/* Phil's widget preview (thread 7): the staged card drawn as it will sit on the
+ * page, under a gold-ink eyebrow and a lock line, then where it lands and Add.
+ * The card face itself is the grid's own frame and view card, so this sheet only
+ * lays out the chat shell around it. Theme tokens only, so the morning and
+ * evening scenes each get their own ink (DR-001); an added card turns to the
+ * success hue. */
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-width: 0;
+  padding: 1rem 1.125rem;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--ml-color-accent-gold) 26%, transparent);
+  background: var(--ml-elev-3, var(--ml-color-surface-card));
+  box-shadow: var(--ml-shadow-soft);
+  color: var(--ml-color-text-primary);
+}
+
+.preview[data-state='added'] {
+  border-color: color-mix(in srgb, var(--ml-color-success) 45%, transparent);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.625rem;
+}
+
+.eyebrow {
+  margin: 0 auto 0 0;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ml-color-accent-gold-ink, var(--ml-color-text-muted));
+}
+
+.lock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  color: var(--ml-color-text-muted);
+}
+
+.title {
+  margin: 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.detail {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--ml-color-text-muted);
+}
+
+/* One grid card at its default size: 172px rows with the grid's 14px gap. */
+.face {
+  width: 100%;
+  max-width: 420px;
+  height: 358px;
+}
+
+.face[data-span='wide'] {
+  max-width: none;
+}
+
+.face[data-rows='1'] {
+  height: 172px;
+}
+
+.face[data-rows='3'] {
+  height: 544px;
+}
+
+.noFace {
+  margin: 0;
+  padding: 0.75rem 0.85rem;
+  border-radius: 14px;
+  border: 1px dashed var(--ml-color-border-strong);
+  font-size: 0.8125rem;
+  color: var(--ml-color-text-muted);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--ml-color-border-subtle);
+  background: var(--ml-color-surface-card);
+  font-size: 0.75rem;
+}
+
+.chip dt {
+  color: var(--ml-color-text-muted);
+}
+
+.chip dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.note {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--ml-color-text-muted);
+}

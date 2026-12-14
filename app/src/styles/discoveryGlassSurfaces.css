@@ -1,0 +1,58 @@
+/* Shared glass panels — discovery map chrome + public nonprofit profile + dashboard. */
+
+:root {
+  /* Lighter and more transparent than before, so the globe reads through the chrome instead of
+     sitting behind an opaque slab. The saturation bump is what keeps a pane over ocean from
+     going grey. Thickness comes from the border plus the inset highlight, not from opacity. */
+  --discovery-glass-bg: rgba(8, 10, 9, 0.56);
+  --discovery-glass-border: rgba(212, 175, 55, 0.26);
+  --discovery-glass-border-inner: rgba(255, 255, 255, 0.12);
+  --discovery-glass-blur: blur(30px) saturate(1.4);
+  --discovery-glass-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.13),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.22);
+
+  /* Mind Light glass aliases (dashboard / Phil / Financials) */
+  --ml-glass-bg: var(--discovery-glass-bg);
+  --ml-glass-border: var(--discovery-glass-border);
+  --ml-glass-border-inner: var(--discovery-glass-border-inner);
+  --ml-glass-blur: var(--discovery-glass-blur);
+  --ml-glass-shadow: var(--discovery-glass-shadow);
+  --ml-glass-radius-panel: 1.1rem;
+  --ml-glass-radius-pill: 999px;
+}
+
+.discoveryGlassPanel {
+  background: var(--discovery-glass-bg);
+  backdrop-filter: var(--discovery-glass-blur);
+  -webkit-backdrop-filter: var(--discovery-glass-blur);
+  border: 1px solid var(--discovery-glass-border);
+  box-shadow: var(--discovery-glass-shadow);
+  border-radius: 1.1rem;
+}
+
+.discoveryGlassPill {
+  border-radius: 999px;
+}
+
+.discoveryGlassBanner {
+  padding: 0.65rem 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(212, 175, 55, 0.92);
+  text-align: center;
+}
+
+/* Scoped legibility override, founder direction 2026-08-17: over the bright
+   globe the 0.56 glass made long text (org descriptions, tour copy, search
+   results) unreadable, and the map is exactly where the long text lives. The
+   map re-declares the SAME tokens darker; dashboard surfaces sit on a dark
+   ground and keep the lighter value above. This is a scoped value of the one
+   token system, not a second token set. */
+.discoveryGlassScopeMap {
+  --discovery-glass-bg: rgba(8, 10, 9, 0.78);
+  --discovery-glass-border-inner: rgba(255, 255, 255, 0.16);
+}

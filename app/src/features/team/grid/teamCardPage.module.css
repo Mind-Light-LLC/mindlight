@@ -1,0 +1,11 @@
+/*
+ * Team card page wrapper. Same bounds as Home: the shell scroller needs a
+ * flex child that can shrink, or the grid paints past the viewport.
+ */
+.page {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+}

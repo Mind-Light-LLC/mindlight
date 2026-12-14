@@ -1,0 +1,41 @@
+# Local Plain-Mode stack: Postgres 17 + Mind Light web workspace (no AI keys required)
+# Run from repo root with: ./start.sh  (or: docker compose -f deploy/docker-compose.yml up)
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-mindlight}
+      POSTGRES_USER: ${POSTGRES_USER:-mindlight}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-mindlight_local_dev}
+    ports:
+      - '${POSTGRES_PORT:-54322}:5432'
+    volumes:
+      - mindlight_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-mindlight} -d ${POSTGRES_DB:-mindlight}']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    image: node:22-alpine
+    working_dir: /workspace
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: development
+      VITE_PHIL_MODE: ${VITE_PHIL_MODE:-off}
+      PHIL_MODE: ${PHIL_MODE:-off}
+      DATABASE_URL: ${EXISTING_DATABASE_URL:-postgresql://${POSTGRES_USER:-mindlight}:${POSTGRES_PASSWORD:-mindlight_local_dev}@postgres:5432/${POSTGRES_DB:-mindlight}}
+      DB_SCHEMA: ${DB_SCHEMA:-mindlight}
+    ports:
+      - '${WEB_PORT:-5173}:5173'
+    volumes:
+      - ../app:/workspace
+    command: sh -c "[ -d node_modules ] || npm install --no-audit --no-fund; npm run dev -- --host 0.0.0.0 --port 5173"
+
+volumes:
+  mindlight_pgdata:

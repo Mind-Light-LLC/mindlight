@@ -1,0 +1,242 @@
+.cardColumn {
+  margin-top: 0.65rem;
+  display: flex;
+  flex-direction: column;
+  padding: 0.9rem 1rem;
+  border-radius: 1rem;
+  border: 1px solid var(--scene-border, var(--ml-color-border-subtle));
+  background: var(--scene-surface-card, var(--ml-elev-3));
+  color: var(--scene-ink, var(--ml-color-text-primary));
+}
+
+.cardTopRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.cardSubFooter {
+  margin-top: 0.65rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--scene-border, var(--ml-color-border-subtle));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+}
+
+.linkGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.linkBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--scene-ink-muted, var(--ml-color-text-muted));
+  cursor: pointer;
+}
+
+.linkBtn:hover {
+  text-decoration: underline;
+}
+
+.goldLinkBtn {
+  composes: linkBtn;
+  font-weight: 600;
+  color: var(--ml-color-accent-gold);
+}
+
+.delegateBox {
+  margin-top: 0.35rem;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--scene-border, var(--ml-color-border-subtle));
+  background: var(--ml-elev-1, var(--ml-color-bg-surface));
+  font-size: 0.75rem;
+  color: var(--scene-ink-muted, var(--ml-color-text-muted));
+}
+
+.stageSection {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.eyebrowSuccess {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ml-color-success);
+}
+
+.eyebrowGold {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ml-color-accent-gold);
+}
+
+.statusDot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--ml-color-success);
+}
+
+.progressTrack {
+  width: 100%;
+  height: 0.5rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--ml-elev-1, var(--ml-color-bg-surface));
+}
+
+.progressBar {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--ml-color-success);
+}
+
+.twoColGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.45rem;
+}
+
+.surfaceRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--scene-border, var(--ml-color-border-subtle));
+  background: var(--ml-elev-1, var(--ml-color-bg-surface));
+  font-size: 0.75rem;
+}
+
+.schemaTile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.25rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--scene-border, var(--ml-color-border-subtle));
+  background: var(--ml-elev-1, var(--ml-color-bg-surface));
+  font-size: 0.75rem;
+}
+
+.schemaTileMuted {
+  composes: schemaTile;
+  opacity: 0.55;
+}
+
+.schemaFieldFlow {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.truncateText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.goldTargetText {
+  composes: truncateText;
+  color: var(--ml-color-accent-gold);
+}
+
+.sampleText {
+  composes: truncateText;
+  font-size: 0.6875rem;
+  color: var(--scene-ink-muted, var(--ml-color-text-muted));
+}
+
+.threeColGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.statBox {
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--scene-border, var(--ml-color-border-subtle));
+  background: var(--ml-elev-1, var(--ml-color-bg-surface));
+}
+
+.statLabel {
+  font-size: 0.6875rem;
+  color: var(--scene-ink-muted, var(--ml-color-text-muted));
+}
+
+.statVal {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.receiptCode {
+  padding: 0.15rem 0.45rem;
+  border-radius: 0.375rem;
+  border: 1px solid var(--scene-border, var(--ml-color-border-subtle));
+  background: var(--ml-elev-1, var(--ml-color-bg-surface));
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+.errorAlertBar {
+  margin-top: 0.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--ml-color-danger) 30%, transparent);
+  background: color-mix(in srgb, var(--ml-color-danger) 10%, transparent);
+  color: var(--ml-color-danger);
+  font-size: 0.75rem;
+}
+
+.errorAlertBtn {
+  flex-shrink: 0;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  cursor: pointer;
+}

@@ -1,0 +1,52 @@
+/* Pillar-colored accents for structured Phil metric and table blocks.
+ * Applied when a block carries or infers a valid pillar accent (`financials`,
+ * `donors`, `grants`, `programs`, `compliance`). When no accent applies,
+ * blocks render with the existing neutral styles untouched. Uses
+ * `--phil-block-accent` (set from canonical `@styles/palette` tokens) +
+ * `--ml-*` theme tokens so both morning and evening scenes stay legible
+ * without raw hex literals.
+ */
+
+.metricAccented {
+  border: 1px solid color-mix(in srgb, var(--phil-block-accent) 28%, transparent);
+  border-left: 3px solid var(--phil-block-accent);
+  background: color-mix(
+    in srgb,
+    var(--phil-block-accent) 7%,
+    var(--ml-color-surface-card, rgba(255, 255, 255, 0.72))
+  );
+}
+
+.tableAccented > div {
+  border-color: color-mix(in srgb, var(--phil-block-accent) 26%, transparent);
+}
+
+.tableAccented caption {
+  padding: 0.65em 0.75em 0.5em;
+  color: var(--ml-color-text-primary);
+}
+
+.tableCaptionIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-right: 0.45rem;
+  border-radius: 7px;
+  vertical-align: -0.25em;
+  flex-shrink: 0;
+  color: var(--phil-block-accent);
+  background: color-mix(in srgb, var(--phil-block-accent) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--phil-block-accent) 30%, transparent);
+}
+
+.tableAccented thead th {
+  background: color-mix(in srgb, var(--phil-block-accent) 10%, transparent);
+  border-bottom-color: color-mix(in srgb, var(--phil-block-accent) 26%, transparent);
+  color: color-mix(in srgb, var(--phil-block-accent) 62%, var(--ml-color-text-primary));
+}
+
+.tableAccented tbody tr:hover td {
+  background: color-mix(in srgb, var(--phil-block-accent) 5%, transparent);
+}

@@ -1,0 +1,401 @@
+{
+  "id": "housing-placements",
+  "org": {
+    "name": "Bayside Housing Collective",
+    "city": "Oakland, CA",
+    "category": "Housing and shelter"
+  },
+  "workspace": {
+    "name": "Housing Placements",
+    "subtitle": "Referral to signed lease, with the landlords and grants behind each move.",
+    "intro": "**38 of 60 households** housed this contract year. **4 landlords** have gone quiet for a month.",
+    "iconId": "housing",
+    "colorId": "cyan",
+    "phil_placeholder": "Ask about placements, landlords, or funding"
+  },
+  "lists": [
+    {
+      "key": "placements",
+      "label": "Placements",
+      "importedFrom": null,
+      "rowCount": 38,
+      "fields": [
+        {
+          "key": "household",
+          "label": "Household",
+          "kind": "text",
+          "sensitivity": "program_staff",
+          "lockLabel": null
+        },
+        {
+          "key": "placed_on",
+          "label": "Placed on",
+          "kind": "date",
+          "sensitivity": "everyone",
+          "lockLabel": null
+        },
+        {
+          "key": "landlord",
+          "label": "Landlord",
+          "kind": "link",
+          "sensitivity": "everyone",
+          "lockLabel": null
+        },
+        {
+          "key": "grant",
+          "label": "Paid by",
+          "kind": "enum",
+          "options": [
+            "City of Oakland HHAP",
+            "Alameda County Rapid Rehousing",
+            "Kaiser Permanente Community Fund"
+          ],
+          "sensitivity": "staff",
+          "lockLabel": null
+        }
+      ]
+    },
+    {
+      "key": "landlords",
+      "label": "Landlords",
+      "importedFrom": "Landlords.xlsx",
+      "rowCount": 214,
+      "fields": [
+        {
+          "key": "name",
+          "label": "Landlord",
+          "kind": "text",
+          "sensitivity": "everyone",
+          "lockLabel": null
+        },
+        {
+          "key": "phone",
+          "label": "Phone",
+          "kind": "phone",
+          "sensitivity": "leads_only",
+          "lockLabel": "Phone numbers: housing leads only"
+        },
+        {
+          "key": "last_contact",
+          "label": "Last contact",
+          "kind": "date",
+          "sensitivity": "everyone",
+          "lockLabel": null
+        },
+        {
+          "key": "open_units",
+          "label": "Units open",
+          "kind": "number",
+          "sensitivity": "everyone",
+          "lockLabel": null
+        }
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "key": "households-searching",
+      "title": "Households searching",
+      "group": "programs",
+      "hasSummaryFace": true,
+      "grid": {
+        "cols": 2,
+        "rows": 2
+      },
+      "face": "funnel",
+      "source": {
+        "kind": "existing",
+        "dataset": "cases_caseload",
+        "listKey": null,
+        "label": "From Case Management, 62 households"
+      },
+      "headline": "23 searching now",
+      "rows": [
+        {
+          "kind": "icon",
+          "name": "Users"
+        },
+        {
+          "kind": "subline",
+          "text": "62 referred, not yet housed. 9 touring this week."
+        },
+        {
+          "kind": "pill",
+          "tone": "warn",
+          "text": "13 stuck on documents"
+        },
+        {
+          "kind": "stage",
+          "label": "Referred",
+          "count": 62,
+          "pct": 100,
+          "valueLabel": "62 · 100%"
+        },
+        {
+          "kind": "stage",
+          "label": "Screened",
+          "count": 44,
+          "pct": 71,
+          "valueLabel": "44 · 71%"
+        },
+        {
+          "kind": "stage",
+          "label": "Documents ready",
+          "count": 31,
+          "pct": 50,
+          "valueLabel": "31 · 50%"
+        },
+        {
+          "kind": "stage",
+          "label": "Searching",
+          "count": 23,
+          "pct": 37,
+          "valueLabel": "23 · 37%"
+        },
+        {
+          "kind": "stage",
+          "label": "Touring",
+          "count": 9,
+          "pct": 15,
+          "valueLabel": "9 · 15%"
+        }
+      ],
+      "lockPill": null,
+      "actions": [],
+      "footnote": null,
+      "outcome": "card"
+    },
+    {
+      "key": "placements-vs-contract",
+      "title": "Placements vs county contract",
+      "group": "programs",
+      "hasSummaryFace": true,
+      "grid": {
+        "cols": 2,
+        "rows": 1
+      },
+      "face": "battery",
+      "source": {
+        "kind": "list",
+        "dataset": null,
+        "listKey": "placements",
+        "label": "From your Placements list, 38 rows"
+      },
+      "headline": "38 of 60 households housed",
+      "rows": [
+        {
+          "kind": "icon",
+          "name": "Home"
+        },
+        {
+          "kind": "headline_parts",
+          "value": "38",
+          "unit": "of 60 households housed"
+        },
+        {
+          "kind": "pill",
+          "tone": "ok",
+          "text": "On pace"
+        },
+        {
+          "kind": "gauge",
+          "done": 38,
+          "target": 60,
+          "cells": 12,
+          "cellFills": [1, 1, 1, 1, 1, 1, 1, 0.6, 0, 0, 0, 0],
+          "ariaLabel": "38 of 60 households housed"
+        },
+        {
+          "kind": "pace",
+          "housedPct": 63,
+          "elapsedPct": 58,
+          "remaining": 22,
+          "verdict": "on_pace"
+        }
+      ],
+      "lockPill": null,
+      "actions": [],
+      "footnote": "On pace: 63% housed with 58% of the contract year gone. 22 households to go.",
+      "outcome": "card"
+    },
+    {
+      "key": "unit-inspections",
+      "title": "Unit inspections",
+      "group": "programs",
+      "hasSummaryFace": true,
+      "grid": {
+        "cols": 2,
+        "rows": 1
+      },
+      "face": "cantshow",
+      "source": {
+        "kind": "none",
+        "dataset": null,
+        "listKey": null,
+        "label": "Phil checked Case Management, Placements, and Landlords"
+      },
+      "headline": "Phil can't show this yet",
+      "rows": [
+        {
+          "kind": "icon",
+          "name": "ClipboardCheck"
+        },
+        {
+          "kind": "description",
+          "text": "You don't track unit inspections in Mind Light. Phil checked Case Management, Placements, and Landlords. Want a list for them?"
+        },
+        {
+          "kind": "checked",
+          "sources": ["Case Management", "Placements", "Landlords"]
+        }
+      ],
+      "lockPill": null,
+      "actions": ["Create a list", "Not now"],
+      "footnote": null,
+      "outcome": "needs_data"
+    },
+    {
+      "key": "landlords-to-call",
+      "title": "Landlords to call",
+      "group": "programs",
+      "hasSummaryFace": true,
+      "grid": {
+        "cols": 2,
+        "rows": 2
+      },
+      "face": "table",
+      "source": {
+        "kind": "list",
+        "dataset": null,
+        "listKey": "landlords",
+        "label": "From your Landlords list, 214 rows, imported from Landlords.xlsx"
+      },
+      "headline": "4 quiet for a month",
+      "rows": [
+        {
+          "kind": "icon",
+          "name": "Building2"
+        },
+        {
+          "kind": "subline",
+          "text": "Oldest first. 11 open units between them."
+        },
+        {
+          "kind": "columns",
+          "labels": ["Landlord", "Quiet for", "Units open"],
+          "actionHeader": "Action"
+        },
+        {
+          "kind": "row",
+          "cells": ["Alder Court Apartments", "41 days", "4 units"],
+          "emphasis": [1],
+          "action": "Call",
+          "ariaLabel": "Call Alder Court Apartments"
+        },
+        {
+          "kind": "row",
+          "cells": ["Ruiz Property Management", "36 days", "3 units"],
+          "emphasis": [1],
+          "action": "Call",
+          "ariaLabel": "Call Ruiz Property Management"
+        },
+        {
+          "kind": "row",
+          "cells": ["Lakeshore Gardens", "33 days", "2 units"],
+          "emphasis": [],
+          "action": "Call",
+          "ariaLabel": "Call Lakeshore Gardens"
+        },
+        {
+          "kind": "row",
+          "cells": ["Fruitvale Flats", "29 days", "2 units"],
+          "emphasis": [],
+          "action": "Call",
+          "ariaLabel": "Call Fruitvale Flats"
+        }
+      ],
+      "lockPill": "Phone numbers: housing leads only",
+      "actions": ["Call"],
+      "footnote": "Next up: 6 more landlords quiet for 3 to 4 weeks.",
+      "outcome": "card"
+    },
+    {
+      "key": "grants-paying-for-placements",
+      "title": "Grants paying for placements",
+      "group": "grants",
+      "hasSummaryFace": false,
+      "grid": {
+        "cols": 2,
+        "rows": 2
+      },
+      "face": "bars",
+      "source": {
+        "kind": "existing",
+        "dataset": "grants_portfolio",
+        "listKey": null,
+        "label": "From Grants, 3 awards"
+      },
+      "headline": "$521,000 spent of $850,000",
+      "rows": [
+        {
+          "kind": "icon",
+          "name": "Award"
+        },
+        {
+          "kind": "headline_parts",
+          "value": "$521,000",
+          "unit": "spent of $850,000"
+        },
+        {
+          "kind": "subline",
+          "text": "61% of placement money used. Oakland HHAP closes June 30, 2027."
+        },
+        {
+          "kind": "chart",
+          "ariaLabel": "Spent and left to spend for three awards"
+        },
+        {
+          "kind": "column",
+          "label": "City of Oakland HHAP",
+          "spentK": 268,
+          "leftK": 152,
+          "awardK": 420,
+          "caption": "$268K of $420K"
+        },
+        {
+          "kind": "column",
+          "label": "Alameda County Rapid Rehousing",
+          "spentK": 191,
+          "leftK": 89,
+          "awardK": 280,
+          "caption": "$191K of $280K"
+        },
+        {
+          "kind": "column",
+          "label": "Kaiser Permanente Community Fund",
+          "spentK": 62,
+          "leftK": 88,
+          "awardK": 150,
+          "caption": "$62K of $150K"
+        },
+        {
+          "kind": "legend",
+          "items": [
+            {
+              "label": "Spent",
+              "value": "$521K"
+            },
+            {
+              "label": "Left to spend",
+              "value": "$329K"
+            }
+          ]
+        }
+      ],
+      "lockPill": null,
+      "actions": [],
+      "footnote": null,
+      "outcome": "card"
+    }
+  ]
+}

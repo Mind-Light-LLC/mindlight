@@ -1,0 +1,110 @@
+/* Donors page, the thank-you note section. Colour names come from
+   ../shared/productPage.module.css. */
+.voiceGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 28px;
+  align-items: start;
+}
+.letter {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(31, 29, 18, 0.08);
+  background: var(--pp-white);
+  font-size: 13px;
+  line-height: 1.6;
+  transition:
+    transform 0.25s var(--pp-ease),
+    box-shadow 0.25s;
+}
+.letter:hover {
+  transform: rotate(-0.6deg) translateY(-3px);
+  box-shadow: 0 16px 40px rgba(97, 74, 32, 0.14);
+}
+.noteHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.noteCaps {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pp-accent-ink);
+}
+.badgeAmber {
+  background: rgba(155, 95, 0, 0.1);
+  color: var(--pp-amber);
+}
+.note {
+  min-height: 170px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--pp-line-soft);
+  background: var(--pp-white);
+  font-size: 14px;
+  line-height: 1.7;
+  white-space: pre-line;
+}
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 16px;
+  margin-left: 2px;
+  vertical-align: -3px;
+  background: var(--pp-accent);
+  animation: blink 1s step-end infinite;
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--pp-ink);
+  color: #f5efe0;
+  font-size: 13px;
+  animation: rise 0.35s ease-out both;
+}
+.toast svg {
+  color: #6ee7a8;
+}
+.toastBtn {
+  margin-left: auto;
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: none;
+  color: #f5efe0;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 1023px) {
+  .voiceGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

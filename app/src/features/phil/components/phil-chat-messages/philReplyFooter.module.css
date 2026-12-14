@@ -1,0 +1,50 @@
+/* The reply footer (thread 1, `phil.reply_footer`): the record pills the
+ * answer used, then one permission chip, on one wrapping line under a settled
+ * reply. The pills keep their own stylesheet (PhilCitationPill.module.css);
+ * the chip matches their height and ground so the line reads as one row.
+ * Theme tokens only, so both scenes get their own ink. */
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* The pill row carries its own top margin for the old source slot; inside the
+ * footer the turn's gap already spaces it. */
+.footer > [role='group'] {
+  margin-top: 0;
+}
+
+.permission {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--ml-color-text-muted);
+  background: var(--ml-color-surface-card);
+  border: 1px dashed var(--ml-color-border-strong);
+  border-radius: 999px;
+}
+
+.permission[data-permission='approve'] {
+  color: var(--ml-color-text-primary);
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--ml-color-accent-gold) 40%, transparent);
+}
+
+.permission[data-permission='auto'] {
+  color: var(--ml-color-success-ink, var(--ml-color-text-primary));
+  border-style: solid;
+}
+
+.permission[data-permission='human_only'] {
+  color: var(--ml-color-warning-ink, var(--ml-color-text-primary));
+  border-style: solid;
+}

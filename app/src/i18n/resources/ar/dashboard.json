@@ -1,0 +1,57 @@
+{
+  "nav": {
+    "home": "الرئيسية",
+    "grants": "المنح",
+    "donors": "المتبرعون",
+    "discovery-map": "خريطة العطاء",
+    "programs": "البرامج",
+    "financials": "المالية",
+    "events": "الفعاليات",
+    "campaigns": "جمع التبرعات",
+    "impact": "الأثر",
+    "team": "الفريق",
+    "team-chat": "محادثة الفريق",
+    "volunteers": "المتطوعون",
+    "verification": "التحقق",
+    "platform-admin": "إدارة المنصة"
+  },
+  "rail": {
+    "ariaLabel": "تنقل مساحة العمل",
+    "workspace": "مساحة العمل",
+    "workspaceLogo": "شعار مساحة العمل",
+    "memory": "الذاكرة",
+    "files": "الملفات",
+    "chat": "محادثة",
+    "chatWithPhil": "تحدث مع Phil"
+  },
+  "menu": {
+    "settings": "الإعدادات",
+    "myProfile": "ملفي الشخصي",
+    "billing": "الفوترة والاشتراك",
+    "help": "المساعدة والدعم",
+    "accountMenu": "قائمة الحساب",
+    "accountMenuFor": "قائمة حساب {{name}}",
+    "verifiedNonprofit": "منظمة غير ربحية موثّقة",
+    "userFallback": "مستخدم"
+  },
+  "switcher": {
+    "heading": "مساحات العمل",
+    "yourOrganization": "منظمتك",
+    "currentWorkspace": "مساحة العمل الحالية"
+  },
+  "scene": {
+    "timeOfDay": "وقت اليوم",
+    "morning": "صباح",
+    "evening": "مساء"
+  },
+  "logout": {
+    "unsavedTitle": "لديك تغييرات غير محفوظة",
+    "confirmTitle": "تسجيل الخروج من Mind Light؟",
+    "unsavedBody": "إذا سجّلت الخروج الآن، ستفقد تقدمك. احفظ عملك أولاً إذا أردت الاحتفاظ بهذه التغييرات.",
+    "confirmBody": "يمكنك دائماً تسجيل الدخول مجدداً للوصول إلى لوحة التحكم.",
+    "unsavedWork": "عمل غير محفوظ",
+    "moreChanges": "+ {{count}} تغييرات إضافية",
+    "cancel": "إلغاء",
+    "logOutAnyhow": "تسجيل الخروج على أي حال"
+  }
+}

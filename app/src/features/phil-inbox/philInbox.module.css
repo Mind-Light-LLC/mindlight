@@ -1,0 +1,171 @@
+/*
+ * Phil inbox, on the overlay glass tier the Settings dialog uses, so it
+ * follows the morning and evening scenes. Literals are fallbacks only.
+ */
+
+.plate {
+  display: flex;
+  flex-direction: column;
+  max-height: min(80vh, 720px);
+  background: var(--ml-glass-overlay-bg-solid, #fdfcf8);
+  color: var(--ml-color-text-primary, #1a1a17);
+  border: 1px solid var(--ml-glass-overlay-border, rgba(26, 26, 23, 0.14));
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.header,
+.titleRow,
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header {
+  justify-content: space-between;
+  padding: 14px 14px 14px 20px;
+  border-bottom: 1px solid var(--ml-color-border-subtle, rgba(26, 26, 23, 0.08));
+}
+
+.accent {
+  width: 3px;
+  height: 22px;
+  border-radius: 2px;
+  background: var(--ml-color-accent-gold, #d4af37);
+}
+
+.title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.textButton,
+.iconButton {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 12px;
+  background: none;
+  color: var(--ml-color-text-muted, #6b6a64);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.iconButton {
+  padding: 0;
+  border-radius: 50%;
+}
+
+.textButton:hover,
+.iconButton:hover,
+.textButton:focus-visible,
+.iconButton:focus-visible {
+  color: var(--ml-color-text-primary, #1a1a17);
+  background: var(--ml-color-bg-surface, #f6f5f1);
+}
+
+.body {
+  overflow-y: auto;
+  padding: 8px 12px 16px;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.notice {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px;
+  border-radius: 12px;
+}
+
+.notice[data-unread='true'] {
+  background: var(--ml-color-surface-card, #ffffff);
+}
+
+.dot {
+  flex: 0 0 8px;
+  height: 8px;
+  margin-top: 7px;
+  border-radius: 50%;
+}
+
+.notice[data-unread='true'] .dot {
+  background: var(--ml-color-accent-gold, #d4af37);
+}
+
+.noticeMain {
+  flex: 1;
+  min-width: 0;
+}
+
+.noticeTitle {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.notice[data-unread='false'] .noticeTitle,
+.noticeBody,
+.meta,
+.empty {
+  color: var(--ml-color-text-muted, #6b6a64);
+}
+
+.noticeBody {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+.meta {
+  margin: 6px 0 0;
+  font-size: 0.8rem;
+}
+
+.chip {
+  margin-right: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-weight: 700;
+  border: 1px solid var(--ml-color-border-strong, rgba(26, 26, 23, 0.14));
+}
+
+.empty {
+  padding: 32px 16px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* Open: the one filled control in a notice, below its meta line (mockup thread 12). */
+.openButton {
+  min-height: 44px;
+  margin-top: 9px;
+  padding: 6px 13px;
+  border: none;
+  border-radius: 999px;
+  background: var(--ml-color-accent-gold, #8b6c2f);
+  color: var(--ml-color-accent-gold-ink, #ffffff);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.openButton:hover,
+.openButton:focus-visible {
+  filter: brightness(1.08);
+}

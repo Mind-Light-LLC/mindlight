@@ -1,0 +1,378 @@
+/* Background task card (Phil chat) and the running tray rows.
+ * Theme tokens only (`--ml-*`), so the card follows the morning and evening scenes the chat
+ * window renders on. No width queries: the card is a column that wraps inside the Phil window. */
+
+.card {
+  margin-top: 0.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 0.9rem 1rem;
+  border-radius: 14px;
+  border: 1px solid var(--ml-color-border-subtle);
+  background: var(--ml-color-surface-card);
+  color: var(--ml-color-text-primary);
+  font-family: 'Manrope', sans-serif;
+}
+
+.cardLive {
+  border-color: color-mix(in srgb, var(--ml-color-accent-gold) 45%, transparent);
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.kicker {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ml-color-text-muted);
+}
+
+.title {
+  margin: 0.1rem 0 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ml-color-text-primary);
+}
+
+.sub {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--ml-color-text-muted);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+  background: var(--ml-color-surface-muted);
+  color: var(--ml-color-text-primary);
+}
+
+.chipRunning {
+  background: var(--ml-color-accent-gold-soft);
+}
+
+.chipDone {
+  background: color-mix(in srgb, var(--ml-color-success) 14%, transparent);
+  color: var(--ml-color-success-ink);
+}
+
+.chipHalted {
+  background: color-mix(in srgb, var(--ml-color-danger) 12%, transparent);
+  color: var(--ml-color-danger-ink);
+}
+
+.pulse {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--ml-color-accent-gold);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    animation: none;
+  }
+}
+
+.track {
+  height: 6px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--ml-color-surface-muted);
+}
+
+.fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--ml-color-accent-gold);
+  transition: width 0.4s ease;
+}
+
+.fillDone {
+  background: var(--ml-color-success);
+}
+
+.between {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  font-size: 0.75rem;
+  color: var(--ml-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 0.3rem 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.stepLabel {
+  flex: 1;
+  min-width: 0;
+}
+
+.stepQueued {
+  color: var(--ml-color-text-muted);
+}
+
+.stepActive {
+  font-weight: 700;
+}
+
+.stepTime {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--ml-color-text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.icon {
+  flex-shrink: 0;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin-top: 0.08rem;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: 0.65rem;
+  font-weight: 800;
+  border: 1.5px solid var(--ml-color-border-strong);
+}
+
+.iconDone {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--ml-color-success) 16%, transparent);
+  color: var(--ml-color-success-ink);
+}
+
+.iconActive {
+  border: 2px solid var(--ml-color-accent-gold);
+  background: var(--ml-color-accent-gold-soft);
+}
+
+.iconStopped {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--ml-color-warning) 18%, transparent);
+  color: var(--ml-color-warning-ink);
+}
+
+.well {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 12px;
+  background: var(--ml-color-surface-muted);
+}
+
+.wellTitle {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--ml-color-border-strong);
+  background: var(--ml-color-surface-card);
+  color: var(--ml-color-text-primary);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.toggle[aria-pressed='true'] {
+  border-color: var(--ml-color-accent-gold);
+  background: var(--ml-color-accent-gold-soft);
+}
+
+.toggle:disabled {
+  cursor: default;
+}
+
+.toggle:focus-visible,
+.primary:focus-visible,
+.quiet:focus-visible,
+.link:focus-visible {
+  outline: 2px solid var(--ml-color-accent-gold);
+  outline-offset: 2px;
+}
+
+.link {
+  padding: 0;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ml-color-text-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.primary {
+  padding: 0.45rem 0.95rem;
+  border: none;
+  border-radius: 10px;
+  background: var(--ml-color-accent-gold);
+  color: var(--ml-color-accent-gold-ink);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.primary:disabled,
+.quiet:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.quiet {
+  padding: 0.4rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid var(--ml-color-border-strong);
+  background: transparent;
+  color: var(--ml-color-text-primary);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.error {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--ml-color-danger-ink);
+}
+
+/* Running tray rows, inside the background status pill. */
+
+.tray {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+}
+
+.trayRow {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.trayText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.trayTitle {
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ring {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 999px;
+  background: conic-gradient(
+    var(--ml-color-accent-gold) calc(var(--task-pct, 0) * 1%),
+    var(--ml-color-surface-muted) 0
+  );
+}
+
+/* Running tray anchor: bottom-right of the workspace, server tasks above this tab's runs. */
+.anchor {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+  width: min(24rem, calc(100% - 2.5rem));
+}
+
+.trayCard {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border-radius: 18px;
+  border: 1px solid var(--ml-color-border-strong);
+  background: var(--ml-color-surface-elevated);
+  color: var(--ml-color-text-primary);
+  box-shadow: var(--ml-shadow-soft);
+  font-family: 'Manrope', sans-serif;
+}

@@ -1,0 +1,413 @@
+-- 20260804160000_single_permissive_update_policy_nonprofits.sql
+--
+-- SECURITY. A deactivated organization admin still holds UPDATE on their
+-- organization. This file collapses public.nonprofits UPDATE to exactly ONE
+-- permissive policy per browser role, and that policy requires
+-- nonprofit_admins.status = 'active' on the org-admin branch.
+--
+-- NOT APPLIED BY THE AGENT THAT WROTE IT. Human-gated (ESCALATE-class: RLS on
+-- public.nonprofits, per .claude/rules/supabase.md). Everything below was
+-- introspected live against prod (zdcbqrqriawuutsbambd) on 2026-08-04 through
+-- psql, not read out of migration files.
+--
+-- ---------------------------------------------------------------------------
+-- WHY THE EXISTING FIX IS INERT
+--
+-- 20260803044500_require_active_admin_for_org_update.sql is APPLIED and its
+-- predicate IS live and DOES carry the status test. It changes nothing, because
+-- a SECOND permissive UPDATE policy for the same role reaches the same caller,
+-- and permissive policies are OR-combined. Both, verbatim from pg_get_expr on
+-- polqual (polwithcheck is identical on both), 2026-08-04:
+--
+--   "Nonprofit owners and admins can update their org"  FOR UPDATE TO authenticated
+--     ((owner_id = ( SELECT auth.uid() AS uid))
+--      OR (id IN ( SELECT nonprofit_admins.nonprofit_id
+--                  FROM nonprofit_admins
+--                  WHERE ((nonprofit_admins.user_id = ( SELECT auth.uid() AS uid))
+--                         AND (nonprofit_admins.status = 'active'::text)))))
+--
+--   "nonprofits_update_authenticated_norm"              FOR UPDATE TO authenticated
+--     (is_admin()
+--      OR ((owner_id = ( SELECT auth.uid() AS uid))
+--          OR (id IN ( SELECT nonprofit_admins.nonprofit_id
+--                      FROM nonprofit_admins
+--                      WHERE (nonprofit_admins.user_id = ( SELECT auth.uid() AS uid)))))
+--      OR ((owner_id = ( SELECT auth.uid() AS uid))
+--          OR (pending_owner_id = ( SELECT auth.uid() AS uid)))
+--      OR (owner_id = ( SELECT auth.uid() AS uid)))
+--
+-- The second policy's nonprofit_admins subquery filters on user_id and nothing
+-- else. A row with status 'revoked' or 'pending' satisfies it. So revocation
+-- removes an admin from every server-side surface (seven Edge reads filter on
+-- status='active') and does not remove their ability to UPDATE the organization
+-- row directly through PostgREST.
+--
+-- Provenance, from the live policy COMMENT rather than from any filename, since
+-- the normalizer builds its policy names by interpolation and no literal grep in
+-- this repo hits them (this file is the first place the name appears as text):
+--
+--   normalized 2026-08-03, OR of: Admins have full control | Nonprofit owners
+--   and admins can update their org | Owners can update their own intake data |
+--   Owners can update their own nonprofit
+--
+-- The second source is the PRE-FIX version of the policy 20260803044500
+-- replaces. 20260803044000_normalize_permissive_policies ran first and merged
+-- that predicate into _norm; 20260803044500 then dropped and recreated the
+-- original policy BESIDE the merged copy instead of replacing it. Dropping a
+-- source policy does not touch the merged copy, so the old predicate outlived
+-- the fix. 20260803044500's own header records this and deliberately left it
+-- for a separate migration under human review. This file is that migration.
+--
+-- ---------------------------------------------------------------------------
+-- SCOPE, PROVEN RATHER THAN ASSUMED
+--
+-- One query over pg_policy for every permissive policy in schema public whose
+-- role array contains anon or authenticated, grouped by (table, role, command),
+-- having count(*) > 1, returns exactly ONE row:
+--
+--   nonprofits | authenticated | w | 2 | Nonprofit owners and admins can update
+--                                        their org ++ nonprofits_update_authenticated_norm
+--
+-- So this is the only surviving normalizer residue of its kind, and closing it
+-- here closes the class. There are zero RESTRICTIVE policies on this table
+-- (7 policies total, all permissive), so nothing subtracts from the OR.
+--
+-- ---------------------------------------------------------------------------
+-- THE SHAPE, AND WHY IT IS THIS ONE
+--
+-- Two candidate shapes. The wrong one is tempting: drop _norm and keep the
+-- already-guarded "Nonprofit owners and admins can update their org". That
+-- LOOKS like keeping the safe policy, and it is a regression, because _norm is
+-- strictly wider on paths that are legitimate:
+--
+--   * is_admin() is the PLATFORM admin branch. The normalizer split the former
+--     "Admins have full control" FOR ALL policy into per-command _norm policies
+--     and there is no separate platform-admin UPDATE policy left on this table
+--     (introspected: 7 policies, none named "Admins have full control").
+--     Dropping _norm would strip platform staff of UPDATE on every organization.
+--   * pending_owner_id = auth.uid() is the ownership-transfer branch, from
+--     "Owners can update their own intake data". Dropping _norm would remove it.
+--
+-- So the correct move is the other one: keep _norm as the single policy, restore
+-- the status test on its org-admin branch, and drop the now-redundant guarded
+-- policy, whose predicate is a strict subset of the corrected _norm (owner OR
+-- active-admin, both of which _norm carries). The union of legitimate paths is
+-- preserved exactly; the only caller the table loses is a non-active admin.
+--
+-- Considered and rejected: extracting the membership test into a SECURITY
+-- DEFINER helper. It would read nonprofit_admins without depending on that
+-- table's RLS, but it creates a new definer function executable by
+-- authenticated, which is SEC-02 surface, to solve a problem that is not
+-- present (see COMPOSITION below). The inline subquery is the shape already
+-- shipped and already working.
+--
+-- The _norm NAME is kept on purpose. It preserves the normalizer's invariant
+-- (at most one permissive policy per (role, command), named
+-- <table>_<cmd>_<role>_norm), which is what keeps the Supabase linter's
+-- multiple_permissive_policies count at 0, and it means a re-run of the
+-- normalizer finds nothing to merge on this table rather than re-deriving the
+-- old predicate from two policies.
+--
+-- Downstream, stated but NOT acted on here: the entry for
+-- 20260803044000_normalize_permissive_policies in
+-- scripts/audit/migration_version_allowlist.json cites "one residual overlap
+-- (nonprofits / authenticated / UPDATE, 2 policies)" as the reason a rename of
+-- that file is not neutral. Applying THIS migration removes that residual. The
+-- allowlist is left untouched because it would then describe a state that only
+-- becomes true on apply, and a decision between rename and retire is still the
+-- owner's (dpujara@mindlight.studio, expires 2026-09-01).
+--
+-- ---------------------------------------------------------------------------
+-- VERB COVERAGE. WHAT THIS FIX COVERS AND WHAT IT DOES NOT
+--
+-- Stated explicitly because this repo has already shipped a guard that was one
+-- verb too narrow (a BEFORE UPDATE trigger defending a FOR ALL policy).
+--
+--   UPDATE  COVERED. Both USING and WITH CHECK carry the status test, so a
+--           non-active admin can neither select a row for update nor write one.
+--
+--   INSERT  NO GAP, and not because of this file. authenticated holds NO INSERT
+--           grant on public.nonprofits
+--           (has_table_privilege('authenticated','public.nonprofits','INSERT')
+--           = false), and the only INSERT policy,
+--           nonprofits_insert_authenticated_norm, is WITH CHECK (is_admin()),
+--           which is platform staff, not org admins. An org admin of any status
+--           cannot INSERT.
+--
+--   DELETE  NO GAP, same two reasons. No DELETE grant for authenticated, and
+--           nonprofits_delete_authenticated_norm is USING (is_admin()).
+--
+--   SELECT  NO GAP, and no test is possible or wanted. Both SELECT policies
+--           reduce to true (nonprofits_select_anon_norm is (true OR true),
+--           nonprofits_select_authenticated_norm is (is_admin() OR true OR
+--           true)). Organization rows are a deliberate public-read surface, the
+--           discovery map. A revoked admin reading an organization sees exactly
+--           what an anonymous visitor sees, so SELECT confers nothing that
+--           revocation should have taken away. Gating SELECT here would break
+--           the public map, not close a hole.
+--
+--   FOR ALL No policy on this table is FOR ALL. All seven are single-command,
+--           so there is no verb hiding behind an ALL that this file misses.
+--
+-- The four triggers on public.nonprofits are NOT a backstop for this hole and
+-- must not be read as one. tr_enforce_nonprofit_owner_column (BEFORE INSERT OR
+-- UPDATE OR DELETE) guards only changes to owner_id; it never consults
+-- nonprofit_admins, so it lets a revoked admin edit every other column.
+-- tr_audit_nonprofits and tr_public_map_items_nonprofits are AFTER triggers and
+-- authorize nothing. prevent_mass_delete_nonprofits is DELETE-only. This file
+-- performs no DML, creates no trigger, and needs none of the disable and
+-- re-enable workaround in .claude/rules/supabase.md.
+--
+-- ---------------------------------------------------------------------------
+-- COMPOSITION. THE LAYERS THIS FIX'S SAFETY DEPENDS ON, EACH INTROSPECTED
+--
+--   1. authenticated must be able to EXECUTE public.is_admin(), or platform
+--      staff lose UPDATE. VERIFIED: has_function_privilege('authenticated',
+--      'public.is_admin()', 'EXECUTE') = true. anon = false.
+--      public.is_admin() is SECURITY DEFINER, search_path 'public', and returns
+--      (role = 'admin') from public.profiles for auth.uid(). It reads a real
+--      column, not user_metadata, so SEC-05 is not implicated. It returns NULL
+--      rather than false when the caller has no profiles row; NULL inside an OR
+--      is not a grant, so that pre-existing wart cannot open this policy.
+--
+--   2. The org-admin branch reads public.nonprofit_admins, and RLS on THAT
+--      table applies inside this policy's subquery. If it hid the caller's own
+--      row, every active admin would silently lose org UPDATE. VERIFIED: RLS is
+--      enabled on public.nonprofit_admins and its only SELECT policy is
+--      "Users can view own admin records" USING (user_id = auth.uid()) TO
+--      PUBLIC, which is exactly the row set the subquery already filters to.
+--      VERIFIED: has_table_privilege('authenticated','public.nonprofit_admins',
+--      'SELECT') = true. Narrowing either one later breaks active admins closed,
+--      not open, but it breaks them. This dependency is now part of the claim.
+--
+--   3. anon must not reach UPDATE on public.nonprofits. VERIFIED:
+--      has_table_privilege('anon','public.nonprofits','UPDATE') = false, and
+--      information_schema.column_privileges returns 0 UPDATE rows for anon on
+--      this table, so there is no column-level back door either. This is what
+--      makes dropping the anon policy below a no-op today rather than a
+--      behavior change.
+--
+--   4. service_role and Edge functions are unaffected. VERIFIED: pg_roles
+--      rolbypassrls is true for service_role and postgres, false for anon and
+--      authenticated. No policy on this table is consulted for service_role.
+--
+--   5. Nobody loses access on the day this is applied. VERIFIED: all 4 rows in
+--      public.nonprofit_admins are status='active' (3 role='admin', 1
+--      role='owner'), and 0 of the 6 rows in public.nonprofits carry a
+--      pending_owner_id. The status column is text NOT NULL DEFAULT 'active'
+--      with CHECK (status IN ('active','pending','revoked')), so 'revoked' is a
+--      value the schema names, not a hypothetical.
+--
+-- ---------------------------------------------------------------------------
+-- THE ANON POLICY, AND WHY IT IS DROPPED RATHER THAN NARROWED
+--
+-- nonprofits_update_anon_norm is live FOR UPDATE TO anon with
+--
+--   ((owner_id = ( SELECT auth.uid() AS uid))
+--    OR (id IN ( SELECT nonprofit_admins.nonprofit_id FROM nonprofit_admins
+--                WHERE (nonprofit_admins.user_id = ( SELECT auth.uid() AS uid))))
+--    OR ((owner_id = ( SELECT auth.uid() AS uid))
+--        OR (pending_owner_id = ( SELECT auth.uid() AS uid))))
+--
+-- It is unreachable today, by composition item 3 above, and its predicate is
+-- additionally false for a null auth.uid(). It is dropped, not narrowed,
+-- because its entire content is the status-test-free admin branch this file
+-- exists to remove, and because "unreachable" here rests wholly on the absence
+-- of a grant. A future `grant update ... to anon`, or a normalizer re-run, would
+-- silently re-arm it. With no anon UPDATE policy at all, RLS default-deny
+-- covers that case instead: adding a grant back would grant nothing.
+--
+-- Dropping it removes no working flow. No caller can exercise it now, and there
+-- is no anon-context write path to public.nonprofits anywhere in the repo.
+--
+-- ---------------------------------------------------------------------------
+-- END STATE, WHICH IS THE THING TO VERIFY AFTER APPLYING
+--
+--   public.nonprofits UPDATE: exactly ONE permissive policy for authenticated,
+--   ZERO for anon. A revoked or pending org admin is denied. An active org
+--   admin, an organization owner, a pending owner and a platform admin are not.
+
+begin;
+
+-- 1. The guarded policy 20260803044500 created. Redundant once _norm is
+--    corrected below: its predicate (owner OR active admin) is a strict subset
+--    of the corrected _norm. Dropped so that exactly one permissive UPDATE
+--    policy remains for authenticated.
+drop policy if exists "Nonprofit owners and admins can update their org" on public.nonprofits;
+
+-- 2. The normalizer's merged UPDATE policy, recreated with the same union of
+--    legitimate paths and the status test restored on the org-admin branch.
+--    Duplicate owner_id disjuncts from the four merged sources are collapsed;
+--    that is an identity, not a narrowing.
+drop policy if exists "nonprofits_update_authenticated_norm" on public.nonprofits;
+
+create policy "nonprofits_update_authenticated_norm"
+  on public.nonprofits for update to authenticated
+  using (
+    public.is_admin()
+    or owner_id = (select auth.uid())
+    or pending_owner_id = (select auth.uid())
+    or id in (
+      select nonprofit_admins.nonprofit_id
+      from public.nonprofit_admins
+      where nonprofit_admins.user_id = (select auth.uid())
+        and nonprofit_admins.status = 'active'
+    )
+  )
+  with check (
+    public.is_admin()
+    or owner_id = (select auth.uid())
+    or pending_owner_id = (select auth.uid())
+    or id in (
+      select nonprofit_admins.nonprofit_id
+      from public.nonprofit_admins
+      where nonprofit_admins.user_id = (select auth.uid())
+        and nonprofit_admins.status = 'active'
+    )
+  );
+
+comment on policy "nonprofits_update_authenticated_norm" on public.nonprofits is
+  'normalized 2026-08-03, OR of: Admins have full control | Nonprofit owners and admins can update their org | Owners can update their own intake data | Owners can update their own nonprofit. Corrected 2026-08-04 by 20260804160000: the org-admin branch now requires nonprofit_admins.status = ''active'', and the redundant policy "Nonprofit owners and admins can update their org" was dropped so this is the only permissive UPDATE policy for authenticated on this table.';
+
+-- 3. The anon UPDATE policy. Unreachable (anon holds no UPDATE grant, table or
+--    column level) and its only content is the status-test-free admin branch.
+--    Dropped so that re-adding a grant would grant nothing.
+drop policy if exists "nonprofits_update_anon_norm" on public.nonprofits;
+
+commit;
+
+-- ---------------------------------------------------------------------------
+-- POST-APPLY VERIFICATION, run all five
+--
+--   1. Structure. Expect exactly one row, authenticated, with the status test on
+--      BOTH expressions. A WITH CHECK that lost the test would let a revoked
+--      admin write rows it cannot read.
+--        select polname,
+--               (select string_agg(r.rolname, ',') from pg_roles r
+--                 where r.oid = any(polroles)) as roles,
+--               pg_get_expr(polqual, polrelid)      as using_expr,
+--               pg_get_expr(polwithcheck, polrelid) as check_expr
+--        from pg_policy
+--        where polrelid = 'public.nonprofits'::regclass and polcmd = 'w';
+--
+--   2. No multi-policy triple survives anywhere for a browser role.
+--        select c.relname, r.rolname, pol.polcmd, count(*)
+--        from pg_policy pol
+--        join pg_class c on c.oid = pol.polrelid
+--        join pg_namespace n on n.oid = c.relnamespace
+--        join pg_roles r on r.oid = any(pol.polroles)
+--        where n.nspname = 'public' and pol.polpermissive
+--          and r.rolname in ('anon','authenticated')
+--        group by 1,2,3 having count(*) > 1;
+--      Expect 0 rows.
+--
+--   3. An ACTIVE org admin who is not the owner can still edit the
+--      organization from the workspace. Check this FIRST; it is the flow that
+--      breaks if the predicate is wrong.
+--
+--   4. The organization OWNER, and a PLATFORM admin, can still edit.
+--
+--   5. The hole is actually shut. In a transaction, set one non-owner admin's
+--      nonprofit_admins.status to 'revoked', confirm that user's UPDATE of
+--      public.nonprofits now fails with 42501, then ROLL BACK. Four live rows,
+--      so this is checkable by hand. Confirm the same user can still READ the
+--      organization, because SELECT is public and untouched.
+--
+-- ---------------------------------------------------------------------------
+-- ROLLBACK. Restores the exact pre-apply live state, INCLUDING THE HOLE.
+--
+-- Use this only if the fix misbehaves, and understand what it restores: a
+-- revoked or pending org admin regains UPDATE on the organization row. Prefer
+-- narrowing the corrected policy over reverting to two policies.
+--
+--   begin;
+--
+--   drop policy if exists "nonprofits_update_authenticated_norm" on public.nonprofits;
+--
+--   create policy "nonprofits_update_authenticated_norm"
+--     on public.nonprofits for update to authenticated
+--     using (
+--       is_admin()
+--       or ((owner_id = (select auth.uid()))
+--           or (id in (select nonprofit_admins.nonprofit_id
+--                      from nonprofit_admins
+--                      where nonprofit_admins.user_id = (select auth.uid()))))
+--       or ((owner_id = (select auth.uid()))
+--           or (pending_owner_id = (select auth.uid())))
+--       or (owner_id = (select auth.uid()))
+--     )
+--     with check (
+--       is_admin()
+--       or ((owner_id = (select auth.uid()))
+--           or (id in (select nonprofit_admins.nonprofit_id
+--                      from nonprofit_admins
+--                      where nonprofit_admins.user_id = (select auth.uid()))))
+--       or ((owner_id = (select auth.uid()))
+--           or (pending_owner_id = (select auth.uid())))
+--       or (owner_id = (select auth.uid()))
+--     );
+--
+--   comment on policy "nonprofits_update_authenticated_norm" on public.nonprofits is
+--     'normalized 2026-08-03, OR of: Admins have full control | Nonprofit owners and admins can update their org | Owners can update their own intake data | Owners can update their own nonprofit';
+--
+--   create policy "Nonprofit owners and admins can update their org"
+--     on public.nonprofits for update to authenticated
+--     using (
+--       owner_id = (select auth.uid())
+--       or id in (select nonprofit_admins.nonprofit_id
+--                 from nonprofit_admins
+--                 where nonprofit_admins.user_id = (select auth.uid())
+--                   and nonprofit_admins.status = 'active')
+--     )
+--     with check (
+--       owner_id = (select auth.uid())
+--       or id in (select nonprofit_admins.nonprofit_id
+--                 from nonprofit_admins
+--                 where nonprofit_admins.user_id = (select auth.uid())
+--                   and nonprofit_admins.status = 'active')
+--     );
+--
+--   create policy "nonprofits_update_anon_norm"
+--     on public.nonprofits for update to anon
+--     using (
+--       (owner_id = (select auth.uid()))
+--       or (id in (select nonprofit_admins.nonprofit_id
+--                  from nonprofit_admins
+--                  where nonprofit_admins.user_id = (select auth.uid())))
+--       or ((owner_id = (select auth.uid()))
+--           or (pending_owner_id = (select auth.uid())))
+--     )
+--     with check (
+--       (owner_id = (select auth.uid()))
+--       or (id in (select nonprofit_admins.nonprofit_id
+--                  from nonprofit_admins
+--                  where nonprofit_admins.user_id = (select auth.uid())))
+--       or ((owner_id = (select auth.uid()))
+--           or (pending_owner_id = (select auth.uid())))
+--     );
+--
+--   comment on policy "nonprofits_update_anon_norm" on public.nonprofits is
+--     'normalized 2026-08-03, OR of: Nonprofit owners and admins can update their org | Owners can update their own intake data';
+--
+--   commit;
+--
+-- ---------------------------------------------------------------------------
+-- NOT CHANGED HERE, on purpose
+--
+--   * nonprofit_admins.role is still not consulted. An active row with
+--     role='member' confers the same org UPDATE as role='owner'. That is a
+--     product decision about the role ladder, not a status test, and
+--     20260803044500 already recorded it. Widening or narrowing it silently
+--     here would be exactly the kind of ride-along this file is fixing.
+--   * SELECT on public.nonprofits stays public. See VERB COVERAGE.
+--   * is_admin() still returns NULL for a caller with no profiles row.
+--     Pre-existing, and harmless inside an OR.
+--   * The same missing-status-test shape on nonprofit_board's write predicate
+--     (keyed on nonprofit_team membership) is named in 20260803044000 and is a
+--     different table with a different blast radius.
+--
+-- Expected posture movement (npm run security:posture): NONE. This policy is
+-- FOR UPDATE so it was never a SEC-01 finding, and this file changes no grant
+-- so SEC-06 is unmoved. A flat posture number does not mean this did nothing;
+-- no live detector measures two-permissive-policies-on-one-verb, which is why
+-- the hole survived four audits.

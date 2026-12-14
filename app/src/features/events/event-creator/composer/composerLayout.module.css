@@ -1,0 +1,56 @@
+/**
+ * The composer body: the form beside the live poster, or stacked when the sheet
+ * is too narrow to hold both.
+ *
+ * WHY THIS IS A CONTAINER QUERY AND NOT A MEDIA QUERY. The column count depends
+ * on how wide the SHEET is, and the sheet is capped well below the window, so a
+ * window-width query answers a different question than the one the layout asks.
+ * The previous `window >= 640px` test got it wrong in both directions: on a
+ * 700px window it kept two columns and squeezed the form to about 260px, and on
+ * a 1024px window the sheet was the whole screen because the cap had no
+ * viewport-relative arm at all.
+ */
+
+.body {
+  container-type: inline-size;
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: start;
+}
+
+/*
+ * 730px of content box is the narrowest the pair reads well: a 300px poster, a
+ * 1.75rem gap, and a form column still wide enough for the three date and time
+ * fields, which wrap themselves below about 27rem.
+ */
+@container (min-width: 730px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+  }
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  min-width: 0;
+}
+
+/*
+ * The poster keeps its own light palette on purpose: it is what the GUEST will
+ * see, and the public event page is light. Framed so a light card on a dark
+ * sheet reads as a preview of something else rather than a component that
+ * forgot to theme. Capped when stacked, so a one-column sheet does not stretch
+ * a phone-shaped poster across its full width.
+ */
+.preview {
+  border-radius: 18px;
+  padding: 0.5rem;
+  max-width: 340px;
+  width: 100%;
+}

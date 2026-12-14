@@ -1,0 +1,177 @@
+/**
+ * PhilStepStream — checklist chrome inside an assistant message bubble.
+ *
+ * Composes with `MlGlassPanel` (variant="panel") for the outer surface.
+ * Every color reads a scene token (with the old light literal as fallback)
+ * so the checklist follows the workspace's morning/evening switch along with
+ * the rest of the now scene-native chat surface.
+ */
+
+.root {
+  padding: 0.65rem 0.85rem 0.75rem;
+  margin: 0.5rem 0 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.eyebrow {
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ml-color-accent-gold, rgba(161, 98, 7, 0.92));
+  margin-bottom: 0.05rem;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.36rem 0.45rem;
+  border-radius: 8px;
+  background: var(--ml-color-surface-card, rgba(255, 255, 255, 0.42));
+  border: 1px solid var(--ml-color-border-subtle, rgba(15, 23, 42, 0.06));
+}
+
+.itemHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.iconSlot {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.label {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  color: var(--ml-color-text-primary, #1e293b);
+  word-break: break-word;
+}
+
+.duration {
+  flex-shrink: 0;
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: var(--ml-color-text-muted, #64748b);
+}
+
+.summary {
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: var(--ml-color-text-muted, #475569);
+  padding-left: 1.4rem;
+}
+
+.error {
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: var(--ml-color-danger, #b91c1c);
+  padding-left: 1.4rem;
+  font-weight: 500;
+}
+
+.evidenceRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  padding-left: 1.4rem;
+  margin-top: 0.1rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.55rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.12rem 0.4rem;
+  border-radius: 999px;
+  margin-left: 0.4rem;
+}
+
+.badgeAdhoc {
+  background: color-mix(in srgb, var(--ml-color-info, #3b82f6) 10%, transparent);
+  color: var(--ml-color-info, #1d4ed8);
+  border: 1px solid color-mix(in srgb, var(--ml-color-info, #3b82f6) 30%, transparent);
+}
+
+.badgeSkipped {
+  background: var(--ml-color-bg-muted, rgba(148, 163, 184, 0.18));
+  color: var(--ml-color-text-muted, #475569);
+  border: 1px solid var(--ml-color-border-strong, rgba(148, 163, 184, 0.4));
+}
+
+/* Status-specific colours for the icon + label. */
+.statusPending .label {
+  color: var(--ml-color-text-muted, #94a3b8);
+  font-weight: 500;
+}
+
+.statusInProgress .label {
+  color: var(--ml-color-text-primary, #0f172a);
+}
+
+.statusComplete .label {
+  color: var(--ml-color-text-primary, #0f172a);
+}
+
+.statusFailed .label {
+  color: var(--ml-color-danger, #991b1b);
+}
+
+.iconPending {
+  color: color-mix(in srgb, var(--ml-color-text-muted, #cbd5e1) 55%, transparent);
+}
+
+.iconInProgress {
+  color: var(--ml-color-accent-gold, #c6a14e);
+  animation: spinSlow 1.2s linear infinite;
+}
+
+.iconComplete {
+  color: var(--ml-color-success, #16a34a);
+}
+
+.iconFailed {
+  color: var(--ml-color-danger, #dc2626);
+}
+
+.skipped {
+  opacity: 0.55;
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iconInProgress {
+    animation: none;
+  }
+}

@@ -1,0 +1,161 @@
+/* World Lens: the left-panel section accents and the top-right legend chip,
+   drawn as the approved mockup draws them. Glass comes from the shared
+   discoveryGlassPanel class; the ramp's blues are data encoding. */
+
+.sectionHeader {
+  color: #38bdf8;
+}
+
+.dot {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  margin-top: 0.22rem;
+  border-radius: 999px;
+  background: #0ea5e9;
+}
+
+.dotOff {
+  background: rgba(245, 239, 224, 0.3);
+}
+
+.dotActive {
+  background: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+}
+
+.itemActive {
+  background: rgba(14, 165, 233, 0.18);
+  color: #7cc4f0;
+}
+
+.status {
+  margin: 0.2rem 0.55rem 0.1rem;
+  color: rgba(245, 239, 224, 0.5);
+  font-size: 0.56rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.statusAction {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #d4af37;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.legend {
+  position: absolute;
+  top: 4.5rem;
+  right: 1rem;
+  z-index: 6;
+  width: min(15.75rem, calc(100vw - 2rem));
+  padding: 0.7rem 0.85rem 0.75rem;
+  border-radius: 0.95rem;
+  color: rgba(245, 239, 224, 0.82);
+  font-family: 'Manrope', system-ui, sans-serif;
+  pointer-events: auto;
+}
+
+.legendHead {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.eyebrow {
+  color: #38bdf8;
+  font-size: 0.54rem;
+  font-weight: 1000;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.legendClose {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(245, 239, 224, 0.1);
+  color: rgba(245, 239, 224, 0.8);
+  cursor: pointer;
+}
+
+.legendTitle {
+  margin: 0.3rem 0 0;
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.rampBar {
+  height: 8px;
+  margin-top: 0.55rem;
+  border-radius: 999px;
+}
+
+.rampLabels {
+  display: flex;
+  justify-content: space-between;
+  margin: 0.3rem 0 0;
+  padding: 0;
+  color: rgba(245, 239, 224, 0.7);
+  font-size: 0.56rem;
+  font-weight: 700;
+  list-style: none;
+}
+
+.noData {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  margin: 0.5rem 0 0;
+  color: rgba(245, 239, 224, 0.55);
+  font-size: 0.56rem;
+  font-weight: 700;
+}
+
+.hatchSwatch {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 12px;
+  height: 8px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(245, 239, 224, 0.35) 0 2px,
+    transparent 2px 4px
+  );
+}
+
+.source {
+  margin: 0.5rem 0 0;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(245, 239, 224, 0.6);
+  font-size: 0.56rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.source a {
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: underline;
+}
+
+.seriesCode {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.54rem;
+}

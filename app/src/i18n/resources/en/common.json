@@ -1,0 +1,11 @@
+{
+  "desktop": {
+    "requiredTitle": "Your workspace needs a wider window",
+    "requiredBody": "This browser window is too narrow for the workspace. Widen it, or open this page in a full browser on a laptop or tablet.",
+    "visitOnLaptop": "Return with a wider window to continue.",
+    "viewNarrativeWork": "Watch our films",
+    "contactStrategicSupport": "Email us"
+  },
+  "language": "Language",
+  "logOut": "Log out"
+}

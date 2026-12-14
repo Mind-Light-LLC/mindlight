@@ -1,0 +1,1432 @@
+.section {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  background: transparent;
+  color: #161411;
+  padding: clamp(28px, 3.5vh, 40px) clamp(18px, 4vw, 48px) clamp(56px, 8vh, 84px);
+  box-sizing: border-box;
+  font-family:
+    'Manrope',
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+}
+
+.inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.headerRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+}
+
+.eyebrow {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8f6b21;
+  margin-bottom: 8px;
+}
+
+.heading {
+  margin: 0;
+  font-size: clamp(1.9rem, 3.1vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.024em;
+  color: #161411;
+}
+
+.subcopy {
+  margin: 10px 0 0;
+  max-width: 540px;
+  font-size: 0.98rem;
+  line-height: 1.56;
+  color: #544d43;
+}
+
+.splitGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: clamp(24px, 3.6vw, 44px);
+  align-items: stretch;
+}
+
+.tabStack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.benefitTab {
+  position: relative;
+  width: 100%;
+  text-align: left;
+  padding: 16px 20px;
+  border-radius: 18px;
+  border: 1.5px solid rgba(182, 166, 138, 0.36);
+  background: rgba(255, 253, 248, 0.62);
+  color: #161411;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition:
+    border-color 240ms ease,
+    background-color 240ms ease;
+}
+
+.benefitTab:hover,
+.benefitTab:focus-visible {
+  border-color: rgba(194, 171, 127, 0.62);
+  outline: none;
+}
+
+.benefitTabActive {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(184, 142, 45, 0.72);
+  box-shadow:
+    0 20px 44px rgba(24, 18, 9, 0.1),
+    0 2px 6px rgba(24, 18, 9, 0.04),
+    inset 4px 0 0 #b88e2d;
+}
+
+.benefitTabActive:hover,
+.benefitTabActive:focus-visible {
+  border-color: rgba(184, 142, 45, 0.82);
+}
+
+.activeBubbleBg {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1.5px solid rgba(184, 142, 45, 0.72);
+  box-shadow:
+    0 20px 44px rgba(24, 18, 9, 0.1),
+    0 2px 6px rgba(24, 18, 9, 0.04),
+    inset 4px 0 0 #b88e2d;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.tabInner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.tabDetailMotion {
+  overflow: hidden;
+}
+
+.tabTopRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.tabTitleGroup {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.tabIconMedallion {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: transparent;
+  border: 0;
+  color: #b88e2d;
+  transition:
+    color 200ms ease,
+    transform 200ms ease;
+}
+
+.tabIconMedallionActive {
+  background: transparent;
+  border: 0;
+  color: #9e7216;
+  transform: scale(1.06);
+}
+
+.tabTitle {
+  margin: 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.28rem;
+  font-weight: 500;
+  line-height: 1.15;
+  color: #161411;
+}
+
+.tabTagline {
+  margin: 2px 0 0;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: #625a4e;
+}
+
+.tabIndex {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #9b8e7a;
+}
+
+.benefitTabActive .tabIndex {
+  color: #8f6b21;
+}
+
+.tabDetail {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #efe8dc;
+}
+
+.tabBody {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #3a342c;
+}
+
+.impactGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.impactCell {
+  position: relative;
+  overflow: hidden;
+  padding: 8px 11px;
+  border-radius: 12px;
+  background-color: #f7f0e2;
+  background-image:
+    linear-gradient(135deg, rgba(252, 248, 239, 0.86) 0%, rgba(246, 237, 219, 0.78) 100%),
+    url('/images/login-gold-backdrop.jpg');
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(196, 174, 134, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.impactFigure {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: #161411;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.impactLabel {
+  font-size: 0.76rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #3f382e;
+}
+
+/* Right-hand Painterly Visual Stage — lighter visual weight + buoyant bubble motion */
+.stageWrap {
+  position: relative;
+  border-radius: 26px;
+  overflow: hidden;
+  height: 496px;
+  background-color: #2f2416;
+  background-image:
+    radial-gradient(ellipse at 24% 82%, rgba(226, 191, 92, 0.28) 0%, transparent 58%),
+    linear-gradient(135deg, #2d2215 0%, #5b4426 48%, #a67f3c 78%, #3c2e1c 100%);
+  box-shadow:
+    0 14px 36px rgba(24, 18, 9, 0.1),
+    inset 0 0 0 1px rgba(255, 244, 216, 0.28);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px;
+}
+
+.stageBackdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.38;
+  pointer-events: none;
+  user-select: none;
+}
+
+.stageHeader {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stageBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 252, 245, 0.16);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 244, 216, 0.34);
+  color: #fffaf0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.stageBody {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: grid;
+  align-items: center;
+  padding: 14px 0 4px;
+}
+
+.stageBubbleSlot {
+  grid-area: 1 / 1;
+  width: 100%;
+  transform-origin: center center;
+  will-change: opacity, transform;
+}
+
+.visualScene {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sceneCard {
+  background: rgba(255, 253, 249, 0.96);
+  color: #161411;
+  border-radius: 22px;
+  padding: 18px 20px;
+  height: 400px;
+  border: 1px solid rgba(255, 250, 238, 0.75);
+  box-shadow:
+    0 12px 30px rgba(18, 13, 6, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.sceneCardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sceneEyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #7c6f5c;
+}
+
+.scenePillGold {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f8eed4;
+  color: #845e13;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.scenePillGreen {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #e4f7ec;
+  color: #156d3c;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.sceneHeading {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.32rem;
+  font-weight: 500;
+  color: #161411;
+  line-height: 1.2;
+}
+
+.sceneMetaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #5b5349;
+}
+
+.sceneDivider {
+  height: 1px;
+  background: #ece4d6;
+  margin: 2px 0;
+}
+
+.approvalFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.approverBadge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.approverAvatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: #161411;
+  color: #f3d57a;
+  font-size: 11px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.approverName {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #161411;
+}
+
+.approverRole {
+  font-size: 11px;
+  color: #6b6358;
+}
+
+.approvalBtns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btnGhost {
+  padding: 7px 12px;
+  border-radius: 9px;
+  border: 1px solid #ddd5c6;
+  background: #fffdf9;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #464037;
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.btnGhost:hover {
+  border-color: #bfb39c;
+  color: #161411;
+}
+
+.btnApprove {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 9px;
+  border: 0;
+  background: #161411;
+  color: #fcfbf8;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    box-shadow 180ms ease,
+    background 160ms ease;
+}
+
+.btnApprovePressed {
+  transform: scale(0.96);
+  background: #2c2416;
+  box-shadow: 0 0 0 4px rgba(235, 201, 105, 0.42);
+}
+
+.btnDone {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 9px;
+  background: #e4f7ec;
+  color: #156d3c;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.stepTrack {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.stepChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(18, 14, 9, 0.56);
+  border: 1px solid rgba(255, 244, 214, 0.16);
+  color: rgba(250, 244, 232, 0.64);
+  font-size: 11px;
+  font-weight: 600;
+  transition:
+    background 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease;
+}
+
+.stepChipActive {
+  background: rgba(235, 201, 105, 0.22);
+  border-color: rgba(243, 213, 122, 0.72);
+  color: #fff6de;
+}
+
+.stepChipDone {
+  background: rgba(22, 163, 74, 0.24);
+  border-color: rgba(134, 239, 172, 0.55);
+  color: #dcfce7;
+}
+
+.stepArrow {
+  color: rgba(250, 244, 232, 0.45);
+  font-size: 11px;
+}
+
+.pulseGreenDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #4ade80;
+  box-shadow: 0 0 10px rgba(74, 222, 128, 0.85);
+  flex-shrink: 0;
+}
+
+.sceneQuietBar {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: rgba(18, 14, 9, 0.72);
+  border: 1px solid rgba(255, 244, 214, 0.18);
+  color: rgba(252, 248, 238, 0.9);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.pulseGoldDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #ebc969;
+  box-shadow: 0 0 10px rgba(235, 201, 105, 0.8);
+  flex-shrink: 0;
+}
+
+/* Security Vault Visual */
+.vaultBoundary {
+  background: #fffdf9;
+  color: #161411;
+  border-radius: 18px;
+  padding: 18px 20px;
+  border: 1.5px solid rgba(212, 175, 55, 0.55);
+  box-shadow: 0 22px 48px rgba(10, 7, 3, 0.36);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.vaultHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.vaultTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #161411;
+}
+
+.vaultGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.vaultItem {
+  padding: 11px 12px;
+  border-radius: 11px;
+  background: #faf6ee;
+  border: 1px solid #e9e1d3;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.vaultItem strong {
+  font-size: 12px;
+  color: #161411;
+}
+
+.vaultItem span {
+  font-size: 11px;
+  color: #6b6358;
+}
+
+.blockedBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: rgba(18, 14, 9, 0.78);
+  border: 1px solid rgba(235, 201, 105, 0.3);
+  color: #f7eed6;
+  font-size: 12px;
+}
+
+/* Security Phil Chat Window Refusal Stage */
+.philChatWindow {
+  padding: 14px 16px 13px;
+  gap: 10px;
+  background: #fffdf8;
+}
+
+.philChatHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid #efe7d8;
+}
+
+.philChatBrand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.secPhilOrb {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #161411;
+  box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.35);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.secPhilLogo {
+  width: 13px;
+  height: 13px;
+  object-fit: contain;
+}
+
+.philChatBrandText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.philChatTitle {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #161411;
+}
+
+.philChatScope {
+  font-size: 10px;
+  color: #7c6f5c;
+}
+
+.philSessionUser {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 9px 3px 4px;
+  border-radius: 999px;
+  background: #faf6ee;
+  border: 1px solid #e7dfd0;
+}
+
+.philSessionAvatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.philSessionMeta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.philSessionName {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #161411;
+}
+
+.philSessionRole {
+  font-size: 9.5px;
+  color: #7c6f5c;
+}
+
+.secTabRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.philThreadBody {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 2px 2px 4px;
+}
+
+.philUserTurn {
+  align-self: flex-end;
+  max-width: 86%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.philUserBubble {
+  padding: 8px 12px;
+  border-radius: 16px 16px 4px 16px;
+  background: #f2ebe0;
+  border: 1px solid #e5dccb;
+  color: #161411;
+  font-size: 11.5px;
+  line-height: 1.42;
+}
+
+.philTurnTime {
+  font-size: 9.5px;
+  color: #847765;
+  padding-right: 4px;
+}
+
+.philAssistantTurn {
+  align-self: flex-start;
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.philAssistantBody {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.philAssistantText {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.42;
+  color: #161411;
+}
+
+.philRlsChip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 9px;
+  background: #fdf2f2;
+  border: 1px solid rgba(180, 35, 24, 0.22);
+  color: #912018;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.philRlsChip code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9.5px;
+  background: rgba(180, 35, 24, 0.08);
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+
+.philRlsDivider {
+  opacity: 0.45;
+}
+
+.philRlsReq {
+  color: #6b6358;
+  font-weight: 500;
+}
+
+.philAssistantFollowup {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.42;
+  color: #464037;
+}
+
+.philActionChips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.philSuggestionChip {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid #d5cab5;
+  background: #ffffff;
+  color: #161411;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(22, 20, 17, 0.05);
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.philSuggestionChip:hover {
+  border-color: #b88e2d;
+  background: #faf6ee;
+}
+
+.philComposerBar {
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 7px 6px 10px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #e4dccb;
+  box-shadow: 0 2px 8px rgba(22, 20, 17, 0.04);
+}
+
+.philComposerPlus {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  color: #7c6f5c;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.philComposerPlaceholder {
+  flex: 1;
+  font-size: 11px;
+  color: #9b8e7a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.philComposerSend {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #e9e2d4;
+  color: #6b6358;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+/* Governance Approval Queue */
+.govQueueCard {
+  padding: 18px 20px;
+  gap: 11px;
+}
+
+.govTabRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.govQueueTab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 9px;
+  border-radius: 10px;
+  border: 1px solid #e9e1d3;
+  background: #faf6ee;
+  color: #5b5349;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.govQueueTabActive {
+  background: #ffffff;
+  border-color: #c8b691;
+  color: #161411;
+  box-shadow: 0 3px 10px rgba(22, 20, 17, 0.06);
+}
+
+.govQueueDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.govQueueLabel {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+
+.govChipGold,
+.govChipGreen,
+.govChipMuted {
+  margin-left: auto;
+  padding: 2px 6px;
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.govChipGold {
+  background: #f8eed4;
+  color: #845e13;
+}
+
+.govChipGreen {
+  background: #e4f7ec;
+  color: #156d3c;
+}
+
+.govChipMuted {
+  background: #ece6da;
+  color: #6b6358;
+}
+
+.govTitleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.govTitleRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.govHeading {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.18rem;
+  font-weight: 500;
+  color: #161411;
+  line-height: 1.2;
+}
+
+.govAmount {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: #161411;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.govPolicyRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.govPolicyPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.govCustodyRow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  color: #5b5349;
+}
+
+.govMiniAvatar {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid rgba(22, 20, 17, 0.14);
+}
+
+.govDiffBox {
+  background: #faf6ee;
+  border: 1px solid #e7dfd0;
+  border-radius: 10px;
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.govDiffRow {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.govDiffTagBefore,
+.govDiffTagAfter {
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+
+.govDiffTagBefore {
+  background: #ece5d7;
+  color: #6b6358;
+}
+
+.govDiffText {
+  color: #6b6358;
+}
+
+.govDiffTextStrong {
+  color: #161411;
+  font-weight: 600;
+}
+
+.govResetBtn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid #ddd5c6;
+  background: #fffdf9;
+  color: #5b5349;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.govResetBtn:hover {
+  border-color: #bfb39c;
+  color: #161411;
+}
+
+/* Auditability Live Activity Ledger */
+.auditLedgerCard {
+  padding: 15px 16px;
+  gap: 8px;
+}
+
+.auditLivePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #e4f7ec;
+  color: #156d3c;
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.auditFilterStrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.auditFilterBtn {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid #e6decb;
+  background: #faf6ee;
+  color: #5b5349;
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.auditFilterBtn:hover {
+  border-color: #cfc3ab;
+  color: #161411;
+}
+
+.auditFilterBtnAllActive {
+  background: #161411;
+  border-color: #161411;
+  color: #fffdf9;
+}
+
+.auditFilterBtnAllActive:hover {
+  color: #fffdf9;
+}
+
+.auditFeedList {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.auditItemWrap {
+  border-radius: 10px;
+  border: 1px solid #efe8da;
+  background: #fffdf9;
+  overflow: hidden;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.auditItemWrapActive {
+  border-color: #dcd1bc;
+  background: #fdfaf3;
+  box-shadow: 0 3px 10px rgba(22, 20, 17, 0.06);
+}
+
+.auditRowBtn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 9px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.auditAvatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid rgba(22, 20, 17, 0.12);
+}
+
+.auditRowMain {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.auditActorLine {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  min-width: 0;
+}
+
+.auditActorName {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #161411;
+  white-space: nowrap;
+}
+
+.auditActorRole {
+  font-size: 10px;
+  color: #7c6f5c;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.auditActionText {
+  font-size: 11px;
+  color: #2f2a23;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.auditRowMeta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.auditWsBadge {
+  padding: 2px 6px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.auditTime {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #464037;
+  min-width: 44px;
+  text-align: right;
+}
+
+.auditReceipt {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  color: #847765;
+}
+
+.auditDrawer {
+  margin: 0 8px 7px 38px;
+  padding: 6px 9px;
+  border-radius: 7px;
+  background: #faf6ee;
+  border-left: 2px solid #6d28d9;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.auditDrawerLine {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  color: #2f2a23;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.auditDrawerIcon {
+  color: #7c6f5c;
+  flex-shrink: 0;
+}
+
+.auditDrawerReceipt {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  color: #156d3c;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.auditVerifiedIcon {
+  color: #16a34a;
+  flex-shrink: 0;
+}
+
+.auditHash {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9.5px;
+  color: #5b5349;
+}
+
+/* Benefits Live Network Sync */
+.benefitsCard {
+  padding: 16px 18px;
+  gap: 10px;
+}
+
+.benefitsSourceBar {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 11px;
+  border-radius: 11px;
+  background: #faf6ee;
+  border: 1px solid #e7dfd0;
+}
+
+.benefitsSourceText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.benefitsSourceText strong {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #161411;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.benefitsSourceText span {
+  font-size: 10px;
+  color: #7c6f5c;
+}
+
+.benefitsOnceBadge {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #f8eed4;
+  color: #845e13;
+  font-size: 9.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.benefitsTargetGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.benefitsTargetCard {
+  padding: 10px 11px;
+  border-radius: 11px;
+  background: #fffdf9;
+  border: 1px solid #dcd1bc;
+  box-shadow: 0 3px 10px rgba(22, 20, 17, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.benefitsTargetSynced {
+  opacity: 1;
+}
+
+.benefitsTargetTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.benefitsSyncState {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 9.5px;
+  font-weight: 600;
+  color: #156d3c;
+  white-space: nowrap;
+}
+
+.benefitsTargetTitle {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #161411;
+}
+
+.benefitsTargetMetric {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: #2f2a23;
+  font-variant-numeric: tabular-nums;
+}
+
+.stageCaption {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.48;
+  color: rgba(250, 244, 232, 0.88);
+}
+
+@media (max-width: 1023px) {
+  .splitGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .stageWrap {
+    min-height: 380px;
+  }
+}

@@ -1,0 +1,878 @@
+[
+  {
+    "tag": "Grants",
+    "operations": [
+      {
+        "id": "op-list_grant_applications",
+        "method": "GET",
+        "path": "/grant-applications",
+        "tag": "Grants",
+        "summary": "List grant applications",
+        "description": "Grant applications in the requested lifecycle scope, with explicit list coverage.",
+        "scope": "mcp:read",
+        "params": [
+          {
+            "name": "statusScope",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "description": "Application lifecycle scope. Default all; open excludes terminal decisions.",
+            "enum": ["all", "open", "awarded"]
+          },
+          {
+            "name": "applicationId",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "description": "Optional exact application id within this nonprofit."
+          },
+          {
+            "name": "funder",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "description": "Optional funder or opportunity title substring filter."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "type": "integer",
+            "required": false,
+            "description": "Maximum applications to return (1-25). Default 20.",
+            "maximum": 25
+          }
+        ],
+        "curl": "curl \"https://api.mindlight.studio/v1/grant-applications?statusScope=open\" \\\n  -H \"Authorization: Bearer $MINDLIGHT_API_KEY\""
+      },
+      {
+        "id": "op-list_awarded_grants",
+        "method": "GET",
+        "path": "/grants/awarded",
+        "tag": "Grants",
+        "summary": "List awarded grants",
+        "description": "Awarded grants with the ids an allocation references.",
+        "scope": "mcp:read",
+        "params": [
+          {
+            "name": "limit",
+            "in": "query",
+            "type": "integer",
+            "required": false,
+            "description": "Maximum grants to return (1-25). Default 10.",
+            "maximum": 25
+          }
+        ],
+        "curl": "curl \"https://api.mindlight.studio/v1/grants/awarded?limit=10\" \\\n  -H \"Authorization: Bearer $MINDLIGHT_API_KEY\""
+      },
+      {
+        "id": "op-list_grant_allocations",
+        "method": "GET",
+        "path": "/grant-allocations",
+        "tag": "Grants",
+        "summary": "List grant allocations to programs",
+        "description": "Grant allocations with the ids a citation references.",
+        "scope": "mcp:read",
+        "params": [
+          {
+            "name": "grant_id",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "description": "Optional awarded-grant id to scope the allocations to."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "type": "integer",
+            "required": false,
+            "description": "Maximum allocations to return (1-25). Default 10.",
+            "maximum": 25
+          }
+        ],
+        "curl": "curl \"https://api.mindlight.studio/v1/grant-allocations?limit=10\" \\\n  -H \"Authorization: Bearer $MINDLIGHT_API_KEY\""
+      }
+    ]
+  },
+  {
+    "tag": "Compliance",
+    "operations": [
+      {
+        "id": "op-get_compliance_posture",
+        "method": "GET",
+        "path": "/compliance/posture",
+        "tag": "Compliance",
+        "summary": "Get compliance posture",
+        "description": "Engine-derived posture: counts, coverage, headline severity, obligations with evidence, unreadable sources and unwired inputs.",
+        "scope": "mcp:read",
+        "params": [
+          {
+            "name": "domain",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "description": "Only obligations from this body of rules. Omit for all.",
+            "enum": [
+              "filing",
+              "governance",
+              "financial-integrity",
+              "restricted-funds",
+              "verification"
+            ]
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "description": "Which obligations to list: all (default), open (unmet, at_risk and unknown), or one status. Counts always cover the full rule set.",
+            "enum": ["all", "open", "unmet", "at_risk", "unknown", "met"]
+          }
+        ],
+        "curl": "curl \"https://api.mindlight.studio/v1/compliance/posture\" \\\n  -H \"Authorization: Bearer $MINDLIGHT_API_KEY\""
+      },
+      {
+        "id": "op-get_reporting_readiness",
+        "method": "GET",
+        "path": "/compliance/reporting-readiness",
+        "tag": "Compliance",
+        "summary": "Get board and funder reporting readiness",
+        "description": "Reporting readiness attention counts with honest incompleteness.",
+        "scope": "mcp:read",
+        "params": [],
+        "curl": "curl \"https://api.mindlight.studio/v1/compliance/reporting-readiness\" \\\n  -H \"Authorization: Bearer $MINDLIGHT_API_KEY\""
+      },
+      {
+        "id": "op-get_verification_status",
+        "method": "GET",
+        "path": "/verification",
+        "tag": "Compliance",
+        "summary": "Get verification status and trust tier",
+        "description": "The workspace org's cached trust tier and verification facets.",
+        "scope": "mcp:read",
+        "params": [],
+        "curl": "curl \"https://api.mindlight.studio/v1/verification\" \\\n  -H \"Authorization: Bearer $MINDLIGHT_API_KEY\""
+      },
+      {
+        "id": "op-list_verification_attestations",
+        "method": "GET",
+        "path": "/verification/attestations",
+        "tag": "Compliance",
+        "summary": "List signed verification attestations",
+        "description": "The workspace org's active, signed verification claims.",
+        "scope": "mcp:read",
+        "params": [
+          {
+            "name": "limit",
+            "in": "query",
+            "type": "integer",
+            "required": false,
+            "description": "Maximum attestations to return (1-25). Default 15.",
+            "maximum": 25
+          }
+        ],
+        "curl": "curl \"https://api.mindlight.studio/v1/verification/attestations?limit=10\" \\\n  -H \"Authorization: Bearer $MINDLIGHT_API_KEY\""
+      }
+    ]
+  },
+  {
+    "tag": "Programs",
+    "operations": [
+      {
+        "id": "op-list_active_programs",
+        "method": "GET",
+        "path": "/programs",
+        "tag": "Programs",
+        "summary": "List programs",
+        "description": "List of workspace programs with status, search match metadata, and totals.",
+        "scope": "mcp:read",
+        "params": [
+          {
+            "name": "limit",
+            "in": "query",
+            "type": "integer",
+            "required": false,
+            "description": "Maximum programs to return (1-25). Default 15.",
+            "maximum": 25
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "description": "Optional case-insensitive substring search across program name, description, category, and location."
+          },
+          {
+            "name": "includeAllStatuses",
+            "in": "query",
+            "type": "boolean",
+            "required": false,
+            "description": "When true (or when query is provided), include draft, planned, paused, and completed programs alongside active ones."
+          }
+        ],
+        "curl": "curl \"https://api.mindlight.studio/v1/programs?limit=10\" \\\n  -H \"Authorization: Bearer $MINDLIGHT_API_KEY\""
+      },
+      {
+        "id": "op-get_program_detail",
+        "method": "GET",
+        "path": "/programs/{programId}",
+        "tag": "Programs",
+        "summary": "Get one program",
+        "description": "One program with its overview, spine, home tools, and source counts.",
+        "scope": "mcp:read",
+        "params": [
+          {
+            "name": "programId",
+            "in": "path",
+            "type": "string",
+            "required": true,
+            "description": "The id of the program to read."
+          }
+        ],
+        "curl": "curl \"https://api.mindlight.studio/v1/programs/$PROGRAM_ID\" \\\n  -H \"Authorization: Bearer $MINDLIGHT_API_KEY\""
+      },
+      {
+        "id": "op-list_program_artifacts",
+        "method": "GET",
+        "path": "/programs/{programId}/artifacts",
+        "tag": "Programs",
+        "summary": "List program documents",
+        "description": "Documents attached to one program.",
+        "scope": "mcp:read",
+        "params": [
+          {
+            "name": "programId",
+            "in": "path",
+            "type": "string",
+            "required": true,
+            "description": "The id of the program to read."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "type": "integer",
+            "required": false,
+            "description": "Max documents to return (1 to 25, default 15).",
+            "maximum": 25
+          }
+        ],
+        "curl": "curl \"https://api.mindlight.studio/v1/programs/$PROGRAM_ID/artifacts?limit=10\" \\\n  -H \"Authorization: Bearer $MINDLIGHT_API_KEY\""
+      },
+      {
+        "id": "op-list_program_campaigns",
+        "method": "GET",
+        "path": "/programs/{programId}/campaigns",
+        "tag": "Programs",
+        "summary": "List campaigns funding a program",
+        "description": "Campaigns linked to one program, with total raised.",
+        "scope": "mcp:read",
+        "params": [
+          {
+            "name": "programId",
+            "in": "path",
+            "type": "string",
+            "required": true,
+            "description": "The id of the program to read."
+          }
+        ],
+        "curl": "curl \"https://api.mindlight.studio/v1/programs/$PROGRAM_ID/campaigns\" \\\n  -H \"Authorization: Bearer $MINDLIGHT_API_KEY\""
+      }
+    ]
+  },
+  {
+    "tag": "Finance",
+    "operations": [
+      {
+        "id": "op-get_burn_summary",
+        "method": "GET",
+        "path": "/finance/burn",
+        "tag": "Finance",
+        "summary": "Get monthly burn summary",
+        "description": "Burn signals and recent net flow with explicit limitations.",
+        "scope": "mcp:read",
+        "params": [],
+        "curl": "curl \"https://api.mindlight.studio/v1/finance/burn\" \\\n  -H \"Authorization: Bearer $MINDLIGHT_API_KEY\""
+      },
+      {
+        "id": "op-get_board_money_pack",
+        "method": "GET",
+        "path": "/finance/board-pack",
+        "tag": "Finance",
+        "summary": "Get board money pack for a period",
+        "description": "Recorded period flows with explicit evidence limits; no verified cash or fund balances.",
+        "scope": "mcp:read",
+        "params": [
+          {
+            "name": "windowDays",
+            "in": "query",
+            "type": "integer",
+            "required": false,
+            "description": "Lookback days (1-366). Default 90.",
+            "maximum": 366
+          }
+        ],
+        "curl": "curl \"https://api.mindlight.studio/v1/finance/board-pack\" \\\n  -H \"Authorization: Bearer $MINDLIGHT_API_KEY\""
+      },
+      {
+        "id": "op-list_budgets",
+        "method": "GET",
+        "path": "/finance/budgets",
+        "tag": "Finance",
+        "summary": "List budgets",
+        "description": "Budgets with their line items.",
+        "scope": "mcp:read",
+        "params": [
+          {
+            "name": "limit",
+            "in": "query",
+            "type": "integer",
+            "required": false,
+            "description": "Maximum budgets to return (1-25). Default 5.",
+            "maximum": 25
+          }
+        ],
+        "curl": "curl \"https://api.mindlight.studio/v1/finance/budgets?limit=10\" \\\n  -H \"Authorization: Bearer $MINDLIGHT_API_KEY\""
+      },
+      {
+        "id": "op-list_funds",
+        "method": "GET",
+        "path": "/finance/funds",
+        "tag": "Finance",
+        "summary": "List funds",
+        "description": "Funds with balances and restriction facts, newest first.",
+        "scope": "mcp:read",
+        "params": [
+          {
+            "name": "limit",
+            "in": "query",
+            "type": "integer",
+            "required": false,
+            "description": "Maximum funds to return (1-25). Default 10.",
+            "maximum": 25
+          }
+        ],
+        "curl": "curl \"https://api.mindlight.studio/v1/finance/funds?limit=10\" \\\n  -H \"Authorization: Bearer $MINDLIGHT_API_KEY\""
+      },
+      {
+        "id": "op-get_program_cost_snapshot",
+        "method": "GET",
+        "path": "/finance/program-costs",
+        "tag": "Finance",
+        "summary": "Get cost allocation across programs",
+        "description": "Program-level cost breakdown.",
+        "scope": "mcp:read",
+        "params": [
+          {
+            "name": "window_days",
+            "in": "query",
+            "type": "integer",
+            "required": false,
+            "description": "Trailing day window (7-180). Default 90.",
+            "maximum": 180
+          }
+        ],
+        "curl": "curl \"https://api.mindlight.studio/v1/finance/program-costs\" \\\n  -H \"Authorization: Bearer $MINDLIGHT_API_KEY\""
+      }
+    ]
+  },
+  {
+    "tag": "Work items",
+    "operations": [
+      {
+        "id": "op-list_open_work_items",
+        "method": "GET",
+        "path": "/work-items",
+        "tag": "Work items",
+        "summary": "List items waiting on a person",
+        "description": "Work items awaiting a human or in flight, most recently updated first.",
+        "scope": "mcp:read",
+        "params": [
+          {
+            "name": "limit",
+            "in": "query",
+            "type": "integer",
+            "required": false,
+            "description": "Maximum work items to return (1-25). Default 10.",
+            "maximum": 25
+          }
+        ],
+        "curl": "curl \"https://api.mindlight.studio/v1/work-items?limit=10\" \\\n  -H \"Authorization: Bearer $MINDLIGHT_API_KEY\""
+      }
+    ]
+  },
+  {
+    "tag": "Memory",
+    "operations": [
+      {
+        "id": "op-recall_org_memory",
+        "method": "GET",
+        "path": "/memory/organization",
+        "tag": "Memory",
+        "summary": "Search shared organization memory",
+        "description": "Recall the organization's shared memory facts, playbooks, and notes. Never returns private or donor data.",
+        "scope": "mcp:read",
+        "params": [
+          {
+            "name": "query",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "description": "Optional keyword filter."
+          },
+          {
+            "name": "memory_type",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "description": "Memory layer.",
+            "enum": ["semantic", "episodic", "procedural"]
+          },
+          {
+            "name": "domain_tag",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "description": "Optional domain tag filter."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "type": "integer",
+            "required": false,
+            "description": "Max memories (1-25).",
+            "maximum": 25
+          }
+        ],
+        "curl": "curl \"https://api.mindlight.studio/v1/memory/organization?query=board%20meeting\" \\\n  -H \"Authorization: Bearer $MINDLIGHT_API_KEY\""
+      },
+      {
+        "id": "op-recall_personal_memory",
+        "method": "GET",
+        "path": "/memory/me",
+        "tag": "Memory",
+        "summary": "Search the signed-in person's own memory",
+        "description": "Recall the key holder's own private Mind Light memories across iMessage, web, and MCP.",
+        "scope": "mcp:read",
+        "params": [
+          {
+            "name": "query",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "description": "Optional keyword filter."
+          },
+          {
+            "name": "memory_type",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "description": "Memory layer.",
+            "enum": ["semantic", "episodic", "procedural"]
+          },
+          {
+            "name": "domain_tag",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "description": "Optional domain tag filter."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "type": "integer",
+            "required": false,
+            "description": "Max memories (1-25).",
+            "maximum": 25
+          }
+        ],
+        "curl": "curl \"https://api.mindlight.studio/v1/memory/me?query=reporting\" \\\n  -H \"Authorization: Bearer $MINDLIGHT_API_KEY\""
+      }
+    ]
+  },
+  {
+    "tag": "Public directory",
+    "operations": [
+      {
+        "id": "op-search_nonprofits",
+        "method": "GET",
+        "path": "/public/nonprofits",
+        "tag": "Public directory",
+        "summary": "Search the public nonprofit directory",
+        "description": "Public nonprofit search results.",
+        "scope": "mcp:read",
+        "params": [
+          {
+            "name": "query",
+            "in": "query",
+            "type": "string",
+            "required": true,
+            "description": "Search term to match against nonprofit names."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "type": "integer",
+            "required": false,
+            "description": "Maximum results (1-20). Default 10.",
+            "maximum": 20
+          }
+        ],
+        "curl": "curl \"https://api.mindlight.studio/v1/public/nonprofits?query=food%20bank&limit=5\" \\\n  -H \"Authorization: Bearer $MINDLIGHT_API_KEY\""
+      },
+      {
+        "id": "op-get_nonprofit_profile",
+        "method": "GET",
+        "path": "/public/nonprofits/{nonprofit_id}",
+        "tag": "Public directory",
+        "summary": "Get a public nonprofit profile",
+        "description": "Public nonprofit profile.",
+        "scope": "mcp:read",
+        "params": [
+          {
+            "name": "nonprofit_id",
+            "in": "path",
+            "type": "string",
+            "required": true,
+            "description": "The nonprofit ID to look up."
+          }
+        ],
+        "curl": "curl \"https://api.mindlight.studio/v1/public/nonprofits/$NONPROFIT_ID\" \\\n  -H \"Authorization: Bearer $MINDLIGHT_API_KEY\""
+      },
+      {
+        "id": "op-discover_volunteer_opportunities",
+        "method": "GET",
+        "path": "/public/volunteer-opportunities",
+        "tag": "Public directory",
+        "summary": "Find volunteer opportunities",
+        "description": "Open volunteer opportunities across active Mind Light nonprofits.",
+        "scope": "mcp:read",
+        "params": [
+          {
+            "name": "query",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "description": "Optional cause, role, or keyword search across shift and org details."
+          },
+          {
+            "name": "city",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "description": "Optional city filter (case-insensitive match, for example \"Oakland\")."
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "description": "Optional US state code or name filter (for example \"CA\" or \"California\")."
+          },
+          {
+            "name": "isVirtual",
+            "in": "query",
+            "type": "boolean",
+            "required": false,
+            "description": "Optional filter for virtual/remote (true) or in-person (false) shifts."
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "description": "Optional opportunity or nonprofit category filter."
+          },
+          {
+            "name": "skill",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "description": "Optional skill filter matched against skills_needed and requirements."
+          },
+          {
+            "name": "nonprofitId",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "description": "Optional nonprofit ID to scope opportunities to one organization."
+          },
+          {
+            "name": "includeFull",
+            "in": "query",
+            "type": "boolean",
+            "required": false,
+            "description": "When true, also return shifts whose open spots are currently 0."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "type": "integer",
+            "required": false,
+            "description": "Maximum opportunities to return (1-25). Default 10.",
+            "maximum": 25
+          }
+        ],
+        "curl": "curl \"https://api.mindlight.studio/v1/public/volunteer-opportunities?city=Chicago&limit=5\" \\\n  -H \"Authorization: Bearer $MINDLIGHT_API_KEY\""
+      }
+    ]
+  },
+  {
+    "tag": "World data",
+    "operations": [
+      {
+        "id": "op-world_indicator",
+        "method": "GET",
+        "path": "/public/world/indicators/{code}",
+        "tag": "World data",
+        "summary": "Read an indicator for places",
+        "description": "Readings per place, each with its source row, or a gap with its reason.",
+        "scope": "mcp:read",
+        "params": [
+          {
+            "name": "code",
+            "in": "path",
+            "type": "string",
+            "required": true,
+            "description": "The indicator, one of the listed codes.",
+            "enum": [
+              "poverty",
+              "homelessness",
+              "children_out_of_school",
+              "girls_finishing_primary",
+              "adult_literacy",
+              "births_per_woman"
+            ]
+          },
+          {
+            "name": "places",
+            "in": "query",
+            "type": "string",
+            "required": true,
+            "description": "ISO-3 country codes or OCHA p-codes, comma separated, up to 50 (for example \"NER, KEN\")."
+          },
+          {
+            "name": "year",
+            "in": "query",
+            "type": "integer",
+            "required": false,
+            "description": "A specific year (1960-2100). Omit for the latest available.",
+            "maximum": 2100
+          }
+        ],
+        "curl": "curl \"https://api.mindlight.studio/v1/public/world/indicators/poverty\" \\\n  -H \"Authorization: Bearer $MINDLIGHT_API_KEY\""
+      },
+      {
+        "id": "op-world_rank",
+        "method": "GET",
+        "path": "/public/world/indicators/{code}/rank",
+        "tag": "World data",
+        "summary": "Rank places on an indicator",
+        "description": "Places ordered by the indicator, with source rows.",
+        "scope": "mcp:read",
+        "params": [
+          {
+            "name": "code",
+            "in": "path",
+            "type": "string",
+            "required": true,
+            "description": "The indicator, one of the listed codes.",
+            "enum": [
+              "poverty",
+              "homelessness",
+              "children_out_of_school",
+              "girls_finishing_primary",
+              "adult_literacy",
+              "births_per_woman"
+            ]
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "description": "highest (default) or lowest.",
+            "enum": ["highest", "lowest"]
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "type": "integer",
+            "required": false,
+            "description": "Places to return (1-300). Default 10; 300 reads the whole world.",
+            "maximum": 300
+          },
+          {
+            "name": "adminLevel",
+            "in": "query",
+            "type": "integer",
+            "required": false,
+            "description": "0 countries (default), 1 or 2 for sub-national units.",
+            "maximum": 2
+          },
+          {
+            "name": "year",
+            "in": "query",
+            "type": "integer",
+            "required": false,
+            "description": "A specific year (1960-2100). Omit for the latest available.",
+            "maximum": 2100
+          }
+        ],
+        "curl": "curl \"https://api.mindlight.studio/v1/public/world/indicators/poverty/rank?order=highest&limit=10\" \\\n  -H \"Authorization: Bearer $MINDLIGHT_API_KEY\""
+      },
+      {
+        "id": "op-world_places_where",
+        "method": "GET",
+        "path": "/public/world/indicators/{code}/places",
+        "tag": "World data",
+        "summary": "Find places above or below a threshold",
+        "description": "Places matching the threshold, with their place ids.",
+        "scope": "mcp:read",
+        "params": [
+          {
+            "name": "code",
+            "in": "path",
+            "type": "string",
+            "required": true,
+            "description": "The indicator, one of the listed codes.",
+            "enum": [
+              "poverty",
+              "homelessness",
+              "children_out_of_school",
+              "girls_finishing_primary",
+              "adult_literacy",
+              "births_per_woman"
+            ]
+          },
+          {
+            "name": "op",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "description": "below (default) or above.",
+            "enum": ["below", "above"]
+          },
+          {
+            "name": "threshold",
+            "in": "query",
+            "type": "number",
+            "required": true,
+            "description": "The level in the indicator unit: percent (0-100) for most lenses, births per woman for fertility.",
+            "maximum": 100000
+          },
+          {
+            "name": "adminLevel",
+            "in": "query",
+            "type": "integer",
+            "required": false,
+            "description": "0 countries (default), 1 or 2 for sub-national units.",
+            "maximum": 2
+          },
+          {
+            "name": "year",
+            "in": "query",
+            "type": "integer",
+            "required": false,
+            "description": "A specific year (1960-2100). Omit for the latest available.",
+            "maximum": 2100
+          }
+        ],
+        "curl": "curl \"https://api.mindlight.studio/v1/public/world/indicators/poverty/places?op=above&threshold=30\" \\\n  -H \"Authorization: Bearer $MINDLIGHT_API_KEY\""
+      },
+      {
+        "id": "op-world_who_works_here",
+        "method": "GET",
+        "path": "/public/world/places/{place}/organizations",
+        "tag": "World data",
+        "summary": "List organizations working in a place",
+        "description": "Organizations working in the place, declared first, then located.",
+        "scope": "mcp:read",
+        "params": [
+          {
+            "name": "place",
+            "in": "path",
+            "type": "string",
+            "required": true,
+            "description": "ISO-3 code, OCHA p-code, or country name (for example \"NER\" or \"Niger\")."
+          },
+          {
+            "name": "cause",
+            "in": "query",
+            "type": "string",
+            "required": false,
+            "description": "Optional exact category filter, for example \"Education\"."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "type": "integer",
+            "required": false,
+            "description": "Maximum organizations (1-50). Default 20.",
+            "maximum": 50
+          }
+        ],
+        "curl": "curl \"https://api.mindlight.studio/v1/public/world/places/NER/organizations?limit=10\" \\\n  -H \"Authorization: Bearer $MINDLIGHT_API_KEY\""
+      }
+    ]
+  },
+  {
+    "tag": "Proposals",
+    "operations": [
+      {
+        "id": "op-create_proposal",
+        "method": "POST",
+        "path": "/proposals",
+        "tag": "Proposals",
+        "summary": "Propose a change for a person to approve",
+        "description": "Stages one change in Needs you for a named person to approve. Nothing runs until they approve it, so the answer is 202 Accepted.",
+        "scope": "mcp:stage",
+        "params": [
+          {
+            "name": "capability",
+            "in": "body",
+            "type": "string",
+            "required": true,
+            "description": "The change to stage.",
+            "enum": [
+              "grant-create",
+              "grant-save-to-workspace",
+              "program-create",
+              "grant_submit",
+              "propose_org_memory"
+            ]
+          },
+          {
+            "name": "arguments",
+            "in": "body",
+            "type": "object",
+            "required": false,
+            "description": "The input that capability takes, for example {\"name\": \"...\"} for program-create or {\"grantId\": \"...\"} for grant_submit."
+          },
+          {
+            "name": "reason",
+            "in": "body",
+            "type": "string",
+            "required": true,
+            "description": "One or two sentences the approver reads first. Up to 600 characters."
+          }
+        ],
+        "curl": "curl -X POST \"https://api.mindlight.studio/v1/proposals\" \\\n  -H \"Authorization: Bearer $MINDLIGHT_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"capability\": \"program-create\", \"arguments\": {\"name\": \"Summer reading\"}, \"reason\": \"Board approved the pilot on Monday.\"}'"
+      }
+    ]
+  },
+  {
+    "tag": "Meta",
+    "operations": [
+      {
+        "id": "op-get_credential",
+        "method": "GET",
+        "path": "/me",
+        "tag": "Meta",
+        "summary": "Describe the calling credential",
+        "description": "Which organization this key is bound to, its scopes, and the routes it may call. Never takes an organization id from the caller.",
+        "scope": "any",
+        "params": [],
+        "curl": "curl \"https://api.mindlight.studio/v1/me\" \\\n  -H \"Authorization: Bearer $MINDLIGHT_API_KEY\""
+      }
+    ]
+  }
+]

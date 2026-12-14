@@ -1,0 +1,16 @@
+export {
+  VIEW_DATASET_CATALOG,
+  checkPublicShareClearance,
+  checkViewCreationClearance,
+  formatViewerRoleLabel,
+  inferPromptViewIntent,
+  type InferredViewIntent,
+  type PublicShareClearanceDecision,
+  type ViewCreationClearanceDecision,
+  type ViewDataGroup,
+  type ViewDatasetMeta,
+  type ViewPageSlug,
+  type ViewViewer,
+  type ViewVisibility,
+  type ViewVisibilityOverrides,
+} from './viewSpecCatalog';

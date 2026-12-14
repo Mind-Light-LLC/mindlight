@@ -1,0 +1,133 @@
+{
+  "mood": {
+    "morning": "Un nuevo comienzo",
+    "afternoon": "A pleno ritmo",
+    "evening": "Cerrando el día",
+    "night": "Las horas tranquilas"
+  },
+  "greeting": {
+    "morning": "Buenos días, {{name}}",
+    "afternoon": "Buenas tardes, {{name}}",
+    "evening": "Buenas tardes, {{name}}",
+    "night": "Buenas noches, {{name}}"
+  },
+  "lede": {
+    "setup": "Tu espacio de trabajo está listo. Empieza por tus <tab>programas</tab>, porque todo lo demás aquí parte de ellos: los financiadores se emparejan con trabajo real, y Phil escribe sobre ti con tus propias palabras.",
+    "caughtUp": "Estás al día. ",
+    "attention_one": "{{count}} cosa te necesita",
+    "attention_other": "{{count}} cosas te necesitan",
+    "attentionToday": " hoy. ",
+    "attentionThen": ". ",
+    "joinLast": " y ",
+    "joinMore": ", ",
+    "donationsFlowing": "Los donativos entran directamente en tus finanzas.",
+    "donationsNotConnected": "Las donaciones aún no están conectadas. <tab>Un paso</tab>, y cada donativo llegará a tus finanzas por su cuenta.",
+    "closer": {
+      "morning": " esta mañana. ",
+      "afternoon": " esta tarde. ",
+      "evening": " esta tarde. ",
+      "night": " esta noche. "
+    }
+  },
+  "figure": {
+    "programs_one": "{{count}} programa",
+    "programs_other": "{{count}} programas",
+    "programsPredicate_one": "está activo",
+    "programsPredicate_other": "están activos",
+    "campaigns_one": "{{count}} campaña",
+    "campaigns_other": "{{count}} campañas",
+    "campaignsPredicate_one": "está en marcha",
+    "campaignsPredicate_other": "están en marcha",
+    "grants_one": "{{count}} convocatoria",
+    "grants_other": "{{count}} convocatorias",
+    "grantsPredicate_one": "está abierta",
+    "grantsPredicate_other": "están abiertas",
+    "programsPlain": "programas"
+  },
+  "facts": {
+    "programs": "Programas",
+    "programsSub": "activos",
+    "campaigns": "Campañas",
+    "campaignsSub": "activas",
+    "grants": "Subvenciones",
+    "grantsSub": "abiertas",
+    "grantsSubDrafted_one": "abiertas · {{count}} en borrador",
+    "grantsSubDrafted_other": "abiertas · {{count}} en borrador",
+    "donations": "Donaciones",
+    "donationsSub": "recibidas",
+    "donationsNotConnected": "Sin conectar",
+    "donationsConnect": "Conectar"
+  },
+  "records": {
+    "ariaLabel": "En registro",
+    "memoryTitle": "Memoria",
+    "memoryBody": "Tu organización, por escrito. Programas, personas y financiadores, con cada dato enlazado a su fuente.",
+    "filesTitle": "Archivos",
+    "filesBody": "Declaraciones, informes, cartas y actas, guardados donde Phil puede citarlos. Previsualiza cualquier documento sin salir."
+  },
+  "trail": {
+    "heading": "En el camino"
+  },
+  "quickFactsAriaLabel": "Datos rápidos",
+  "nextActionAriaLabel": "Siguiente paso sugerido",
+  "loading": "Cargando tu espacio de trabajo.",
+  "kicker": {
+    "firstMove": "Primer paso",
+    "beforeYouGo": "Antes de irte"
+  },
+  "nextAction": {
+    "needsYou": {
+      "kicker": "Te necesita",
+      "title_one": "{{count}} acción espera tu aprobación.",
+      "title_other": "{{count}} acciones esperan tu aprobación.",
+      "body": "Phil preparó trabajo que solo se ejecuta cuando tú lo autorizas. Revisa cada uno y apruébalo o descártalo.",
+      "primary": "Revisar aprobaciones",
+      "footnote": "Nada se ejecuta sin tu aprobación."
+    },
+    "drafts": {
+      "kicker": "Retoma donde lo dejaste",
+      "title_one": "{{count}} borrador de subvención en curso.",
+      "title_other": "{{count}} borradores de subvención en curso.",
+      "body": "El plazo más cercano es el mejor lugar para invertir la próxima media hora. Phil puede afinar un borrador contigo.",
+      "primary": "Abrir borradores",
+      "secondary": "Pide a Phil que revise uno"
+    },
+    "firstProgram": {
+      "title": "Añade tu primer programa.",
+      "body": "Tus programas son la base de la que parte el resto del espacio de trabajo. Con uno aquí, Phil puede emparejar financiadores con él y escribir sobre él con tus propias palabras.",
+      "primary": "Añadir un programa",
+      "secondary": "Que Phil redacte uno contigo",
+      "footnote": "Phil pregunta antes de guardar nada."
+    },
+    "findGrant": {
+      "title": "Encuentra tu próxima subvención.",
+      "body_one": "Phil puede buscar convocatorias abiertas que encajen con tu {{count}} programa y traer las mejores coincidencias, citando las fuentes.",
+      "body_other": "Phil puede buscar convocatorias abiertas que encajen con tus {{count}} programas y traer las mejores coincidencias, citando las fuentes.",
+      "primary": "Pide a Phil que busque",
+      "secondary": "Ver subvenciones",
+      "footnote": "Phil pregunta antes de que algo salga del espacio de trabajo."
+    },
+    "addGrantNoSource": {
+      "title": "Agrega la subvención en la que estás trabajando.",
+      "body_one": "Todavía no hay ninguna fuente de subvenciones de tu país en nuestro registro, así que una búsqueda volvería vacía. Sube la convocatoria que ya tienes y Phil podrá escribir sobre tu {{count}} programa, con tus propias palabras.",
+      "body_other": "Todavía no hay ninguna fuente de subvenciones de tu país en nuestro registro, así que una búsqueda volvería vacía. Sube la convocatoria que ya tienes y Phil podrá escribir sobre tus {{count}} programas, con tus propias palabras.",
+      "primary": "Agregar una subvención",
+      "secondary": "Pide a Phil que ayude a escribirla",
+      "footnote": "Phil pregunta antes de guardar nada."
+    },
+    "connectDonations": {
+      "kicker": "Un paso pendiente",
+      "title": "Conecta las donaciones.",
+      "body": "Vincula tus donativos para que cada uno llegue a tus finanzas por su cuenta, con los recibos resueltos.",
+      "primary": "Conectar"
+    },
+    "keepMoving": {
+      "kicker": "Sigue avanzando",
+      "title_one": "{{count}} convocatoria está abierta.",
+      "title_other": "{{count}} convocatorias están abiertas.",
+      "body": "Revisa el proceso para ver el plazo más cercano, o pide a Phil un resumen de dónde está cada una.",
+      "primary": "Abrir subvenciones",
+      "secondary": "Pide a Phil un resumen"
+    }
+  }
+}

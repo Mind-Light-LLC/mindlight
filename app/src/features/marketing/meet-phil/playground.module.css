@@ -1,0 +1,226 @@
+/* Ask Phil hero and playground; colour names come from meetPhil.module.css. */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 500px) minmax(0, 1fr);
+  gap: 56px;
+}
+.intro {
+  composes: stack from './meetPhil.module.css';
+  gap: 22px;
+}
+.h1 {
+  margin: 0;
+  font:
+    500 clamp(32px, 5vw, 46px) / 1.06 'Fraunces',
+    serif;
+  letter-spacing: -0.015em;
+}
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--mp-ink);
+  border: 1px solid rgba(146, 112, 44, 0.18);
+  background: var(--mp-card);
+}
+.tabOn {
+  font-weight: 700;
+  border-color: var(--mp-line-strong);
+  background: var(--mp-wash);
+}
+.question {
+  composes: pick from './meetPhil.module.css';
+  padding: 15px 18px;
+  border-radius: 14px;
+  font-size: 16px;
+  color: var(--mp-ink-soft);
+  border-color: rgba(146, 112, 44, 0.16);
+  background: transparent;
+}
+.questionOn {
+  color: var(--mp-ink);
+  background: #ffffff;
+  box-shadow: 0 8px 22px -14px rgba(60, 44, 10, 0.4);
+}
+.note {
+  margin-top: auto;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  min-height: 600px;
+  padding: 26px 28px;
+  background: var(--mp-card);
+  border: 1px solid var(--mp-line);
+  border-radius: 22px;
+  box-shadow:
+    0 1px 2px rgba(60, 44, 10, 0.05),
+    0 18px 40px -18px rgba(60, 44, 10, 0.22);
+  overflow: hidden;
+}
+.head {
+  composes: row from './meetPhil.module.css';
+  font-size: 16px;
+  font-weight: 700;
+}
+.status {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--mp-muted);
+}
+.ask {
+  align-self: flex-end;
+  max-width: 78%;
+  background: var(--mp-bubble);
+  border: 1px solid var(--mp-line-soft);
+  border-radius: 16px 16px 4px 16px;
+  padding: 11px 15px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tool {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--mp-line);
+  background: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mp-ink-soft);
+}
+.answerText {
+  margin: 0;
+  line-height: 1.6;
+}
+.cite {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  margin: 0 3px;
+  border-radius: 999px;
+  background: var(--mp-wash);
+  color: var(--mp-gold);
+  font-size: 11px;
+  font-weight: 800;
+  vertical-align: 2px;
+}
+.sources {
+  composes: list;
+  gap: 4px;
+  padding-top: 10px;
+  border-top: 1px solid var(--mp-line-soft);
+}
+.source {
+  display: flex;
+  gap: 10px;
+  font-size: 12.5px;
+  color: var(--mp-muted);
+}
+.source b {
+  min-width: 12px;
+  color: var(--mp-gold);
+}
+.staged {
+  composes: stack from './meetPhil.module.css';
+  gap: 10px;
+  margin-top: auto;
+  padding: 16px 18px;
+  background: #ffffff;
+  border: 1px solid var(--mp-line);
+  border-radius: 16px;
+}
+.stagedHead {
+  composes: row from './meetPhil.module.css';
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--mp-muted);
+}
+.stagedEyebrow {
+  composes: tag from './meetPhil.module.css';
+  color: var(--mp-gold);
+}
+.stagedLine {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 13.5px;
+  color: var(--mp-ink-soft);
+}
+.stagedLine svg {
+  margin-top: 3px;
+}
+.approve {
+  composes: gold from './meetPhil.module.css';
+  font-size: 14px;
+}
+.edit {
+  composes: approve;
+  border-color: rgba(146, 112, 44, 0.3);
+  background: transparent;
+  color: var(--mp-ink);
+  font-weight: 600;
+}
+.done {
+  composes: row from './meetPhil.module.css';
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--mp-green);
+}
+
+@keyframes philspin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes philrise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.spin {
+  animation: philspin 0.9s linear infinite;
+}
+.rise {
+  animation: philrise 0.28s ease both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .spin,
+  .rise {
+    animation: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .panel {
+    min-height: 0;
+    padding: 20px 18px;
+  }
+}

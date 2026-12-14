@@ -1,0 +1,122 @@
+-- 20260805005211_sec02_grant_match_security_invoker.sql
+--
+-- Allocated by: npm run migrations:new -- sec02_grant_match_security_invoker
+--
+-- SEC-02. public.match_grant_opportunities_for_nonprofit(text, integer, boolean,
+-- boolean) is SECURITY DEFINER, is executable by `authenticated`, is NOT
+-- executable by `anon`, and contains no authorization check. Introspected on
+-- prod 2026-08-04, acl: {postgres=X, authenticated=X, service_role=X}.
+--
+-- Unlike the other functions in this SEC-02 sweep, the correct fix here is NOT
+-- to add a guard. It is to remove the escalation, because the escalation was
+-- never needed. The function only ever reads, and both relations it reads are
+-- already fully readable by the one browser role that can call it:
+--
+--   public.nonprofits           SELECT grant to authenticated : true
+--     policy nonprofits_select_authenticated_norm  TO authenticated
+--       USING (is_admin() OR true OR true)              -- reduces to true
+--
+--   public.grant_opportunities  SELECT grant to authenticated : true
+--     policy "Grant opportunities are viewable by authenticated users"
+--       TO authenticated USING (true)
+--
+-- So SECURITY DEFINER buys this function nothing that the caller does not
+-- already hold, while costing the standing risk that any future tightening of
+-- either policy is silently bypassed here. That is the shape worth removing:
+-- a definer function whose privilege is unused today is a hole that opens the
+-- moment somebody correctly narrows a policy elsewhere and never thinks to look
+-- in pg_proc.
+--
+-- ALTER rather than CREATE OR REPLACE, deliberately. The body is roughly 150
+-- lines of column projection and scoring, and re-emitting it to change one
+-- keyword is how a transcription error gets shipped inside a security
+-- migration. ALTER FUNCTION ... SECURITY INVOKER changes prosecdef and nothing
+-- else: not the body, not the signature, not the search_path, not the ACL, not
+-- the volatility.
+--
+-- WHAT THIS CHANGES FOR EACH CALLER, checked rather than assumed.
+--
+--   src/api/domains/grants/grantsApi.ts:70 calls it from the browser as
+--   `authenticated`. Under invoker it now runs as `authenticated`, which holds
+--   SELECT on both relations, USAGE on schema `extensions`, and EXECUTE on
+--   extensions.cosine_distance (the function behind the `<=>` operator the
+--   similarity term uses). All four verified live. No behaviour change.
+--
+--   supabase/functions/_shared/philV3/skills/grantSearch.port.ts:117 calls it
+--   from Edge. Edge runs as `service_role`, for which pg_roles.rolbypassrls is
+--   true, so RLS does not apply to it under invoker either. No behaviour
+--   change.
+--
+--   `anon` cannot call it today and still cannot: it holds no EXECUTE. This
+--   migration does not touch grants.
+--
+-- WHAT THIS DOES NOT CLAIM. `p_nonprofit_id` is still an unvalidated
+-- caller-supplied identifier, and after this migration a signed-in user can
+-- still ask for grant matches against an organisation they do not belong to.
+-- That is not a leak being tolerated by omission, it is a leak that does not
+-- exist: every row the function returns comes from grant_opportunities filtered
+-- to `is_discoverable = true`, which the same caller can already read directly
+-- with a plain select, and the organisation's own fields (country,
+-- registered_jurisdictions, legal_entity_type, embedding) are read to rank and
+-- filter but are never projected into the result. Adding a membership check
+-- would break the legitimate case where the caller is exploring an organisation
+-- from the public discovery map, for no confidentiality gain. If those grant
+-- rows ever stop being world-readable to authenticated users, THAT is the
+-- change that makes a membership check necessary here, and the policy above is
+-- named so a future reader can see the dependency.
+--
+-- COMPOSITION, stated because this fix is entirely an argument about another
+-- layer. This migration is safe if and only if the two SELECT policies quoted
+-- above remain at least as permissive as they are now. Both were introspected
+-- from pg_policies today, and both are part of this claim rather than
+-- background. If either is narrowed, this function narrows with it, which is
+-- precisely the behaviour SECURITY DEFINER was suppressing. It fails closed.
+--
+-- VERB COVERAGE: one verb, EXECUTE, and it is unchanged. The function performs
+-- no INSERT, UPDATE or DELETE; `RETURN QUERY` over a single CTE is its only
+-- statement, so there is no write verb for a guard to be too narrow for.
+--
+-- Not destructive: one ALTER FUNCTION, no signature change, no data touched,
+-- no grant changed. src/types/supabase.ts is unaffected.
+
+alter function public.match_grant_opportunities_for_nonprofit(text, integer, boolean, boolean)
+  security invoker;
+
+comment on function public.match_grant_opportunities_for_nonprofit(text, integer, boolean, boolean) is
+  'Ranks discoverable grant opportunities against an organisation profile. SECURITY INVOKER: '
+  'it reads only relations the caller can already read, so it holds no privilege of its own. '
+  'Depends on the SELECT policies of public.nonprofits and public.grant_opportunities. SEC-02.';
+
+-- ── Post-apply verification (run these, do not assume) ───────────────────────
+--
+-- 1. It is no longer a definer function, so SEC-02 stops counting it outright
+--    rather than counting it as guarded:
+--      select p.proname, p.prosecdef
+--        from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+--       where n.nspname = 'public'
+--         and p.proname = 'match_grant_opportunities_for_nonprofit';
+--    Expect prosecdef = f.
+--
+-- 2. Nothing else moved. Compare against the values recorded before applying:
+--      select pg_catalog.oidvectortypes(p.proargtypes) as args,
+--             pg_get_function_result(p.oid) as result,
+--             p.provolatile, p.proconfig, p.proacl
+--        from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+--       where n.nspname = 'public'
+--         and p.proname = 'match_grant_opportunities_for_nonprofit';
+--    Expect args `text, integer, boolean, boolean`, provolatile `s`,
+--    proconfig `{search_path=public, extensions, pg_temp}`, and an acl of
+--    {postgres=X/postgres, authenticated=X/postgres, service_role=X/postgres}.
+--
+-- 3. The invoker really can reach everything the body touches:
+--      select has_table_privilege('authenticated','public.nonprofits','SELECT') as np,
+--             has_table_privilege('authenticated','public.grant_opportunities','SELECT') as go,
+--             has_schema_privilege('authenticated','extensions','USAGE') as ext;
+--    Expect t, t, t.
+--
+-- 4. Behavioural check, and do this one as a real signed-in user rather than
+--    with psql, because psql connects as an RLS-bypassing role and would prove
+--    nothing: open the grants workspace and confirm matches still load and are
+--    still ordered by similarity. Then confirm Phil's grant search still
+--    returns results, since that caller comes through Edge as service_role and
+--    exercises the other half of the claim.

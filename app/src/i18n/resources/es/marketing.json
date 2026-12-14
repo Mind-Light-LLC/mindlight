@@ -1,0 +1,21 @@
+{
+  "impactCrm": {
+    "deserve": {
+      "prefix": "Las organizaciones sin ánimo de lucro merecen",
+      "highlight": "mejores herramientas",
+      "suffix": ".",
+      "body": "Mind Light está diseñado desde el primer día para equipos con una misión. Subvenciones, programas, donantes y finanzas viven en un solo espacio de trabajo con widgets reales, y Phil se apoya en tu contabilidad para que las cifras siempre coincidan."
+    },
+    "modules": {
+      "eyebrow": "Phil en acción",
+      "heading": "Un compañero de equipo, todos los ámbitos.",
+      "body": "Elige un ámbito y observa a Phil trabajar como lo harías tú en el producto. Redacta narrativas de subvenciones, incorpora voluntarios y audita tu contabilidad, todo apoyado en tus datos."
+    },
+    "cta": {
+      "heading": "Creado para el impacto. Listo para ti.",
+      "body": "Únete a la red de organizaciones que usan Mind Light para impulsar su misión.",
+      "requestDemo": "SOLICITAR UNA DEMO",
+      "viewPricing": "VER PRECIOS"
+    }
+  }
+}

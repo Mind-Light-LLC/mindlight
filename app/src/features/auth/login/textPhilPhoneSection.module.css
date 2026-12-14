@@ -1,0 +1,220 @@
+.statusCard {
+  padding: 26px 20px;
+  border-radius: 14px;
+  border: 1px solid #e7dfd1;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.connectedCard {
+  padding: 24px 20px;
+  border-radius: 14px;
+  border: 1px solid #dfd3bd;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.loadingOrb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f7e19c 0%, #c99d32 55%, #7c5c17 100%);
+  box-shadow: 0 4px 12px rgba(154, 116, 36, 0.34);
+}
+
+.statusTitle {
+  font-size: 15px;
+  font-weight: 600;
+  color: #161411;
+}
+
+.statusSub {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #6b6358;
+}
+
+.connectedHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #15803d;
+}
+
+.connectedTitle {
+  font-size: 14px;
+  font-weight: 700;
+  color: #161411;
+}
+
+.connectedActions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 4px;
+}
+
+.fieldGroup {
+  margin-bottom: 0.85rem;
+}
+
+.fieldLabel {
+  display: block;
+  color: #3e3e3c;
+  font-size: 12px;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.phoneWrap {
+  position: relative;
+}
+
+.phonePrefix {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  font-weight: 600;
+  color: #6b6560;
+  pointer-events: none;
+}
+
+.phoneInput {
+  width: 100%;
+  padding: 11px 13px 11px 40px;
+  background: #ffffff;
+  border: 1px solid #dddbda;
+  border-radius: 10px;
+  color: #181818;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.phoneInput:focus,
+.otpBox:focus {
+  border-color: #d4af37;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
+}
+
+.otpTitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: #161411;
+  margin-bottom: 4px;
+}
+
+.otpSub {
+  margin: 0 0 12px;
+  font-size: 12px;
+  color: #6b6560;
+}
+
+.otpGrid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+
+.otpBox {
+  width: 100%;
+  height: 46px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+  background: #ffffff;
+  border: 1px solid #dddbda;
+  border-radius: 10px;
+  color: #161411;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.errorText {
+  margin: 7px 0 0;
+  font-size: 12px;
+  color: #991b1b;
+  font-weight: 500;
+}
+
+.hintText {
+  margin: 7px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #6b6560;
+}
+
+.submitBtn {
+  margin-bottom: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.splitLinks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+}
+
+.goldLinkBtn {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #8f6b21;
+  cursor: pointer;
+}
+
+.mutedLinkBtn {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #6b6560;
+  cursor: pointer;
+}
+
+.darkLinkBtn {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #161411;
+  cursor: pointer;
+}
+
+.switchFooter {
+  text-align: center;
+}
+
+.switchBtn {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: #6b7280;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.switchBtnStrong {
+  color: #0b0b0b;
+  font-weight: 600;
+}

@@ -1,0 +1,381 @@
+/* 6-Stakeholder Size-Appropriated V8 Card Grid (Wave 2 Cell 4). */
+.surface,
+.workbenchWrap,
+.modalScope {
+  --v8-ink: var(--ml-color-text-primary, #1a1a1a);
+  --v8-ink-on-fill: #faf6ea;
+  --v8-card-bg: var(--ml-color-surface-card, #ffffff);
+  --v8-card-sunk: var(--ml-color-surface-muted, #f4f4f5);
+  --v8-border: var(--ml-color-border-subtle, rgba(26, 26, 26, 0.1));
+  --v8-border-strong: var(--ml-color-border-strong, rgba(26, 26, 26, 0.18));
+  --v8-accent: var(--wg-accent, #059669);
+  --v8-accent-soft: var(--wg-accent-soft, rgba(5, 150, 105, 0.12));
+  --v8-series-2: color-mix(in oklab, var(--v8-accent) 55%, var(--v8-ink));
+  --v8-series-3: color-mix(in oklab, var(--v8-accent) 28%, var(--v8-border-strong));
+  color: var(--v8-ink);
+  font-family: 'Manrope', sans-serif;
+}
+.surface {
+  width: 100%;
+  max-width: min(2320px, 100%);
+  margin: 0 auto;
+  padding: clamp(14px, calc(16px * var(--ws-scale, 1)), 24px) clamp(18px, 2.2vw, 44px)
+    var(--ws-foot-pad, 104px);
+  display: flex;
+  flex-direction: column;
+  gap: calc(12px * var(--ws-scale, 1));
+}
+.surface[data-arranging='true'] {
+  padding-bottom: 268px;
+}
+:global([data-ml-scene='evening']) :is(.surface, .workbenchWrap, .modalScope),
+:global([data-theme='dark']) :is(.surface, .workbenchWrap, .modalScope),
+:global(.dark-mode) :is(.surface, .workbenchWrap, .modalScope) {
+  --v8-ink: #eceae4;
+  --v8-ink-on-fill: #eceae4;
+  --v8-card-bg: rgba(34, 34, 41, 0.94);
+  --v8-card-sunk: rgba(255, 255, 255, 0.06);
+  --v8-border: rgba(255, 255, 255, 0.12);
+  --v8-border-strong: rgba(255, 255, 255, 0.22);
+}
+@media (max-width: 767px) {
+  .surface {
+    padding: 12px 14px 88px;
+  }
+}
+.topBar,
+.cardHeader,
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+.topBar {
+  flex-wrap: wrap;
+}
+.titleCluster,
+.toolbar,
+.roomPills,
+.arrangeControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.roomIconBadge,
+.cardIconTile {
+  width: calc(28px * var(--ws-scale, 1));
+  height: calc(28px * var(--ws-scale, 1));
+  border-radius: calc(8px * var(--ws-scale, 1));
+  display: grid;
+  place-items: center;
+  background: var(--v8-accent-soft);
+  color: var(--v8-ink);
+  flex-shrink: 0;
+}
+.roomHeading {
+  margin: 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: calc(1.35rem * var(--ws-scale, 1));
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.roleTag,
+.provenanceBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: calc(3px * var(--ws-scale, 1)) calc(8.5px * var(--ws-scale, 1));
+  border-radius: 999px;
+  border: 1px solid var(--v8-border);
+  background: var(--v8-card-sunk);
+  color: var(--v8-ink);
+  font: inherit;
+  font-size: calc(0.7rem * var(--ws-scale, 1));
+  font-weight: 700;
+  cursor: pointer;
+}
+.roomPill,
+.arrangeBtn,
+.secondaryActionBtn,
+.primaryActionBtn,
+.emptyActionBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: calc(6px * var(--ws-scale, 1)) calc(12px * var(--ws-scale, 1));
+  border-radius: 999px;
+  border: 1px solid var(--v8-border-strong);
+  background: var(--v8-card-bg);
+  color: var(--v8-ink);
+  font: inherit;
+  font-size: calc(0.76rem * var(--ws-scale, 1));
+  font-weight: 700;
+  cursor: pointer;
+}
+.roomPill[aria-selected='true'],
+.arrangeBtn[aria-pressed='true'],
+.spanBtn[aria-pressed='true'],
+.primaryActionBtn,
+.emptyActionBtn {
+  background: var(--ml-discipline-fill, var(--wg-accent-deep, var(--v8-accent)));
+  color: var(--v8-ink-on-fill);
+  border-color: var(--ml-discipline-fill, var(--wg-accent-deep, var(--v8-accent)));
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(var(--ws-row-h, 168px), auto);
+  grid-auto-flow: dense;
+  gap: var(--ws-gap, 14px);
+}
+:is(.span1x1, .span2x1) {
+  grid-row: span 1;
+}
+.span1x1 {
+  grid-column: span 1;
+}
+.span2x1 {
+  grid-column: span 2;
+}
+.span2x2 {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+.span4x1 {
+  grid-column: span 4;
+  grid-row: span 1;
+}
+@media (max-width: 1023px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .span4x1 {
+    grid-column: span 2;
+  }
+}
+@media (max-width: 639px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :is(.span1x1, .span2x1, .span2x2, .span4x1) {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+}
+.card {
+  composes: cardPalette from './stakeholderPalette.module.css';
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: calc(8px * var(--ws-scale, 1));
+  padding: calc(14px * var(--ws-scale, 1)) calc(16px * var(--ws-scale, 1));
+  border-radius: calc(20px * var(--ws-scale, 1));
+  border: 1px solid var(--v8-border);
+  background: var(--v8-card-bg);
+  color: var(--v8-ink);
+  min-width: 0;
+  overflow: hidden;
+  container-type: inline-size;
+}
+.card[data-arranging='true'] {
+  border-style: dashed;
+  border-color: var(--v8-border-strong);
+}
+.cardOpenTrigger,
+.cardBodyButton {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--v8-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.cardOpenTrigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+.cardBodyButton {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  flex: 1;
+  width: 100%;
+}
+.cardTitle {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: calc(0.95rem * var(--ws-scale, 1));
+  font-weight: 650;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.spanBtn {
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--v8-border);
+  background: var(--v8-card-sunk);
+  color: var(--v8-ink);
+  font: inherit;
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.metricSplit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+.metricStack,
+.donutLegend,
+.chartBox,
+.allocList,
+.allocRow,
+.emptyDoor,
+.workbenchWrap,
+.lineagePanel,
+.lineageCell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.bigNumberRow {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.bigNumber {
+  font-size: clamp(1.7rem, calc(1.85rem * var(--ws-scale, 1)), 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+.bigUnit,
+.metricSub {
+  font-size: 0.76rem;
+  font-weight: 650;
+}
+.donutWrap,
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.73rem;
+}
+.legendSwatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+.allocHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.allocTrack {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--v8-card-sunk);
+  border: 1px solid var(--v8-border);
+  overflow: hidden;
+}
+.allocFill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--v8-accent);
+}
+.emptyDoor {
+  align-items: flex-start;
+  justify-content: center;
+  gap: 6px;
+  flex: 1;
+}
+.emptyHeading {
+  margin: 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 0.96rem;
+  font-weight: 650;
+}
+.emptySentence {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.38;
+}
+.cardFooter {
+  padding-top: 6px;
+  border-top: 1px solid var(--v8-border);
+}
+.provenanceDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--v8-accent);
+}
+.spanLabel,
+.lineageKey {
+  font-size: 0.69rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.workbenchWrap {
+  gap: 14px;
+}
+.workbenchActions,
+.lineagePanel {
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--v8-border);
+}
+.workbenchActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: var(--v8-card-sunk);
+}
+.lineagePanel {
+  gap: 8px;
+  background: var(--v8-card-bg);
+}
+.lineageTitle {
+  margin: 0;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.lineageGrid,
+.setupSection {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+}
+@media (max-width: 767px) {
+  .setupSection,
+  .lineageGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.lineageValue {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  word-break: break-word;
+}

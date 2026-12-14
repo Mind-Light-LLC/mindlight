@@ -1,0 +1,11 @@
+{
+  "desktop": {
+    "requiredTitle": "Tu espacio de trabajo necesita una ventana más amplia",
+    "requiredBody": "Esta ventana del navegador es demasiado estrecha para el espacio de trabajo. Amplíala o abre esta página en un navegador completo desde un portátil o una tableta.",
+    "visitOnLaptop": "Vuelve con una ventana más amplia para continuar.",
+    "viewNarrativeWork": "Ver nuestras películas",
+    "contactStrategicSupport": "Escríbenos"
+  },
+  "language": "Idioma",
+  "logOut": "Cerrar sesión"
+}

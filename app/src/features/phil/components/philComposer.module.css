@@ -1,0 +1,494 @@
+/**
+ * Phil workspace floating pill composer chrome & warm gold user bubble.
+ *
+ * Every colour reads the island's --isl-* palette first when mounted inside the
+ * dock, and falls back to the Mind Light warm cream/gold palette in the main
+ * workspace.
+ */
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 62px;
+  padding: 9px 10px 9px 12px;
+  border-radius: 999px;
+  background: var(--isl-control, var(--ml-color-bg-surface, #ffffff));
+  border: 1px solid var(--ml-color-border-subtle, rgba(26, 26, 23, 0.08));
+  box-shadow: 0 14px 36px rgba(20, 18, 13, 0.06);
+  position: relative;
+  transition:
+    border-color 0.14s ease,
+    box-shadow 0.14s ease;
+}
+
+.field:focus-within {
+  border-color: rgba(139, 108, 47, 0.36);
+  box-shadow:
+    0 14px 36px rgba(20, 18, 13, 0.06),
+    0 0 0 3px rgba(139, 108, 47, 0.14);
+}
+
+.fieldMultiLine {
+  align-items: flex-end;
+  border-radius: 28px;
+}
+
+/* Docked under the clarify stepper: flatten the top so the two read as one. */
+.fieldDocked {
+  border-radius: 0 0 28px 28px;
+}
+
+.fieldReadOnly {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.composerOrb {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 33% 27%,
+    #fff6da 0%,
+    #d4af37 34%,
+    #9c7a1f 70%,
+    #6e5422 100%
+  );
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.55),
+    0 4px 10px rgba(139, 108, 47, 0.25);
+  position: relative;
+}
+
+.composerOrb::after {
+  content: '';
+  position: absolute;
+  top: 9px;
+  left: 10px;
+  width: 6px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.72);
+  transform: rotate(-18deg);
+}
+
+/* The orb's eyes and its four states (Orb states artboard, 2026-11-13): the
+   Phil bar orb's cream eyes, sized to this sphere. State is data-orb-state. */
+.composerOrbEyes {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  z-index: 1;
+  display: flex;
+  gap: 7px;
+  transform: translate(-50%, -50%);
+  transition: transform 0.25s ease;
+}
+
+.composerOrbEye {
+  width: 4.5px;
+  height: 8px;
+  border-radius: 3px;
+  background: #fffdf5;
+  box-shadow: 0 1px 2px rgba(92, 66, 10, 0.35);
+  animation: composerOrbBlink 4.8s ease-in-out infinite;
+}
+
+/* Following: eyes turn toward the text being typed. */
+.composerOrb[data-orb-state='following'] .composerOrbEyes {
+  transform: translate(calc(-50% + 3px), calc(-50% + 2px));
+}
+
+/* Reading: a soft ring while Phil works, eyes narrowed and sweeping. */
+.composerOrb[data-orb-state='reading'] {
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.55),
+    0 0 0 4px rgba(139, 108, 47, 0.16),
+    0 4px 10px rgba(139, 108, 47, 0.3);
+}
+
+.composerOrb[data-orb-state='reading'] .composerOrbEyes {
+  animation: composerOrbRead 1.6s ease-in-out infinite;
+}
+
+.composerOrb[data-orb-state='reading'] .composerOrbEye {
+  height: 6px;
+  animation: none;
+}
+
+/* Waiting on you: a warm amber ring, eyes still and turned to the draft. */
+.composerOrb[data-orb-state='waiting'] {
+  box-shadow:
+    0 0 0 2px var(--isl-control, #fffdf7),
+    0 0 0 4px #e3a23c,
+    inset 0 1px 2px rgba(255, 255, 255, 0.55);
+}
+
+.composerOrb[data-orb-state='waiting'] .composerOrbEyes {
+  transform: translate(calc(-50% + 2px), calc(-50% - 2px));
+}
+
+.composerOrb[data-orb-state='waiting'] .composerOrbEye {
+  animation: none;
+}
+
+@keyframes composerOrbBlink {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes composerOrbRead {
+  0%,
+  100% {
+    transform: translate(calc(-50% - 3px), -50%);
+  }
+  50% {
+    transform: translate(calc(-50% + 3px), -50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .composerOrbEyes,
+  .composerOrbEye,
+  .composerOrb[data-orb-state='reading'] .composerOrbEyes {
+    animation: none;
+    transition: none;
+  }
+}
+
+.approverChipList {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.approverChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 3px 6px 3px 10px;
+  border-radius: 999px;
+  background: #f5eedb;
+  border: 1px solid rgba(139, 108, 47, 0.25);
+  color: #6e5422;
+  font-size: 12px;
+  font-weight: 700;
+  flex: 0 0 auto;
+}
+
+.approverChipRemove {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
+  color: #6e5422;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.approverChipRemove:hover {
+  background: rgba(139, 108, 47, 0.14);
+}
+
+.textarea {
+  font-variant-ligatures: no-common-ligatures no-discretionary-ligatures no-contextual;
+  font-feature-settings:
+    'liga' 0,
+    'clig' 0,
+    'dlig' 0,
+    'calt' 0;
+}
+
+.textarea::placeholder {
+  /* The muted token clears 4.5:1 on the sheet in both scenes; a 40 percent
+     ink did not. */
+  color: var(--isl-muted, var(--ml-color-text-muted, #6b6a64));
+  opacity: 1;
+}
+
+.iconButton {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: var(--isl-muted, var(--ml-color-text-muted, #6b6a64));
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.iconButton::before,
+.send::before,
+.quickReply::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 999px;
+}
+
+/* Chips sit 8px apart, so their hit area grows only vertically: 36 + 8 = 44. */
+.quickReply::before {
+  inset: -4px 0;
+}
+
+.iconButton:hover {
+  color: var(--isl-ink, var(--ml-color-text-primary, #1a1a17));
+  background: var(
+    --isl-control-hover,
+    color-mix(in srgb, var(--ml-color-text-primary) 10%, transparent)
+  );
+}
+
+.send {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  /* Idle: a warm stone disc until there is something to send. */
+  background: var(--isl-control-hover, #efeae0);
+  color: var(--isl-muted, #8e8c84);
+  cursor: not-allowed;
+  transition:
+    background-color 0.14s ease,
+    color 0.14s ease,
+    transform 0.14s ease;
+}
+
+/* Ready: the one filled control. Its fill is the host workspace accent, set
+   inline as --phil-send-accent because it follows the tab. */
+.sendReady {
+  background: var(--phil-send-accent, var(--ml-color-accent-gold, #8b6c2f));
+  color: var(--ml-color-accent-gold-ink, #fdfaf2);
+  cursor: pointer;
+}
+
+.sendReady:hover {
+  background: #6e5422;
+  transform: translateY(-1px);
+}
+
+.sendReady:active {
+  transform: scale(0.96);
+}
+
+.iconButton:focus-visible,
+.send:focus-visible,
+.quickReply:focus-visible {
+  outline: 2px solid var(--isl-workspace-accent, var(--ml-color-accent-gold, #8b6c2f));
+  outline-offset: 2px;
+}
+
+/* ---------- Quick replies ---------- */
+
+.quickReplies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 2px 2px 10px;
+}
+
+.quickReplyCaption {
+  flex: 1 0 100%;
+  margin: 0 0 2px;
+  padding: 0 4px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--isl-muted, var(--ml-color-text-muted));
+}
+
+.quickReply {
+  position: relative;
+  min-height: 36px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--isl-chip, var(--ml-color-bg-surface));
+  box-shadow: 0 0 0 0.5px var(--isl-chip-ring, var(--ml-color-border-subtle));
+  color: var(--isl-ink, var(--ml-color-text-primary));
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  animation: quickReplyIn 0.22s ease-out;
+  transition: background-color 0.15s ease;
+}
+
+.quickReply:hover {
+  background: var(
+    --isl-chip-hover,
+    color-mix(in srgb, var(--ml-color-text-primary) 8%, var(--ml-color-bg-surface))
+  );
+}
+
+.quickReply:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@keyframes quickReplyIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- The user's own bubble ---------- */
+
+/* The person's own message. Its tone is their choice under Settings >
+   Appearance (DR-002/A5, 2026-11-12): Warm, the default and the tint the Phil
+   workspace specification named (#F5EEDB); Paper, a card with a hairline
+   edge; or Solid, the Phil 3.5 ink fill (DR-002/A4). Each tone publishes its
+   own fill, ink, edge and skill-chip pair here, on the bubble, so it paints
+   the same in the island sheet and on Phil's own page. The evening arm
+   follows the scene the frame stamps on :root, and the island on its layer.
+   Every pair is held to 4.5:1 by philBubbleTone.contrast.test.ts. */
+.userBubble {
+  --bubble-fill: #f9f1dc;
+  --bubble-bg: linear-gradient(135deg, #fdf8eb 0%, #f6ebd0 100%);
+  --bubble-ink: #1a1a17;
+  --bubble-edge: rgba(180, 138, 46, 0.22);
+  --bubble-shadow: 0 2px 10px rgba(139, 108, 47, 0.08);
+  --bubble-chip-fill: rgba(139, 108, 47, 0.16);
+  --bubble-chip-ink: #6e5422;
+  padding: 12px 16px;
+  border-radius: 18px 18px 6px 18px;
+  background: var(--bubble-bg);
+  color: var(--bubble-ink);
+  border: 1px solid var(--bubble-edge);
+  box-shadow: var(--bubble-shadow);
+  font-size: 15px;
+  line-height: 1.55;
+  font-weight: 500;
+  letter-spacing: -0.006em;
+  max-width: 580px;
+  overflow-wrap: anywhere;
+  font-variant-ligatures: no-common-ligatures no-discretionary-ligatures no-contextual;
+  font-feature-settings:
+    'liga' 0,
+    'clig' 0,
+    'dlig' 0,
+    'calt' 0;
+}
+
+.userBubble[data-tone='paper'] {
+  --bubble-fill: #fffdf8;
+  --bubble-bg: var(--bubble-fill);
+  --bubble-edge: rgba(28, 25, 19, 0.12);
+  --bubble-shadow: none;
+}
+
+/* The skill chip turns gold on the ink fill: the brown it wears on the light
+   tones measures about 2.5:1 on ink. */
+.userBubble[data-tone='solid'] {
+  --bubble-fill: #1c1913;
+  --bubble-bg: var(--bubble-fill);
+  --bubble-ink: #fbf7ee;
+  --bubble-edge: transparent;
+  --bubble-shadow: none;
+  --bubble-chip-fill: rgba(236, 211, 147, 0.18);
+  --bubble-chip-ink: #ecd393;
+}
+
+/* Evening: Warm is a gold-tinted dark plate, Paper a raised card and Solid
+   the cream fill A4 gave the evening, so the three stay distinct at night. */
+:global([data-ml-scene='evening']) .userBubble,
+:global([data-isl-scene='evening']) .userBubble {
+  --bubble-fill: #3b3223;
+  --bubble-bg: var(--bubble-fill);
+  --bubble-ink: #f4f0e4;
+  --bubble-edge: rgba(236, 211, 147, 0.24);
+  --bubble-shadow: none;
+  --bubble-chip-fill: rgba(236, 211, 147, 0.16);
+  --bubble-chip-ink: #ecd393;
+}
+
+:global([data-ml-scene='evening']) .userBubble[data-tone='paper'],
+:global([data-isl-scene='evening']) .userBubble[data-tone='paper'] {
+  --bubble-fill: #262016;
+  --bubble-edge: rgba(244, 240, 228, 0.14);
+}
+
+:global([data-ml-scene='evening']) .userBubble[data-tone='solid'],
+:global([data-isl-scene='evening']) .userBubble[data-tone='solid'] {
+  --bubble-fill: #f4f0e4;
+  --bubble-ink: #1c1913;
+  --bubble-edge: transparent;
+  --bubble-chip-fill: rgba(139, 108, 47, 0.16);
+  --bubble-chip-ink: #6e5422;
+}
+
+/* Inline marks inside the bubble inherit its ink rather than the page's. */
+.userBubble :where(a, strong, em, code) {
+  color: inherit;
+}
+
+.userSkillChip {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--bubble-chip-fill);
+  color: var(--bubble-chip-ink);
+  font-weight: 700;
+  font-size: 13px;
+  margin-right: 6px;
+}
+
+.userMetaLine {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ml-color-text-muted, #6b6a64);
+  padding-right: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quickReply {
+    animation: none;
+  }
+
+  .iconButton,
+  .send,
+  .quickReply {
+    transition: none;
+  }
+
+  .sendReady:hover,
+  .sendReady:active {
+    transform: none;
+  }
+}

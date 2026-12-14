@@ -1,0 +1,44 @@
+/* Turn-scoped affordances that should be reachable but not permanently loud.
+ *
+ * The rating row used to sit at full strength under EVERY assistant answer:
+ * "Suggest a better answer" plus two thumbs, on every turn, forever. Stacked
+ * with the citation chips it made three rows of chrome under answers that were
+ * sometimes shorter than the chrome itself.
+ *
+ * It is revealed on hover of the turn, and on keyboard focus anywhere inside it.
+ * Deliberately `opacity`, never `display: none` or `visibility: hidden`: the
+ * controls stay in the tab order and in the accessibility tree, so a keyboard
+ * or screen-reader user reaches them exactly as before and `:focus-within`
+ * brings them up the moment they do.
+ */
+
+.turn .affordance {
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.turn:hover .affordance,
+.turn:focus-within .affordance {
+  opacity: 1;
+}
+
+/* Once a rating is recorded the row shows a confirmation ("Thanks, Phil will
+ * learn from this"). Fading that away on mouse-out would swallow the only
+ * acknowledgement the click produces, so a rated row stays put. */
+.turn .affordance[data-rated='true'] {
+  opacity: 1;
+}
+
+/* Touch and pen have no hover state, so a hover-only reveal would put the
+ * rating permanently out of reach on a phone. */
+@media (hover: none) {
+  .turn .affordance {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .turn .affordance {
+    transition: none;
+  }
+}

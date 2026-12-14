@@ -1,0 +1,89 @@
+/**
+ * GlassSheet positioning + motion.
+ * Material comes from glass.module.css (.overlay tier); this file only adds
+ * the fixed layout, the scrim, and enter animations.
+ * Motion contract (tokens.glass.ts): animate opacity and transform only,
+ * never blur or layout. Reduced motion collapses all animation.
+ */
+
+.root {
+  position: fixed;
+  inset: 0;
+  display: flex;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--ml-glass-overlay-scrim, rgba(15, 23, 42, 0.32));
+  animation: sheetScrimIn 200ms ease-out;
+}
+
+/* .root .panel outranks the overlay tier's own position: relative regardless
+   of CSS-module injection order. */
+.root .panel {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  outline: none;
+}
+
+.right {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(420px, 92vw);
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  animation: sheetInRight 200ms ease-out;
+}
+
+.bottom {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 85vh;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  animation: sheetInBottom 200ms ease-out;
+}
+
+@keyframes sheetScrimIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sheetInRight {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes sheetInBottom {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrim,
+  .right,
+  .bottom {
+    animation: none;
+  }
+}

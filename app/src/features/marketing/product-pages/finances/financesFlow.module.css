@@ -1,0 +1,261 @@
+/* Finances page, the money flow and the report preview. Colour names come
+   from ../shared/productPage.module.css; .between mirrors finances.module.css. */
+.between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.flowGrid {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr) 240px;
+  gap: 12px;
+  align-items: center;
+  padding: 26px 28px;
+}
+.flowCaps {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pp-muted);
+}
+.flowSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.flow {
+  opacity: 0.45;
+  transition: opacity 0.25s;
+}
+.flowDim {
+  opacity: 0.12;
+}
+.flowLit {
+  opacity: 0.85;
+}
+.flowText {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  fill: var(--pp-muted);
+}
+.bucket {
+  fill: var(--pp-paper);
+  stroke: rgba(31, 29, 18, 0.1);
+}
+.bucketName {
+  font-size: 10px;
+  font-weight: 700;
+  fill: var(--pp-ink);
+}
+.bucketAmt {
+  font-size: 10px;
+  fill: var(--pp-muted);
+}
+.node {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(31, 29, 18, 0.08);
+  background: var(--pp-white);
+  color: var(--pp-ink);
+  text-align: left;
+  transition:
+    transform 0.2s var(--pp-ease),
+    box-shadow 0.2s,
+    border-color 0.2s;
+}
+.node:hover,
+.nodeOn {
+  transform: translateX(3px);
+  border-color: var(--pp-accent-line);
+  box-shadow: 0 12px 28px -14px var(--pp-accent);
+}
+.nodeRight {
+  align-items: flex-end;
+  text-align: right;
+}
+.nodeName {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Report */
+.reportGrid {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+.rep {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+  min-height: 44px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(31, 29, 18, 0.08);
+  background: var(--pp-white);
+  color: var(--pp-ink);
+  text-align: left;
+  transition:
+    transform 0.2s var(--pp-ease),
+    box-shadow 0.2s,
+    border-color 0.2s;
+}
+.rep:hover {
+  transform: translateY(-2px);
+  border-color: var(--pp-accent-line);
+  box-shadow: 0 12px 28px -14px var(--pp-accent);
+}
+.repOn {
+  border-color: var(--pp-accent-line);
+  background: var(--pp-accent-soft);
+}
+.repName {
+  font-size: 14px;
+  font-weight: 700;
+}
+.preview {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 420px;
+  padding: 26px 28px;
+  box-shadow: 0 40px 80px -34px var(--pp-accent-line);
+}
+.prepCaps {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pp-accent-ink);
+}
+.prepName {
+  margin: 4px 0 0;
+  font:
+    600 24px / 1.2 'Fraunces',
+    serif;
+}
+.asOf {
+  background: var(--pp-wash);
+  color: var(--pp-muted);
+}
+.steps {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid rgba(31, 29, 18, 0.06);
+  font-size: 13px;
+  animation: rise 0.3s ease-out both;
+}
+.stepMark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: rgba(55, 122, 65, 0.14);
+  color: var(--pp-green);
+}
+.stepWait .stepMark {
+  background: var(--pp-wash);
+  border: 2px solid var(--pp-line-strong);
+  border-top-color: var(--pp-accent);
+  animation: spin 1.2s linear infinite;
+}
+.pv {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid var(--pp-line-soft);
+  background: var(--pp-paper);
+  animation: rise 0.4s ease-out both;
+}
+.pvRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+}
+.pvLabel {
+  width: 150px;
+  font-weight: 700;
+}
+.pvTrack {
+  flex: 1;
+}
+.pvTrack i {
+  display: block;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--pp-accent);
+  transform-origin: left;
+  animation: growx 0.8s var(--pp-ease) both;
+}
+.pvValue {
+  width: 70px;
+  text-align: right;
+  font-weight: 700;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes growx {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (max-width: 1023px) {
+  .reportGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .flowGrid {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 18px;
+  }
+  .nodeRight {
+    align-items: flex-start;
+    text-align: left;
+  }
+  .preview {
+    padding: 20px;
+  }
+}

@@ -1,0 +1,190 @@
+.walletSheet {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  background: linear-gradient(180deg, #050507 0%, #0b0c10 100%);
+  color: #ffffff;
+  padding: 8px 13px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.statusBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 700;
+  color: #ffffff;
+  padding: 0 4px;
+}
+
+.island {
+  width: 78px;
+  height: 20px;
+  border-radius: 999px;
+  background: #000000;
+}
+
+.actionRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 6px 0 8px;
+}
+
+.doneBtn {
+  border: 0;
+  background: transparent;
+  color: #ffffff;
+  padding: 4px 6px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.moreCircle {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+}
+
+.passCard {
+  position: relative;
+  flex: 1;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 22px 44px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  padding: 18px 15px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.passNotch {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 34px;
+  height: 20px;
+  border-radius: 0 0 999px 999px;
+  background: #08090c;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.passHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.passBrand {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.passLogoBox {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.passBadgeText {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+}
+
+.fieldKicker {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.primaryVal {
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  margin-top: 2px;
+  color: #ffffff;
+}
+
+.holderLine {
+  font-size: 11px;
+  color: rgba(244, 244, 245, 0.82);
+  margin-top: 3px;
+}
+
+.fieldGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding-top: 10px;
+  margin-top: 8px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.18);
+  text-align: left;
+}
+
+.qrCard {
+  margin: 10px auto 0;
+  background: #ffffff;
+  border-radius: 11px;
+  padding: 9px 11px 7px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
+}
+
+.qrSerial {
+  font-size: 9px;
+  font-weight: 700;
+  color: #27272a;
+  letter-spacing: 0.05em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.footerStack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.peekingPass {
+  width: 90%;
+  height: 8px;
+  border-radius: 8px 8px 0 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.homeBar {
+  width: 96px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+}

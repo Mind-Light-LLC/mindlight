@@ -1,0 +1,193 @@
+{
+  "$comment": "Workspace subscription limits. Use 'unlimited' for Infinity. Edits here drive src/lib/tierLimits.ts. Phil daily/monthly caps may still be overridden by nonprofits.ai_policy + Postgres (see docs/product/TIER_LOGIC_FOR_AGENTS.md). philVoice is mirrored in supabase/functions/phil-voice-token/tier.ts (lockstep test in supabase/functions/tests/phil-voice-token.test.ts).",
+  "schemaVersion": 1,
+  "scope": {
+    "productSurface": "nonprofit_workspace",
+    "explicitlyExcluded": ["map", "public_discovery_map"]
+  },
+  "documentation": {
+    "productSpec": "docs/product/PLAN_TIERS_AND_SERVICES.md",
+    "agentGuide": "docs/product/TIER_LOGIC_FOR_AGENTS.md",
+    "jsonSchema": "docs/product/tier-limits.schema.json"
+  },
+  "canonicalTiers": ["free", "plus", "pro", "verified"],
+  "aliases": {
+    "verified_partner": "verified",
+    "pro_max": "verified",
+    "os": "verified",
+    "discovery": "free",
+    "enterprise": "verified"
+  },
+  "tierRank": {
+    "free": 0,
+    "plus": 1,
+    "pro": 2,
+    "verified": 3,
+    "verified_partner": 3,
+    "pro_max": 3,
+    "os": 3,
+    "discovery": 0,
+    "enterprise": 3
+  },
+  "limits": {
+    "free": {
+      "events": { "max": 1, "canCreate": true, "previewOnly": true },
+      "campaigns": { "max": 3, "canCreate": true },
+      "programs": {
+        "max": 3,
+        "canCreate": true,
+        "canManage": true,
+        "canAssignTeam": false,
+        "canAddBeneficiaries": false
+      },
+      "team": { "max": "unlimited", "canCreate": true },
+      "financials": { "accessible": false },
+      "videos": { "accessible": false },
+      "grants": { "canBrowse": true, "canApply": false, "canUseAIWriter": false, "maxWrites": 0 },
+      "marketing": { "accessible": false },
+      "donors": { "accessible": true },
+      "aiAgents": { "rateLimit": 15 },
+      "philMemory": { "maxBytes": 1048576, "maxEntries": 2000 },
+      "philVoice": { "monthlyMinutes": 0, "maxSessionSeconds": 0 },
+      "widgets": {
+        "customMax": 0,
+        "canCreateCustom": false,
+        "canInstallShared": false,
+        "canInstallKits": false,
+        "canAuthorKits": false,
+        "allowedLevels": ["suggest"],
+        "monthlyTaskUnits": "unlimited",
+        "canRunLargeTasks": false
+      },
+      "proWorkflows": {
+        "form990Prep": false,
+        "auditPackets": false,
+        "fullGrantReports": false,
+        "donorIntelligence": false
+      }
+    },
+    "plus": {
+      "events": { "max": 3, "canCreate": true, "previewOnly": false },
+      "campaigns": { "max": 3, "canCreate": true },
+      "programs": {
+        "max": "unlimited",
+        "canCreate": true,
+        "canManage": true,
+        "canAssignTeam": true,
+        "canAddBeneficiaries": true
+      },
+      "team": { "max": "unlimited", "canCreate": true },
+      "financials": { "accessible": true },
+      "videos": { "accessible": false },
+      "grants": {
+        "canBrowse": true,
+        "canApply": true,
+        "canUseAIWriter": true,
+        "maxWrites": "unlimited"
+      },
+      "marketing": { "accessible": true },
+      "donors": { "accessible": true },
+      "aiAgents": { "rateLimit": 30 },
+      "philMemory": { "maxBytes": 4194304, "maxEntries": 6000 },
+      "philVoice": { "monthlyMinutes": 60, "maxSessionSeconds": 600 },
+      "widgets": {
+        "customMax": 5,
+        "canCreateCustom": true,
+        "canInstallShared": true,
+        "canInstallKits": true,
+        "canAuthorKits": false,
+        "allowedLevels": ["suggest", "approve"],
+        "monthlyTaskUnits": "unlimited",
+        "canRunLargeTasks": true
+      },
+      "proWorkflows": {
+        "form990Prep": false,
+        "auditPackets": false,
+        "fullGrantReports": false,
+        "donorIntelligence": false
+      }
+    },
+    "pro": {
+      "events": { "max": 5, "canCreate": true, "previewOnly": false },
+      "campaigns": { "max": 5, "canCreate": true },
+      "programs": {
+        "max": "unlimited",
+        "canCreate": true,
+        "canManage": true,
+        "canAssignTeam": true,
+        "canAddBeneficiaries": true
+      },
+      "team": { "max": "unlimited", "canCreate": true },
+      "financials": { "accessible": true },
+      "videos": { "accessible": true },
+      "grants": {
+        "canBrowse": true,
+        "canApply": true,
+        "canUseAIWriter": true,
+        "maxWrites": "unlimited"
+      },
+      "marketing": { "accessible": true },
+      "donors": { "accessible": true },
+      "aiAgents": { "rateLimit": 50 },
+      "philMemory": { "maxBytes": 8388608, "maxEntries": 12000 },
+      "philVoice": { "monthlyMinutes": 300, "maxSessionSeconds": 1200 },
+      "widgets": {
+        "customMax": "unlimited",
+        "canCreateCustom": true,
+        "canInstallShared": true,
+        "canInstallKits": true,
+        "canAuthorKits": true,
+        "allowedLevels": ["suggest", "approve", "auto"],
+        "monthlyTaskUnits": "unlimited",
+        "canRunLargeTasks": true
+      },
+      "proWorkflows": {
+        "form990Prep": true,
+        "auditPackets": true,
+        "fullGrantReports": true,
+        "donorIntelligence": true
+      }
+    },
+    "verified": {
+      "events": { "max": "unlimited", "canCreate": true, "previewOnly": false },
+      "campaigns": { "max": 10, "canCreate": true },
+      "programs": {
+        "max": "unlimited",
+        "canCreate": true,
+        "canManage": true,
+        "canAssignTeam": true,
+        "canAddBeneficiaries": true
+      },
+      "team": { "max": "unlimited", "canCreate": true },
+      "financials": { "accessible": true },
+      "videos": { "accessible": true },
+      "grants": {
+        "canBrowse": true,
+        "canApply": true,
+        "canUseAIWriter": true,
+        "maxWrites": "unlimited"
+      },
+      "marketing": { "accessible": true },
+      "donors": { "accessible": true },
+      "aiAgents": { "rateLimit": "unlimited" },
+      "philMemory": { "maxBytes": 67108864, "maxEntries": 80000 },
+      "philVoice": { "monthlyMinutes": "unlimited", "maxSessionSeconds": 1800 },
+      "widgets": {
+        "customMax": "unlimited",
+        "canCreateCustom": true,
+        "canInstallShared": true,
+        "canInstallKits": true,
+        "canAuthorKits": true,
+        "allowedLevels": ["suggest", "approve", "auto"],
+        "monthlyTaskUnits": "unlimited",
+        "canRunLargeTasks": true
+      },
+      "proWorkflows": {
+        "form990Prep": true,
+        "auditPackets": true,
+        "fullGrantReports": true,
+        "donorIntelligence": true
+      }
+    }
+  }
+}

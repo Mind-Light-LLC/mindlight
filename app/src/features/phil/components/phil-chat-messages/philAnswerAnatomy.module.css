@@ -1,0 +1,308 @@
+/* The Phil answer anatomy (answer standard, 10/19), drawn from the homepage
+ * hero card: working line, lead sentence, one figure, source line, action
+ * card, follow-up chips, then one Details fold.
+ *
+ * Every colour is a theme token so both scenes get their own ink. Secondary
+ * text reads from --ml-color-text-muted, the token the contrast matrix measures
+ * (DR-001). One gold moment: the working pills' border, as on the hero.
+ */
+
+.answer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+/* The turn: one column every slot hangs off, so the working line, body,
+ * sources and actions share one rail. The speaker gutter (a gold orb beside
+ * the first line, with "Phil" and a thinking timer) left on 2026-11-12, founder
+ * direction; the speaker's name is now screen-reader only and out of flow. */
+.turnGrid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+
+.attachment {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 8px;
+  background: var(
+    --ml-color-accent-gold-soft,
+    color-mix(in srgb, var(--ml-color-text-primary) 4%, transparent)
+  );
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--ml-color-text-muted);
+}
+
+/* Slot 1 while streaming: the live phase, then the pills. */
+.working {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.workingLiveStack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.workingThinking {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 12px;
+  border: 1px solid var(--ml-color-border-subtle);
+  background: var(--ml-elev-1);
+  color: var(--ml-color-text-primary);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  animation: phil-pill-in 0.24s ease-out both;
+}
+
+.workingThinkingLive {
+  border-color: color-mix(in srgb, var(--ml-color-accent-gold) 36%, var(--ml-color-border-subtle));
+}
+
+.workingThinkingIndicator {
+  display: inline-flex;
+  align-items: center;
+  padding-top: 0.15rem;
+  color: var(--ml-color-accent-gold);
+  flex-shrink: 0;
+}
+
+.workingThinkingText {
+  min-width: 0;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--ml-color-accent-gold) 42%, transparent);
+  background: color-mix(in srgb, var(--ml-color-accent-gold) 6%, transparent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ml-color-text-primary);
+  animation: phil-pill-in 0.24s ease-out both;
+}
+
+.pillTick {
+  color: var(--ml-color-text-muted);
+  flex-shrink: 0;
+}
+
+/* Slot 1 once done: one quiet muted line ("Checked 8 records in Finance ·
+ * 1.4 s") that opens to the steps that ran. It replaced the bordered progress
+ * card and its bold summary (2026-11-13, Phil window mockup, beat 1). */
+.trace {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.traceToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  margin-left: -6px;
+  padding: 3px 8px 3px 6px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ml-color-text-muted);
+  text-align: left;
+  cursor: pointer;
+}
+
+.traceToggle:hover {
+  color: var(--ml-color-text-primary);
+  background: color-mix(in srgb, var(--ml-color-accent-gold) 8%, transparent);
+}
+
+.traceToggle:focus-visible {
+  outline: 2px solid var(--ml-color-accent-gold);
+  outline-offset: 2px;
+}
+
+.traceIcon,
+.traceChevron {
+  flex-shrink: 0;
+}
+
+.traceSummary {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.traceSeconds {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.traceChevron {
+  transition: transform 0.2s ease;
+}
+
+.traceToggle[aria-expanded='true'] .traceChevron {
+  transform: rotate(180deg);
+}
+
+.traceRows {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0 0 0 1.4rem;
+  list-style: none;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ml-color-text-muted);
+}
+
+.traceRow {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.5rem;
+}
+
+.traceRowText {
+  color: var(--ml-color-text-primary);
+}
+
+.traceRowDetail {
+  font-variant-numeric: tabular-nums;
+}
+
+.traceRowInterpretation .traceRowText {
+  color: var(--ml-color-text-muted);
+  font-style: italic;
+}
+
+/* Slot 2, the answer's prose, reads at body weight inside Phil's bubbles; see
+ * philReplyBubble.module.css. Bold is for the figures the answer itself marks.
+ *
+ * Slot 4: the source line keeps the citation pills. */
+.source {
+  min-width: 0;
+}
+
+/* Slot 5: the action card stack. */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.actions:empty {
+  display: none;
+}
+
+/* Slot 6: follow-up chips. */
+.followUps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.followUps:empty {
+  display: none;
+}
+
+/* The Details fold. */
+.details {
+  width: 100%;
+}
+
+.detailsToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 32px;
+  padding: 0.15rem 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ml-color-text-muted);
+  cursor: pointer;
+}
+
+.detailsToggle:focus-visible {
+  outline: 2px solid var(--ml-color-accent-gold);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.detailsChevron {
+  transition: transform 0.2s ease;
+}
+
+.detailsToggle[aria-expanded='true'] .detailsChevron {
+  transform: rotate(180deg);
+}
+
+.detailsPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--ml-color-border-subtle);
+}
+
+.devHint {
+  margin: 0;
+  font-size: 0.68rem;
+  line-height: 1.45;
+  color: var(--ml-color-text-muted);
+}
+
+@keyframes phil-pill-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill,
+  .workingThinking {
+    animation: none;
+  }
+  .detailsChevron,
+  .traceChevron {
+    transition: none;
+  }
+}

@@ -1,0 +1,74 @@
+/* Per-workspace --wg-s1..--wg-s5 sequential chart series tokens and card state frames. */
+.cardPalette {
+  --wg-s1: color-mix(
+    in oklab,
+    var(--wg-accent, var(--ml-color-accent-gold)) 78%,
+    var(--wg-ink, var(--ml-color-text-primary))
+  );
+  --wg-s2: color-mix(
+    in oklab,
+    var(--wg-accent, var(--ml-color-accent-gold)) 90%,
+    var(--wg-ink, var(--ml-color-text-primary))
+  );
+  --wg-s3: var(--wg-accent, var(--ml-color-accent-gold));
+  --wg-s4: color-mix(
+    in oklab,
+    var(--wg-accent, var(--ml-color-accent-gold)) 62%,
+    var(--wg-card, var(--ml-color-surface-card))
+  );
+  --wg-s5: color-mix(
+    in oklab,
+    var(--wg-accent, var(--ml-color-accent-gold)) 34%,
+    var(--wg-card, var(--ml-color-surface-card))
+  );
+}
+
+.palette.palette {
+  --wg-s1: color-mix(in oklab, var(--wg-accent) 78%, var(--wg-ink));
+  --wg-s2: color-mix(in oklab, var(--wg-accent) 90%, var(--wg-ink));
+  --wg-s3: var(--wg-accent);
+  --wg-s4: color-mix(in oklab, var(--wg-accent) 62%, var(--wg-card));
+  --wg-s5: color-mix(in oklab, var(--wg-accent) 34%, var(--wg-card));
+}
+
+:global([data-ml-scene='evening']) .cardPalette,
+:global([data-theme='dark']) .cardPalette,
+:global(.dark-mode) .cardPalette,
+:global([data-ml-scene='evening']) .palette.palette,
+:global([data-theme='dark']) .palette.palette,
+:global(.dark-mode) .palette.palette {
+  --wg-s1: color-mix(
+    in oklab,
+    var(--wg-accent, var(--ml-color-accent-gold)) 45%,
+    var(--wg-ink, var(--ml-color-text-primary))
+  );
+  --wg-s2: color-mix(
+    in oklab,
+    var(--wg-accent, var(--ml-color-accent-gold)) 75%,
+    var(--wg-ink, var(--ml-color-text-primary))
+  );
+  --wg-s3: var(--wg-accent, var(--ml-color-accent-gold));
+  --wg-s4: color-mix(
+    in oklab,
+    var(--wg-accent, var(--ml-color-accent-gold)) 68%,
+    var(--wg-card, var(--ml-color-surface-card))
+  );
+  --wg-s5: color-mix(
+    in oklab,
+    var(--wg-accent, var(--ml-color-accent-gold)) 38%,
+    var(--wg-card, var(--ml-color-surface-card))
+  );
+}
+
+.errorDoor {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in oklab, var(--ml-color-danger) 35%, transparent);
+  background: color-mix(in oklab, var(--ml-color-danger) 8%, transparent);
+}

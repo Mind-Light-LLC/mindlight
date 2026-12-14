@@ -1,0 +1,222 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4, 1rem);
+  padding: var(--space-5, 1.25rem);
+  border-radius: 16px;
+}
+
+.headerRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3, 0.75rem);
+}
+
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1, 0.25rem);
+  min-width: 0;
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-serif, Fraunces, Georgia, serif);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--ml-color-text-primary);
+  line-height: 1.3;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--ml-color-text-muted);
+  line-height: 1.45;
+}
+
+.isolationNote {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2, 0.5rem);
+  padding: var(--space-2, 0.5rem) var(--space-3, 0.75rem);
+  border-radius: 10px;
+  border: 1px solid var(--ml-color-border-subtle);
+  background: var(--ml-color-bg-surface);
+  color: var(--ml-color-text-muted);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.controlsRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3, 0.75rem);
+}
+
+.searchWrap {
+  flex: 1 1 220px;
+  min-width: 200px;
+}
+
+.filterGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2, 0.5rem);
+}
+
+.listStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 0.5rem);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2, 0.5rem);
+  margin-top: var(--space-1, 0.25rem);
+  font-size: 0.78rem;
+  color: var(--ml-color-text-muted);
+}
+
+.kpiStrip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-3, 0.75rem);
+}
+
+.kpiCell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1, 0.25rem);
+  padding: var(--space-3, 0.75rem);
+  border-radius: 12px;
+  border: 1px solid var(--ml-color-border-subtle);
+  background: var(--ml-color-bg-surface);
+}
+
+.kpiLabel {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ml-color-text-muted);
+}
+
+.kpiValue {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ml-color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.progressTrack {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--ml-color-border-subtle);
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--ml-accent-donors);
+  transition: transform 0.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progressFill {
+    transition: none;
+  }
+}
+
+.creditBadgeGroup {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2, 0.5rem);
+}
+
+.detailDrawer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3, 0.75rem);
+  padding: var(--space-4, 1rem);
+  border-radius: 12px;
+  border: 1px solid var(--ml-color-border-subtle);
+  background: var(--ml-color-bg-surface);
+}
+
+.compareGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-3, 0.75rem);
+}
+
+.compareCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 0.5rem);
+  padding: var(--space-3, 0.75rem);
+  border-radius: 12px;
+  border: 1px solid var(--ml-color-border-subtle);
+  background: var(--ml-color-surface-card);
+}
+
+.fieldList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1, 0.25rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fieldItem {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2, 0.5rem);
+  font-size: 0.82rem;
+}
+
+.fieldKey {
+  color: var(--ml-color-text-muted);
+}
+
+.fieldVal {
+  color: var(--ml-color-text-primary);
+  font-weight: 600;
+  text-align: right;
+}
+
+.actionsRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2, 0.5rem);
+}
+
+.sectionDivider {
+  border: 0;
+  border-top: 1px solid var(--ml-color-border-subtle);
+  margin: var(--space-2, 0.5rem) 0;
+}
+
+.errorBanner {
+  padding: var(--space-3, 0.75rem);
+  border-radius: 10px;
+  border: 1px solid var(--ml-color-danger);
+  color: var(--ml-color-danger);
+  font-size: 0.85rem;
+}

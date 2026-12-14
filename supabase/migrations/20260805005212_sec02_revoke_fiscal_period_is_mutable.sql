@@ -1,0 +1,118 @@
+-- 20260805005212_sec02_revoke_fiscal_period_is_mutable.sql
+--
+-- Allocated by: npm run migrations:new -- sec02_revoke_fiscal_period_is_mutable
+--
+-- SEC-02. public.fiscal_period_is_mutable(uuid) is SECURITY DEFINER, is
+-- executable by `authenticated`, is NOT executable by `anon`, and contains no
+-- authorization check. Introspected on prod 2026-08-04, acl:
+-- {postgres=X, authenticated=X, service_role=X}.
+--
+-- The whole body:
+--
+--   select coalesce(
+--     (select fp.status = 'draft' from public.fiscal_periods fp where fp.id = p_period_id),
+--     true
+--   );
+--
+-- It answers one boolean about one period id, and it takes that id from the
+-- caller with no check. What it leaks is a one-bit oracle over guessed uuids:
+-- `false` proves a fiscal period with that id exists and is closed or locked,
+-- and it says so for any organisation, past the SELECT policy on
+-- public.fiscal_periods, which is
+--
+--   USING (user_has_capability(nonprofit_id, 'feature:financial_command_center'))
+--
+-- and which the definer bypass ignores. In practice the oracle is not
+-- exploitable, because reaching it requires guessing a v4 uuid. That is a
+-- reason not to panic, not a reason to leave it: the leak is real, it is over
+-- financial period state, and the caller has no business asking.
+--
+-- WHY REVOKE RATHER THAN GUARD. This is not a client-facing RPC and never was.
+-- Grepped across src/, supabase/functions/, api/, scripts/ and mobile/: the
+-- only occurrence of the name outside supabase/migrations/ is the generated
+-- declaration in src/types/supabase.ts:20973, which is a type, not a call.
+-- Nothing calls it over PostgREST.
+--
+-- Its one real caller is inside the database:
+--
+--   public.guard_closed_period_lines()  RETURNS trigger, SECURITY DEFINER
+--   trigger guard_trial_balance_lines_closed
+--     BEFORE INSERT OR UPDATE OR DELETE ON public.trial_balance_lines FOR EACH ROW
+--
+-- That trigger function is itself SECURITY DEFINER and owned by `postgres`, and
+-- `postgres` holds EXECUTE on fiscal_period_is_mutable in its own right
+-- (proacl shows `postgres=X/postgres`). So the trigger keeps working after this
+-- revoke: the privilege it uses is the owner's, not the browser role's. That is
+-- the load-bearing fact in this migration and it is the first thing to re-check
+-- if trial balance writes start failing.
+--
+-- Adding an authorization check instead would be worse on both counts. It would
+-- put a per-row membership query inside a BEFORE trigger on the trial balance
+-- (the hottest write path in the financial workspace), and it would still leave
+-- an RPC exposed that no client needs. Removing reachability is narrower than
+-- guarding reachability, and it is the right move whenever nothing legitimate
+-- is on the other side.
+--
+-- The function stays SECURITY DEFINER on purpose. Under invoker the trigger
+-- would evaluate it as whoever is writing the trial balance line, which
+-- reintroduces the SELECT policy on public.fiscal_periods inside a guard whose
+-- entire job is to be unconditional. A closed period must be unwritable even by
+-- someone who cannot see the period row.
+--
+-- EFFECT ON SEC-02. The detector counts definer functions reachable by anon OR
+-- authenticated. After this revoke it is reachable by neither, so it leaves the
+-- population entirely rather than being counted as guarded.
+--
+-- VERB COVERAGE: one verb, EXECUTE, and this migration removes it for the two
+-- browser roles. `anon` never held it; the REVOKE for anon below is written
+-- anyway so the end state does not depend on the starting state, which is what
+-- makes this file idempotent and safe to re-run.
+--
+-- COMPOSITION. This migration's safety argument rests on exactly one other
+-- layer, and it is named rather than assumed: the trigger's continued function
+-- depends on `postgres` retaining EXECUTE. Verified in proacl before writing
+-- this, and step 2 below re-verifies it after apply. If a future migration ever
+-- revokes function privileges from PUBLIC or from the owner in bulk, this
+-- trigger is downstream of it.
+--
+-- Not destructive to data. It removes a privilege, which is a tightening rather
+-- than a drop: no object is deleted, no row is touched, and the reverse is a
+-- one-line GRANT. src/types/supabase.ts is unaffected, since the declaration
+-- there describes a signature that still exists.
+
+revoke execute on function public.fiscal_period_is_mutable(uuid) from anon;
+revoke execute on function public.fiscal_period_is_mutable(uuid) from authenticated;
+
+comment on function public.fiscal_period_is_mutable(uuid) is
+  'Internal guard helper for the trial-balance BEFORE trigger. Deliberately NOT executable by '
+  'anon or authenticated: it answers a question about any period id with no membership check, '
+  'and no client calls it. Stays SECURITY DEFINER so the guard is unconditional. SEC-02.';
+
+-- ── Post-apply verification (run these, do not assume) ───────────────────────
+--
+-- 1. Neither browser role can reach it any more:
+--      select has_function_privilege('anon','public.fiscal_period_is_mutable(uuid)','EXECUTE') as anon,
+--             has_function_privilege('authenticated','public.fiscal_period_is_mutable(uuid)','EXECUTE') as authed;
+--    Expect f, f.
+--
+-- 2. The trigger's own privilege survived, which is the claim this migration
+--    rests on:
+--      select p.proacl
+--        from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+--       where n.nspname = 'public' and p.proname = 'fiscal_period_is_mutable';
+--    Expect postgres=X/postgres and service_role=X/postgres to remain, with the
+--    authenticated entry gone.
+--
+-- 3. It is still SECURITY DEFINER, because the trigger needs it to be:
+--      select p.prosecdef
+--        from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+--       where n.nspname = 'public' and p.proname = 'fiscal_period_is_mutable';
+--    Expect t.
+--
+-- 4. Behavioural check, and this is the one that matters: insert a trial
+--    balance line into a DRAFT period and confirm it succeeds, then attempt one
+--    against a CLOSED period and confirm it still raises 'Fiscal period % is
+--    closed or locked'. If the first fails, the trigger lost its privilege and
+--    this migration should be reverted with
+--      grant execute on function public.fiscal_period_is_mutable(uuid) to authenticated;
+--    while the real cause is found.

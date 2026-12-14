@@ -1,0 +1,155 @@
+/* Renders inside .doorCard, which defines the --door-* tokens used here. */
+.question {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.philRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.philMark {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: var(--door-ink);
+  color: var(--door-card);
+  font-family: var(--door-serif);
+  font-size: 16px;
+  line-height: 1;
+}
+
+.bubble {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 4px 16px 16px 16px;
+  border: 1.5px solid var(--door-line);
+  background: var(--door-well);
+}
+
+.philName {
+  font-family: var(--door-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--door-ink);
+  opacity: 0.7;
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--door-serif);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--door-ink);
+}
+
+.hint {
+  margin: 0;
+  font-family: var(--door-sans);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--door-ink);
+  opacity: 0.75;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.groupLabel {
+  margin: 0;
+  font-family: var(--door-sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--door-ink);
+  opacity: 0.7;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.gridThree {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 13px;
+  border: 1.5px solid var(--door-line);
+  background: var(--door-card);
+  color: var(--door-ink);
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--door-sans);
+  transition:
+    border-color 0.14s ease,
+    background-color 0.14s ease;
+}
+
+.card:hover {
+  border-color: var(--door-ink);
+  background: var(--door-accent-wash);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--door-ink);
+  outline-offset: 2px;
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.iconBox {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: var(--door-well);
+  border: 1px solid var(--door-line);
+}
+
+.cardTitle {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.cardBlurb {
+  font-size: 12.5px;
+  line-height: 1.45;
+  opacity: 0.78;
+}
+
+@media (max-width: 639px) {
+  .grid,
+  .gridThree {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

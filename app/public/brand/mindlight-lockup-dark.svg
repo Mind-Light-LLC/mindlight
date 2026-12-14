@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 452 112" width="452" height="112" role="img" aria-labelledby="title">
+  <title id="title">Mindlight</title>
+  <path d="M14 88 L14 52 A36 36 0 0 1 41.29 17.07 L45.65 34.53 A18 18 0 0 0 32 52 L32 88 Z" fill="#f5efe0"/>
+  <path d="M86 88 L86 52 A36 36 0 0 0 58.71 17.07 L54.35 34.53 A18 18 0 0 1 68 52 L68 88 Z" fill="#f5efe0"/>
+  <polygon points="43.05,12.61 56.95,12.61 52.43,38.21 47.57,38.21" fill="#d4af37"/>
+  <text x="122" y="50" dominant-baseline="central" fill="#f5efe0" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-weight="600" font-size="83" letter-spacing="-1.25" textLength="327" lengthAdjust="spacingAndGlyphs">Mindlight</text>
+</svg>

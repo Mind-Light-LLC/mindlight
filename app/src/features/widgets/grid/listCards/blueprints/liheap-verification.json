@@ -1,0 +1,615 @@
+{
+  "id": "liheap-verification",
+  "org": {
+    "name": "Sierra Foothills Community Action",
+    "city": "Placerville, CA",
+    "category": "Community action agency"
+  },
+  "workspace": {
+    "name": "LIHEAP Verification",
+    "subtitle": "Energy assistance applications, from submitted to paid, with proof for every payment.",
+    "intro": "**233 households** approved this program year. **12 verifications** expire in the next 14 days.",
+    "iconId": "audit",
+    "colorId": "cases",
+    "phil_placeholder": "Ask about applications, verifications, or payments"
+  },
+  "lists": [
+    {
+      "key": "applications",
+      "label": "Applications",
+      "importedFrom": "LIHEAP Applications PY2026.xlsx",
+      "rowCount": 410,
+      "fields": [
+        {
+          "key": "application_id",
+          "label": "Application ID",
+          "kind": "text",
+          "options": [],
+          "sensitivity": "staff",
+          "lockLabel": null
+        },
+        {
+          "key": "applicant_name",
+          "label": "Applicant name",
+          "kind": "text",
+          "options": [],
+          "sensitivity": "program_staff",
+          "lockLabel": "eligibility staff only"
+        },
+        {
+          "key": "submitted_on",
+          "label": "Submitted on",
+          "kind": "date",
+          "options": [],
+          "sensitivity": "staff",
+          "lockLabel": null
+        },
+        {
+          "key": "documents_complete",
+          "label": "Documents complete",
+          "kind": "boolean",
+          "options": [],
+          "sensitivity": "staff",
+          "lockLabel": null
+        },
+        {
+          "key": "income_verified",
+          "label": "Income verified",
+          "kind": "boolean",
+          "options": [],
+          "sensitivity": "staff",
+          "lockLabel": null
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "kind": "enum",
+          "options": ["In review", "Approved", "Paid", "Denied"],
+          "sensitivity": "staff",
+          "lockLabel": null
+        },
+        {
+          "key": "approved_amount_cents",
+          "label": "Approved amount",
+          "kind": "money_cents",
+          "options": [],
+          "sensitivity": "staff",
+          "lockLabel": null
+        },
+        {
+          "key": "paid_on",
+          "label": "Paid on",
+          "kind": "date",
+          "options": [],
+          "sensitivity": "staff",
+          "lockLabel": null
+        }
+      ]
+    },
+    {
+      "key": "verifications",
+      "label": "Verifications",
+      "importedFrom": "Income Verifications.xlsx",
+      "rowCount": 251,
+      "fields": [
+        {
+          "key": "application_id",
+          "label": "Application ID",
+          "kind": "text",
+          "options": [],
+          "sensitivity": "staff",
+          "lockLabel": null
+        },
+        {
+          "key": "last_verified_on",
+          "label": "Last verified",
+          "kind": "date",
+          "options": [],
+          "sensitivity": "staff",
+          "lockLabel": null
+        },
+        {
+          "key": "good_through",
+          "label": "Good through",
+          "kind": "date",
+          "options": [],
+          "sensitivity": "staff",
+          "lockLabel": null
+        },
+        {
+          "key": "document_request_sent_on",
+          "label": "Document request sent",
+          "kind": "date",
+          "options": [],
+          "sensitivity": "staff",
+          "lockLabel": null
+        },
+        {
+          "key": "income_band",
+          "label": "Income band",
+          "kind": "enum",
+          "options": ["At or below 100% FPL", "101 to 150% FPL", "Over 150% FPL"],
+          "sensitivity": "program_staff",
+          "lockLabel": "eligibility staff only"
+        },
+        {
+          "key": "household_size",
+          "label": "Household size",
+          "kind": "number",
+          "options": [],
+          "sensitivity": "program_staff",
+          "lockLabel": "eligibility staff only"
+        }
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "key": "applications-by-stage",
+      "title": "Applications by stage",
+      "grid": {
+        "cols": 2,
+        "rows": 2
+      },
+      "face": "funnel",
+      "source": {
+        "kind": "list",
+        "dataset": null,
+        "listKey": "applications",
+        "label": "From your Applications list, 410 rows, imported from LIHEAP Applications PY2026.xlsx"
+      },
+      "headline": "233 approved",
+      "rows": [
+        {
+          "kind": "icon",
+          "name": "ListOrdered"
+        },
+        {
+          "kind": "headline_parts",
+          "value": "233",
+          "unit": "approved"
+        },
+        {
+          "kind": "subline",
+          "text": "of 410 submitted since the program year opened Oct 1"
+        },
+        {
+          "kind": "pill",
+          "tone": "warn",
+          "text": "14 approved, not paid yet"
+        },
+        {
+          "kind": "stage",
+          "label": "Submitted",
+          "count": 410,
+          "labelKind": "percent",
+          "amountLabel": "100%",
+          "valueLabel": "410 · 100%",
+          "boardPct": 100
+        },
+        {
+          "kind": "stage",
+          "label": "Documents complete",
+          "count": 296,
+          "labelKind": "percent",
+          "amountLabel": "72%",
+          "valueLabel": "296 · 72%",
+          "boardPct": 72.2
+        },
+        {
+          "kind": "stage",
+          "label": "Income verified",
+          "count": 251,
+          "labelKind": "percent",
+          "amountLabel": "61%",
+          "valueLabel": "251 · 61%",
+          "boardPct": 61.2
+        },
+        {
+          "kind": "stage",
+          "label": "Approved",
+          "count": 233,
+          "labelKind": "dollars",
+          "amountCents": 65120000,
+          "amountLabel": "$651,200",
+          "valueLabel": "233 · $651,200",
+          "boardPct": 56.8
+        },
+        {
+          "kind": "stage",
+          "label": "Paid",
+          "count": 219,
+          "labelKind": "dollars",
+          "amountCents": 61200000,
+          "amountLabel": "$612,000",
+          "valueLabel": "219 · $612,000",
+          "boardPct": 53.4
+        },
+        {
+          "kind": "config",
+          "programYearStart": "2026-10-01",
+          "stageRules": [
+            {
+              "stage": "Submitted",
+              "rule": "every row"
+            },
+            {
+              "stage": "Documents complete",
+              "rule": "documents_complete is true"
+            },
+            {
+              "stage": "Income verified",
+              "rule": "income_verified is true"
+            },
+            {
+              "stage": "Approved",
+              "rule": "status is Approved or Paid",
+              "sumField": "approved_amount_cents"
+            },
+            {
+              "stage": "Paid",
+              "rule": "status is Paid",
+              "sumField": "approved_amount_cents"
+            }
+          ],
+          "widthRule": "count divided by the Submitted count, never by dollars"
+        },
+        {
+          "kind": "access",
+          "group": "programs",
+          "hasSummaryFace": true
+        }
+      ],
+      "lockPill": null,
+      "actions": [],
+      "footnote": null,
+      "outcome": "card"
+    },
+    {
+      "key": "verifications-expiring",
+      "title": "Verifications expiring",
+      "grid": {
+        "cols": 2,
+        "rows": 2
+      },
+      "face": "table",
+      "source": {
+        "kind": "list",
+        "dataset": null,
+        "listKey": "verifications",
+        "label": "From your Verifications list, 251 rows, imported from Income Verifications.xlsx"
+      },
+      "headline": "12 expire by Dec 16",
+      "rows": [
+        {
+          "kind": "icon",
+          "name": "CalendarClock"
+        },
+        {
+          "kind": "headline_parts",
+          "value": "12",
+          "unit": "expire by Dec 16"
+        },
+        {
+          "kind": "subline",
+          "text": "These 4 have no document request out yet."
+        },
+        {
+          "kind": "columns",
+          "labels": ["Household", "Last verified", "Good through"],
+          "actionHeader": "Action",
+          "tpl": "minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.1fr) auto"
+        },
+        {
+          "kind": "row",
+          "id": "A-1182",
+          "cells": ["A-1182", "Dec 9, 2025", "Dec 9 · in 7 days"],
+          "lastVerified": "2025-12-09",
+          "goodThrough": "2026-12-09",
+          "daysLeft": 7,
+          "emphasis": [2],
+          "action": "Request documents",
+          "actionId": "request_documents",
+          "ariaLabel": "Request documents for A-1182"
+        },
+        {
+          "kind": "row",
+          "id": "A-1207",
+          "cells": ["A-1207", "Dec 11, 2025", "Dec 11 · in 9 days"],
+          "lastVerified": "2025-12-11",
+          "goodThrough": "2026-12-11",
+          "daysLeft": 9,
+          "emphasis": [],
+          "action": "Request documents",
+          "actionId": "request_documents",
+          "ariaLabel": "Request documents for A-1207"
+        },
+        {
+          "kind": "row",
+          "id": "A-1219",
+          "cells": ["A-1219", "Dec 14, 2025", "Dec 14 · in 12 days"],
+          "lastVerified": "2025-12-14",
+          "goodThrough": "2026-12-14",
+          "daysLeft": 12,
+          "emphasis": [],
+          "action": "Request documents",
+          "actionId": "request_documents",
+          "ariaLabel": "Request documents for A-1219"
+        },
+        {
+          "kind": "row",
+          "id": "A-1240",
+          "cells": ["A-1240", "Dec 15, 2025", "Dec 15 · in 13 days"],
+          "lastVerified": "2025-12-15",
+          "goodThrough": "2026-12-15",
+          "daysLeft": 13,
+          "emphasis": [],
+          "action": "Request documents",
+          "actionId": "request_documents",
+          "ariaLabel": "Request documents for A-1240"
+        },
+        {
+          "kind": "more",
+          "text": "and 8 more expiring Dec 15 to 16, each with a request already sent"
+        },
+        {
+          "kind": "config",
+          "asOf": "2026-12-02",
+          "windowDays": 14,
+          "urgentWithinDays": 7,
+          "totalExpiring": 12,
+          "withoutRequest": 4,
+          "shown": 4,
+          "sortBy": "good_through ascending, rows with no document request first"
+        },
+        {
+          "kind": "access",
+          "group": "programs",
+          "hasSummaryFace": true,
+          "whoCanAct": "staff and up, never an auditor seat",
+          "viewOnlyLabel": "Eligibility staff"
+        }
+      ],
+      "lockPill": "Income details: eligibility staff only",
+      "actions": ["Request documents"],
+      "footnote": null,
+      "outcome": "card"
+    },
+    {
+      "key": "assistance-paid-vs-allocation",
+      "title": "Assistance paid vs allocation",
+      "grid": {
+        "cols": 2,
+        "rows": 1
+      },
+      "face": "meters",
+      "source": {
+        "kind": "existing",
+        "dataset": "finance_cash_flow",
+        "listKey": null,
+        "label": "From Finances, LIHEAP fund"
+      },
+      "headline": "$612,000 paid to utilities",
+      "rows": [
+        {
+          "kind": "icon",
+          "name": "Landmark"
+        },
+        {
+          "kind": "headline_parts",
+          "value": "$612,000",
+          "unit": "paid to utilities"
+        },
+        {
+          "kind": "pill",
+          "tone": "ok",
+          "text": "$488,000 left"
+        },
+        {
+          "kind": "meter",
+          "label": "Program-year allocation, Oct 1 to Sep 30",
+          "valueText": "$612,000 of $1,100,000 · 56%",
+          "valueCents": 61200000,
+          "maxCents": 110000000,
+          "pct": 56,
+          "boardPct": 55.6
+        },
+        {
+          "kind": "config",
+          "fundName": "LIHEAP fund",
+          "payeeKind": "utility",
+          "periodStart": "2026-10-01",
+          "periodEnd": "2027-09-30",
+          "leftCents": 48800000,
+          "leftRule": "allocation minus paid, never the fund remaining balance"
+        },
+        {
+          "kind": "access",
+          "group": "money-totals",
+          "hasSummaryFace": true
+        }
+      ],
+      "lockPill": null,
+      "actions": [],
+      "footnote": null,
+      "outcome": "card"
+    },
+    {
+      "key": "payment-proof",
+      "title": "Payment proof",
+      "grid": {
+        "cols": 2,
+        "rows": 2
+      },
+      "face": "table",
+      "source": {
+        "kind": "existing",
+        "dataset": "proof_locked_disbursements",
+        "listKey": null,
+        "label": "From Disbursements, 219 payments, each with two approvals"
+      },
+      "headline": "219 payments",
+      "rows": [
+        {
+          "kind": "icon",
+          "name": "Receipt"
+        },
+        {
+          "kind": "headline_parts",
+          "value": "219",
+          "unit": "payments"
+        },
+        {
+          "kind": "subline",
+          "text": "Each one has two approvals and a locked receipt."
+        },
+        {
+          "kind": "pill",
+          "tone": "ok",
+          "text": "Nothing missing"
+        },
+        {
+          "kind": "columns",
+          "labels": ["Payment", "Paid", "Amount", "Approved by", "Receipt"],
+          "tpl": "minmax(0,1fr) minmax(0,0.9fr) minmax(0,0.9fr) minmax(0,1fr) auto"
+        },
+        {
+          "kind": "payment",
+          "id": "P-0219",
+          "paidOn": "2026-12-01",
+          "paid": "Dec 1",
+          "amountCents": 265000,
+          "amount": "$2,650",
+          "approvers": [
+            {
+              "name": "Marisol Ortega",
+              "initials": "MO"
+            },
+            {
+              "name": "Daniel Kim",
+              "initials": "DK"
+            }
+          ],
+          "ariaLabel": "Approved by Marisol Ortega and Daniel Kim",
+          "receipt": "Locked"
+        },
+        {
+          "kind": "payment",
+          "id": "P-0218",
+          "paidOn": "2026-12-01",
+          "paid": "Dec 1",
+          "amountCents": 310000,
+          "amount": "$3,100",
+          "approvers": [
+            {
+              "name": "Daniel Kim",
+              "initials": "DK"
+            },
+            {
+              "name": "Ruth Tanaka",
+              "initials": "RT"
+            }
+          ],
+          "ariaLabel": "Approved by Daniel Kim and Ruth Tanaka",
+          "receipt": "Locked"
+        },
+        {
+          "kind": "payment",
+          "id": "P-0217",
+          "paidOn": "2026-11-30",
+          "paid": "Nov 30",
+          "amountCents": 198000,
+          "amount": "$1,980",
+          "approvers": [
+            {
+              "name": "Marisol Ortega",
+              "initials": "MO"
+            },
+            {
+              "name": "Ruth Tanaka",
+              "initials": "RT"
+            }
+          ],
+          "ariaLabel": "Approved by Marisol Ortega and Ruth Tanaka",
+          "receipt": "Locked"
+        },
+        {
+          "kind": "payment",
+          "id": "P-0216",
+          "paidOn": "2026-11-30",
+          "paid": "Nov 30",
+          "amountCents": 240000,
+          "amount": "$2,400",
+          "approvers": [
+            {
+              "name": "Ruth Tanaka",
+              "initials": "RT"
+            },
+            {
+              "name": "Grace Whitfield",
+              "initials": "GW"
+            }
+          ],
+          "ariaLabel": "Approved by Ruth Tanaka and Grace Whitfield",
+          "receipt": "Locked"
+        },
+        {
+          "kind": "more",
+          "text": "and 215 more, back to Oct 14"
+        },
+        {
+          "kind": "config",
+          "totalPayments": 219,
+          "missingProof": 0,
+          "firstPaymentOn": "2026-10-14",
+          "approversOrder": "requested by first, approved by second, always two different people",
+          "lockedRule": "paid, with a linked receipt whose status is approved (an approved receipt is frozen by the eligibility_receipts_guard trigger)"
+        },
+        {
+          "kind": "access",
+          "group": "money-totals",
+          "hasSummaryFace": true,
+          "summaryLockPill": "Payment details: directors and finance only"
+        }
+      ],
+      "lockPill": null,
+      "actions": [],
+      "footnote": null,
+      "outcome": "card"
+    },
+    {
+      "key": "weatherization-referrals",
+      "title": "Weatherization referrals",
+      "grid": {
+        "cols": 2,
+        "rows": 1
+      },
+      "face": "cantshow",
+      "source": {
+        "kind": "none",
+        "dataset": null,
+        "listKey": null,
+        "label": null
+      },
+      "headline": "Phil can't show this yet",
+      "rows": [
+        {
+          "kind": "icon",
+          "name": "BarChart3"
+        },
+        {
+          "kind": "well_icon",
+          "name": "Sparkles"
+        },
+        {
+          "kind": "description",
+          "text": "No list holds weatherization referrals, so there is nothing to count. Want a list to track referrals?"
+        }
+      ],
+      "lockPill": null,
+      "actions": ["Create a Referrals list", "Import a spreadsheet"],
+      "footnote": null,
+      "outcome": "needs_data"
+    }
+  ]
+}

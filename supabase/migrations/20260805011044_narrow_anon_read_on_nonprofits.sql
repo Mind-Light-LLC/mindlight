@@ -1,0 +1,524 @@
+-- 20260805011044_narrow_anon_read_on_nonprofits.sql
+--
+-- SECURITY. Any holder of the public anon key reads EVERY column of EVERY row
+-- of public.nonprofits. This file replaces anon's table-level SELECT grant with
+-- a column-level grant on a named public set, so the columns a future migration
+-- adds are private by default instead of public by default.
+--
+-- NOT APPLIED BY THE AGENT THAT WROTE IT, AND NOT APPLICABLE YET. Human-gated
+-- (ESCALATE-class: RLS and grants over PII and financials, per
+-- .claude/rules/supabase.md and .claude/rules/security-truth.md). It also has a
+-- CODE PREREQUISITE that is not yet met. See PREREQUISITE below. Applying it
+-- today breaks the app for every logged-out visitor on every route.
+--
+-- Everything below was introspected live against prod (zdcbqrqriawuutsbambd) on
+-- 2026-08-05 through psql, not read out of migration files.
+--
+-- ---------------------------------------------------------------------------
+-- THE FINDING, STATED EXACTLY
+--
+-- Live, verified by object:
+--
+--   policy nonprofits_select_anon_norm   FOR SELECT TO anon   USING (true OR true)
+--   has_table_privilege('anon','public.nonprofits','SELECT')  = true
+--   pg_attribute.attacl                                       = NULL on all 177 columns
+--
+-- attacl being null everywhere is the load-bearing part: there is no
+-- column-level ACL on this table at all, so anon's read comes wholly from the
+-- table grant, and a table grant covers every column that exists now and every
+-- column anyone adds later. has_column_privilege('anon', ...) is true for all
+-- 177, including contact_email, contact_phone, phone, executive_director_email,
+-- mailing_address, ein, owner_id, pending_owner_id, claim_details, intake_data,
+-- agent_memory, org_chart, team_settings, module_config, search_code,
+-- stripe_customer_id, stripe_account_id, charges_enabled, plan_type,
+-- subscription_status, trial_ends_at, outreach_status, outreach_notes,
+-- last_contacted_at, annual_revenue, revenue, financial_grade, and both
+-- embedding pairs.
+--
+-- This is not hypothetical exposure. src/app/AppContent.tsx:35 mounts
+-- useProgressiveNonprofits with no `enabled` flag, and AppContent is the single
+-- shell that renders every route, so fetchNonprofitMapPage
+-- (src/api/domains/nonprofits.ts:42) runs a paginated sweep of the whole active
+-- table on /login, /terms, /pricing and everywhere else, as anon, with an
+-- IMPLICIT bare star (the builder never calls .select(), and ApiClient.query
+-- defaults to '*' at src/api/client/ApiClient.ts:266). src/hooks/
+-- nonprofitTransform.ts then copies the result into the client model, including
+-- contact_phone (:185), phone (:188), executive_director_email (:215),
+-- stripe_account_id (:230), charges_enabled (:231), subscription_status (:200)
+-- and pending_owner_id (:159). Those values reach the browser of every
+-- logged-out visitor today.
+--
+-- The durable problem is the shape, not the current column list. A customer's
+-- data landing in this table is public the moment the column exists.
+--
+-- ---------------------------------------------------------------------------
+-- WHY A COLUMN GRANT AND NOT A ROW PREDICATE
+--
+-- Three shapes were considered.
+--
+--   1. Drop the anon SELECT policy entirely. REJECTED. Something does need anon
+--      read: /nonprofit/:id is a public crawlable profile, /verify/:ein is a
+--      public lookup, /onboarding (also reached as /claim, /join and
+--      /pending-claim) resolves an organization by id BEFORE the visitor has an
+--      account, the homepage org typeahead searches this table, and
+--      checkConnectionHealth (src/lib/connectionResilience.ts:333) pings it and
+--      broadcasts DEGRADED on error. Dropping the policy blanks all of them and
+--      puts a degraded banner on the public site.
+--
+--   2. Keep the policy and narrow the predicate to genuinely public rows, for
+--      example status = 'active'. REJECTED, and this is the one that looks
+--      right. It does not touch the actual failure mode at all: a new column is
+--      still fully anon-readable, just on fewer rows. It also breaks a real
+--      flow. Live data: 7 rows, 5 active, 2 pending_review. Both
+--      nonprofitIntake.getJoiningOrganization (src/api/domains/
+--      nonprofitIntake.ts:107) and nonprofitIdExists (:115) resolve an
+--      organization BY ID with no status filter, on the anonymous invite and
+--      claim entry, and a freshly created organization is exactly the one that
+--      is not yet active. is_hidden is dead (0 rows true) so it adds nothing
+--      either. The row set is not where the exposure is.
+--
+--   3. Replace the table grant with a column grant. CHOSEN. It is the only one
+--      of the three that makes a column added next month private by default,
+--      which is the property the enterprise question is actually about. It is
+--      also already the in-repo precedent, and that precedent is LIVE and
+--      working: public.nonprofit_team has NO anon table grant and column grants
+--      on 13 of its 21 columns (capabilities, proposed_position, salary,
+--      operator_role, sms_opt_in, alert_preferences, dashboard_allowed_tabs and
+--      reports_to_team_member_id read false), installed by
+--      20260602120000_revoke_anon_nonprofit_team_sensitive_columns.sql.
+--
+-- The USING expression is rewritten from (true OR true) to true. That is an
+-- identity, not a narrowing: (true OR true) is a normalizer artifact recorded in
+-- the policy COMMENT as "normalized 2026-08-03, OR of: Anyone can view
+-- nonprofits | Public profiles are viewable by everyone". Both sources were
+-- USING (true). The row set anon sees is unchanged by this file. All of the
+-- change is in which columns.
+--
+-- The _norm NAME is kept on purpose, for the reason 20260804170000 records:
+-- it preserves the normalizer's one-permissive-policy-per-(role, command)
+-- invariant, so the Supabase linter's multiple_permissive_policies count stays
+-- at 0 and a normalizer re-run finds nothing to merge on this table.
+--
+-- ---------------------------------------------------------------------------
+-- PREREQUISITE. DO NOT APPLY THIS FILE UNTIL THIS LIST IS EMPTY
+--
+-- Proven live, read-only, against the nonprofit_team precedent, by SET ROLE anon
+-- inside BEGIN READ ONLY:
+--
+--   select *                          -> ERROR 42501 permission denied for table
+--   select "public"."tbl".*           -> ERROR 42501  (this is what PostgREST emits)
+--   select <granted columns>          -> OK
+--   order by <ungranted column>       -> ERROR 42501
+--   where <ungranted column> is null  -> ERROR 42501
+--   select count(*) (no projection)   -> OK
+--
+-- So a column grant breaks every anon-reachable bare star, every ORDER BY on an
+-- ungranted column and every WHERE on one. PostgREST surfaces 42501 as a 4xx,
+-- not as an empty array, so these fail loudly rather than blanking silently.
+-- That is the good direction, and it is still a broken page.
+--
+-- Anon-reachable call sites that must carry an explicit column list first:
+--
+--   1. src/api/domains/nonprofits.ts:42   fetchNonprofitMapPage, IMPLICIT star.
+--      Runs on EVERY route via src/app/AppContent.tsx:35. Also orders by
+--      is_priority, quality_score and name and filters on status, latitude,
+--      longitude and operating_scale, all of which need the grant. Its consumer
+--      src/hooks/nonprofitTransform.ts reads 67 columns of this table, and
+--      several of those are columns this file deliberately does NOT grant
+--      (contact_email, contact_phone, phone, executive_director_email,
+--      stripe_account_id, subscription_status, owner_id, pending_owner_id).
+--      Reconciling that is the real work, and it is a product decision about
+--      what the map card shows, not a mechanical rename.
+--   2. src/api/domains/nonprofits.ts:150  listCuratedHomepageNonprofits,
+--      explicit select('*'). The comment above it at :147 chose the star
+--      deliberately ("pre-launch the schema is still in flux"), so reversing it
+--      reverses a stated decision rather than fixing an oversight.
+--   3. src/api/domains/nonprofits.ts:183 and :326  getNonprofitById and
+--      getNonprofit, IMPLICIT star via api.get (ApiClient.ts:42). :326 is on the
+--      anonymous /onboarding org-confirm step.
+--   4. src/api/domains/events.ts:42  select('*, nonprofits(*)'), an EMBEDDED
+--      star reachable at anon /event/:id. A naive grep for from('nonprofits')
+--      does not find it.
+--   5. src/lib/nonprofitFederatedSearch.ts:149  named list, but it selects
+--      owner_id and orders by quality_score. quality_score is granted below;
+--      owner_id is not, and the value is only ever used as a boolean.
+--   6. src/features/discovery-public/DiscoveryProfileSheet/hooks/
+--      fetchDiscoveryProfile.ts:91  NONPROFIT_PUBLIC_COLUMNS names contact_email,
+--      email, owner_id and is_hidden, none of which are granted below.
+--   7. src/api/domains/publicMap.ts:79  the public_map_items nonprofits embed,
+--      behind VITE_PUBLIC_MAP_FEED_V1. Separately already broken: it names
+--      address, is_verified and organization_type, and none of those three
+--      exist on public.nonprofits.
+--
+-- Already cleared in the same cell as this file: the six count-only reads at
+-- src/api/domains/nonprofits.ts moved from select('*', { count: 'exact', head:
+-- true }) to select('id', ...). Identical result, no bare star.
+--
+-- ---------------------------------------------------------------------------
+-- SUPERSEDES 20260624213029_restrict_anon_nonprofit_columns.sql
+--
+-- That file is the same shape, was written 2026-06-24, and has NEVER been
+-- applied. Proven by object rather than by ledger: its first statement is
+-- `revoke select on public.nonprofits from anon`, and
+-- has_table_privilege('anon','public.nonprofits','SELECT') is still true. Its
+-- version is also absent from supabase_migrations.schema_migrations.
+--
+-- Two things about it matter here.
+--
+--   It could not have been applied. Its grant list omits latitude, longitude,
+--   is_priority, quality_score, operating_scale and the rest of the map path, so
+--   applying it would have 42501'd the map on every page load. The companion
+--   client change it names in its own header shipped (fetchDiscoveryProfile uses
+--   the mirrored allowlist); the migration did not. A migration that cannot be
+--   applied is how a fix sits unshipped for six weeks, which is the reason this
+--   file carries an explicit PREREQUISITE section instead of implying it is
+--   ready.
+--
+--   Its column list would NOT close this finding. It grants contact_email,
+--   email, ein, ein_norm, owner_id, annual_revenue, annual_expenses, revenue,
+--   expenses and financial_grade. Five of the six columns named in the finding
+--   above survive it.
+--
+-- ORDERING. 20260624213029 sorts BEFORE this file, so if both are applied in
+-- filename order the end state is the one below. This file is also
+-- self-contained: its first statement revokes SELECT on the table without a
+-- column list, and per the Postgres REVOKE contract that also drops every
+-- column-level SELECT privilege the role holds on that table, so the end state
+-- is exact whether 20260624213029 ran first or never runs. The one bad order is
+-- 20260624213029 applied AFTER this file, which would re-grant contact_email and
+-- the financial columns. Post-apply check 2 below is what catches that.
+--
+-- ---------------------------------------------------------------------------
+-- VERB COVERAGE. WHAT THIS FILE COVERS AND WHAT IT DOES NOT
+--
+-- Stated explicitly because this repo has already shipped a guard that was one
+-- verb too narrow.
+--
+--   SELECT  COVERED, and this is the only verb the file touches. anon's read of
+--           public.nonprofits becomes column-limited and stays row-unlimited.
+--
+--   INSERT  NO GAP, and not because of this file. anon holds no INSERT grant
+--           (has_table_privilege = false), there are 0 INSERT rows for anon in
+--           information_schema.column_privileges, and the only INSERT policy is
+--           nonprofits_insert_authenticated_norm, TO authenticated, WITH CHECK
+--           (is_admin()).
+--
+--   UPDATE  NO GAP. anon holds no UPDATE grant and, since 20260804170000, no
+--           UPDATE policy either.
+--
+--   DELETE  NO GAP. anon holds no DELETE grant; the only DELETE policy is TO
+--           authenticated USING (is_admin()).
+--
+--   FOR ALL No policy on this table is FOR ALL. All five are single-command, so
+--           no verb hides behind an ALL that this file misses. That is also why
+--           this file moves SEC-01 by zero: SEC-01 counts cmd = 'ALL' only.
+--
+--   REFERENCES / TRIGGER  anon holds both on this table and both are left in
+--           place. Neither reads data: REFERENCES creates a foreign key, which
+--           anon cannot do without CREATE on the schema, and TRIGGER attaches a
+--           trigger, which needs ownership. Named rather than silently ignored.
+--
+-- ---------------------------------------------------------------------------
+-- COMPOSITION. THE LAYERS THIS FIX'S SAFETY DEPENDS ON, EACH INTROSPECTED
+--
+--   1. Column grants must actually bind for anon under PostgREST. VERIFIED on
+--      the live database against public.nonprofit_team, which is already in this
+--      exact state, by SET ROLE anon inside BEGIN READ ONLY. Results in the
+--      PREREQUISITE table above. This is the whole mechanism, so it is proven
+--      against a live precedent rather than against the manual.
+--
+--   2. The anon-executable SECURITY DEFINER functions over this table bypass
+--      BOTH the policy and the grant, so each one had to be checked against the
+--      grant individually rather than waved through. VERIFIED:
+--      pg_roles.rolbypassrls is TRUE for postgres, postgres owns
+--      public.nonprofits, and relforcerowsecurity is false, so a definer owned
+--      by postgres reads every column regardless of what step 2 grants.
+--
+--      This is the point where the peer cell's reasoning inverts. Four
+--      exemptions in scripts/audit/security_posture_exemptions.json argued these
+--      functions were safe BECAUSE anon could already read the whole table, and
+--      each named a tightening of nonprofits_select_anon_norm as its own
+--      invalidation condition. This file is that tightening. All four reasons
+--      are rewritten in the same cell, and re-deriving them from
+--      pg_get_function_result rather than from the old premise found one that
+--      does not survive:
+--
+--        get_nonprofits_in_viewport      RETURNS contact_email, owner_id,
+--          plan_type, trust_score, google_rating, google_review_count. Six
+--          columns step 2 withholds. REVOKED from anon in step 4 below.
+--        get_nonprofit_count_in_viewport RETURNS integer. No column at all. Safe.
+--        find_similar_nonprofits         RETURNS nonprofit_id, name, description,
+--          category, location, latitude, longitude, logo_url plus computed
+--          scores. All granted. Safe.
+--        reveal_hidden_nonprofit         RETURNS uuid. `id` is granted. Safe.
+--
+--      A sweep of every anon-executable function whose body names this table and
+--      whose result type mentions a withheld column returns only
+--      get_nonprofits_in_viewport, so step 4 closes the class rather than one
+--      instance. match_foundations_for_nonprofit also matched that sweep and was
+--      checked by hand: its `embedding_score` is a computed double precision,
+--      not a column of this table, and it returns foundation rows only.
+--
+--   3. Two SECURITY INVOKER views over this table are anon-readable and DO
+--      depend on this grant. VERIFIED live: public.outreach_queue and
+--      public.nonprofit_snapshot both carry reloptions {security_invoker=true}
+--      and has_table_privilege('anon', ..., 'SELECT') = true.
+--      public.outreach_queue selects id, name, contact_email, contact_phone,
+--      outreach_status, outreach_step and next_action_at, so TODAY any holder of
+--      the anon key can read the entire sales outreach queue. After this file it
+--      returns 42501 for anon, because contact_email is not granted. It has zero
+--      non-generated callers in src/, api/, supabase/functions/ and scripts/.
+--      That is a fix, not a regression, and it is recorded here because it is a
+--      behavior change this file causes and nobody asked for.
+--
+--   4. Two SECURITY INVOKER functions over this table are anon-executable and
+--      would depend on this grant, and both are already dead. VERIFIED by live
+--      call: public.semantic_search and public.semantic_search_filtered raise
+--      "column n.address does not exist" before returning a row, because
+--      public.nonprofits has no address column. They cannot break further.
+--      public.match_foundations_for_nonprofit is also SECURITY INVOKER and
+--      anon-executable and does execute; it reads category, discovery_tags,
+--      mission_embedding, mailing_address, location and service_area, three of
+--      which are not granted below, so it starts returning 42501 to an anon
+--      caller. It has zero callers outside the workspace, where the caller is
+--      authenticated and unaffected.
+--
+--   5. authenticated is UNTOUCHED. It keeps its table-level SELECT grant and
+--      nonprofits_select_authenticated_norm, so owner, member, platform-admin
+--      and workspace reads are unchanged. service_role and postgres hold
+--      rolbypassrls = true, so no Edge function and no migration is affected.
+--      VERIFIED: rolbypassrls is false for anon and authenticated, true for
+--      service_role and postgres.
+--
+--   6. public_map_items is a SEPARATE table and is NOT affected. It has its own
+--      anon SELECT policy public_map_items_select_published USING (is_published
+--      = true), its own grant, and 11 published rows over 6 organizations. It is
+--      populated by tr_public_map_items_nonprofits, an AFTER trigger running
+--      public_map_items_after_nonprofit_row(), which is SECURITY DEFINER owned
+--      by postgres and therefore does not read through anon's grant. The map's
+--      published feed does not go dark when this file is applied.
+--
+-- ---------------------------------------------------------------------------
+-- END STATE, WHICH IS THE THING TO VERIFY AFTER APPLYING
+--
+--   anon holds NO table-level SELECT on public.nonprofits and column-level
+--   SELECT on exactly the 83 columns listed below, out of 177. Every column not
+--   in that list, including every column added after this date, is unreadable by
+--   anon until someone writes a migration that names it.
+--
+--   anon also holds NO EXECUTE on public.get_nonprofits_in_viewport, which is
+--   the one definer that would otherwise read six of the withheld columns back
+--   out. authenticated is unchanged on both counts.
+
+begin;
+
+-- 1. Remove the table-level grant. Without a column list this also drops every
+--    column-level SELECT privilege anon holds on this table, so the end state
+--    below is exact regardless of what ran before.
+revoke select on public.nonprofits from anon;
+
+-- 2. The public directory contract, column by column. Anything not named here
+--    is private to anon by default, which is the entire point of the file.
+grant select (
+  -- identity and classification
+  id, name, slug, category, ntee_code, subsection,
+  description, issue, solution, tagline, mission_statement,
+  ai_impact_summary, map_sidebar_summary, review,
+  discovery_tags, alternative_tags,
+  -- registration and tax status (US federal public record; rendered as the
+  -- trust badge and as the schema.org identifier on /nonprofit/:id today)
+  ein, ein_norm, tax_classification, irs_subsection, irs_classification,
+  -- geography, coarse only. NOT mailing_address, NOT postal_code.
+  location, city, state, country, county,
+  service_area, service_geography, latitude, longitude,
+  operating_scale, jurisdiction_code, jurisdiction_tier,
+  -- locale
+  default_locale, supported_locales,
+  -- media and branding
+  logo_url, hero_image_url, theme_color, video_url, secondary_videos,
+  gallery_images, mission_images,
+  -- public links
+  website_url, donation_url, guidestar_url, nccs_url,
+  instagram_url, facebook_url, twitter_url, linkedin_url, youtube_url, blog_url,
+  -- financial summary from the public Form 990, already rendered in the
+  -- transparency section of the public profile
+  annual_revenue, annual_expenses, revenue, expenses, assets, liabilities,
+  program_expense_percent, admin_expense_percent, fundraising_expense_percent,
+  financial_grade, transparency_tier,
+  estimated_budget_tier, estimated_staff_tier,
+  -- impact and donation display
+  impact_item_name, impact_item_cost, average_donation,
+  allow_donations, giving_rail,
+  -- people: public names and images only. NEVER executive_director_email.
+  executive_director_name, executive_director_image_url, executive_director_quote,
+  -- public status, the ranking inputs the map orders on, and timestamps
+  status, verification_status, is_priority, quality_score, quality_tier,
+  random_weight, founded_year, public_context_enabled,
+  created_at, last_enriched_at
+) on public.nonprofits to anon;
+
+-- 3. The row policy. USING (true OR true) becomes USING (true), which is an
+--    identity: both merged sources were USING (true). The row set anon sees is
+--    unchanged. All of this file's effect is in the grant above.
+drop policy if exists "nonprofits_select_anon_norm" on public.nonprofits;
+
+create policy "nonprofits_select_anon_norm"
+  on public.nonprofits for select to anon
+  using (true);
+
+comment on policy "nonprofits_select_anon_norm" on public.nonprofits is
+  'normalized 2026-08-03, OR of: Anyone can view nonprofits | Public profiles are viewable by everyone. Rewritten 2026-08-05 by 20260805011044 from (true OR true) to true, an identity. Row visibility for anon is deliberately unrestricted: this is the public directory. Column visibility is NOT, and is carried by a column-level SELECT grant rather than by this predicate, so a column added later is private to anon until a migration names it. Read that grant, not this policy, to know what an anonymous visitor can see.';
+
+-- 4. Close the one function that would defeat the grant above.
+--
+--    public.get_nonprofits_in_viewport is SECURITY DEFINER owned by postgres,
+--    and pg_roles.rolbypassrls is TRUE for postgres, so it reads this table
+--    without consulting either the policy or the grant. Its RETURNS TABLE,
+--    read live from pg_get_function_result on 2026-08-05, includes
+--    contact_email, owner_id, plan_type, trust_score, google_rating and
+--    google_review_count. All six are withheld from anon by step 2. Leaving
+--    anon EXECUTE in place would hand six of them straight back, which is the
+--    "one verb too narrow" failure in its function-shaped form.
+--
+--    Revoked from anon ONLY. authenticated keeps EXECUTE, which is both the
+--    status quo for that role and what keeps the function matching SEC-02 so
+--    its entry in scripts/audit/security_posture_exemptions.json still binds
+--    (an exemption that matches nothing live fails the run). Zero callers in
+--    src/, supabase/functions/, api/ and scripts/ as of 2026-08-05, so this
+--    removes no working flow.
+--
+--    `from anon, public` names both paths deliberately, because revoking from a
+--    role does not remove a privilege held through PUBLIC, and the peer cell
+--    found two earlier revoke migrations that each missed the path the other
+--    covered. Here it is belt and braces rather than load-bearing: proacl reads
+--    {postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,
+--    service_role=X/postgres} live on 2026-08-05, so anon holds an EXPLICIT
+--    grant and there is no PUBLIC entry to strip. authenticated's grant is
+--    likewise explicit, so it survives the `public` clause and needs no re-grant.
+revoke execute on function
+  public.get_nonprofits_in_viewport(double precision, double precision, double precision, double precision, integer, integer)
+  from anon, public;
+
+commit;
+
+-- ---------------------------------------------------------------------------
+-- POST-APPLY VERIFICATION, run all five
+--
+--   1. The grant is column-level and the table grant is gone. This is the real
+--      proof; the policy tells you nothing about columns.
+--        select has_table_privilege('anon','public.nonprofits','SELECT') as table_grant;
+--      Expect FALSE.
+--
+--   2. The exact granted set, and nothing else. Run this and diff it against the
+--      grant list above. It is also the check that catches 20260624213029 being
+--      applied AFTER this file and re-granting contact_email and the financial
+--      columns.
+--        select a.attname
+--        from pg_attribute a
+--        where a.attrelid = 'public.nonprofits'::regclass
+--          and a.attnum > 0 and not a.attisdropped
+--          and has_column_privilege('anon','public.nonprofits', a.attname, 'SELECT')
+--        order by a.attname;
+--
+--   3. The named sensitive columns are shut. Expect FALSE on every one.
+--        select c, has_column_privilege('anon','public.nonprofits', c, 'SELECT')
+--        from unnest(array['contact_email','email','contact_phone','phone',
+--                          'executive_director_email','mailing_address','owner_id',
+--                          'pending_owner_id','claim_details','intake_data',
+--                          'agent_memory','org_chart','team_settings','module_config',
+--                          'search_code','stripe_customer_id','stripe_account_id',
+--                          'charges_enabled','plan_type','subscription_status',
+--                          'trial_ends_at','outreach_status','outreach_notes',
+--                          'last_contacted_at','embedding','mission_embedding',
+--                          'trust_score','data_sources']) c;
+--
+--   4. authenticated is untouched, and the definer bypass is shut for anon but
+--      not for authenticated. Expect TRUE, FALSE, TRUE in that order.
+--        select
+--          has_table_privilege('authenticated','public.nonprofits','SELECT'),
+--          has_function_privilege('anon',
+--            'public.get_nonprofits_in_viewport(double precision, double precision, double precision, double precision, integer, integer)',
+--            'EXECUTE'),
+--          has_function_privilege('authenticated',
+--            'public.get_nonprofits_in_viewport(double precision, double precision, double precision, double precision, integer, integer)',
+--            'EXECUTE');
+--      The middle FALSE is the one that matters: TRUE there means six withheld
+--      columns are still reachable by anon through the definer, and the grant
+--      above is decorative.
+--
+--   5. The browser surfaces, in this order, LOGGED OUT. Check the first two
+--      before anything else; they are what breaks if the prerequisite work is
+--      incomplete.
+--        a. Load /login. The map sweep fires there. The console must show no
+--           42501 and no "permission denied for column".
+--        b. Load /map and confirm markers paint.
+--        c. Load /nonprofit/:id for an active organization.
+--        d. Load /verify/:ein for an organization that has an EIN.
+--        e. Open /join?token=<a real pending invite> and confirm the
+--           organization name and logo still resolve.
+--        f. Confirm the connection banner does not show DEGRADED.
+--
+-- ---------------------------------------------------------------------------
+-- ROLLBACK. Restores the exact pre-apply live state, INCLUDING THE EXPOSURE.
+--
+-- Understand what it restores: every column of every row of public.nonprofits,
+-- including contact_email, phone, executive_director_email, stripe_account_id
+-- and both embeddings, becomes readable by any holder of the public anon key.
+-- Prefer adding the one missing column to the grant above over running this.
+--
+--   begin;
+--
+--   revoke select on public.nonprofits from anon;
+--   grant select on public.nonprofits to anon;
+--
+--   drop policy if exists "nonprofits_select_anon_norm" on public.nonprofits;
+--
+--   create policy "nonprofits_select_anon_norm"
+--     on public.nonprofits for select to anon
+--     using (true OR true);
+--
+--   comment on policy "nonprofits_select_anon_norm" on public.nonprofits is
+--     'normalized 2026-08-03, OR of: Anyone can view nonprofits | Public profiles are viewable by everyone';
+--
+--   grant execute on function
+--     public.get_nonprofits_in_viewport(double precision, double precision, double precision, double precision, integer, integer)
+--     to anon;
+--
+--   commit;
+--
+-- To restore ONE column instead, which is almost always the right move:
+--   grant select (<column>) on public.nonprofits to anon;
+--
+-- ---------------------------------------------------------------------------
+-- NOT CHANGED HERE, on purpose
+--
+--   * nonprofits_select_authenticated_norm is still (is_admin() OR true OR
+--     true), so ANY authenticated user reads every column of every organization,
+--     including a user with no relationship to it. That is a strictly larger
+--     surface than the one this file closes, it has a different blast radius
+--     (every workspace read goes through it), and it needs its own cell.
+--   * The row set stays unrestricted for anon. See WHY A COLUMN GRANT above.
+--   * public.outreach_queue and public.nonprofit_snapshot keep their anon SELECT
+--     grants. This file makes outreach_queue return 42501 to anon rather than
+--     PII, which is the outcome that matters, but the view is still published to
+--     anon and should be revoked outright in its own cell.
+--   * public.semantic_search and public.semantic_search_filtered stay broken.
+--     Fixing a function that references a column that does not exist is not a
+--     grant change and does not belong in this file.
+--
+-- Expected posture movement (npm run security:posture): NONE, and the reason is
+-- worth writing down. SEC-01 counts FOR ALL policies only, and no policy here is
+-- FOR ALL. SEC-06 counts INSERT, DELETE and TRUNCATE only, and this file changes
+-- no write grant. SEC-02 counts a definer function reachable by anon OR
+-- authenticated, so revoking only the anon half in step 4 leaves
+-- get_nonprofits_in_viewport matching, which is deliberate: it keeps that
+-- function's exemption entry binding instead of turning it into a spare entry
+-- that fails the run.
+--
+-- So no live detector measures an unconditional, column-unrestricted anon
+-- SELECT. That is why this survived the 2026-07-31 survey and four audits, and
+-- it is the honest reason a flat posture number after applying this file does
+-- not mean it did nothing. The gap is real and named rather than papered over: a
+-- detector for it would count public tables where a browser role holds
+-- table-level SELECT and the table carries more columns than any public surface
+-- reads. Writing that detector is its own cell.

@@ -1,0 +1,295 @@
+/**
+ * Citation-grounded sample card projections for all 7 Corporate CSR workspace tabs
+ * (`CSR Overview`, `Matching Pool`, `Team Shifts`, `Impact Proof`, `Vetting & AB 488`,
+ * `Receipts`, `Slack and MCP`) on the Mind Light Test Nonprofit (`D-2026-10-06a`).
+ * Zero `any`, zero em dashes.
+ */
+import type { StakeholderCardResolvedData } from './stakeholderCardProjections';
+import { buildSampleMetric } from './testOrgSampleMetricsGovernance';
+
+const f = (label: string, value: string) => ({ label, value });
+const al = (l: string, c: number, m: number, fm: string) => ({
+  label: l,
+  current: c,
+  max: m,
+  formatted: fm,
+});
+const spk = (ariaLabel: string, points: number[]) => ({
+  kind: 'sparkline' as const,
+  ariaLabel,
+  points,
+});
+const sl = (label: string, value: number, displayValue: string) => ({ label, value, displayValue });
+const gr = (label: string, primary: number, secondary: number) => ({ label, primary, secondary });
+
+export const CORPORATE_SAMPLE_METRICS: Readonly<Record<string, StakeholderCardResolvedData>> = {
+  'corp-budget-pulse': buildSampleMetric({
+    headlineValue: '56.3%',
+    headlineUnit: '$84.5K / $150K',
+    subline: '$65,500 remaining across 1:1 gift matching and team VTO grants',
+    provenanceBadge: 'Verified ledger',
+    chart: {
+      kind: 'donut',
+      ariaLabel: 'Annual CSR budget deployed vs remaining',
+      slices: [sl('Deployed YTD', 84500, '$84,500'), sl('Available Pool', 65500, '$65,500')],
+    },
+    citationToken: 'csr_budget:fy2026-pulse',
+    tableName: 'corporate_csr_policies',
+    fields: [f('Annual CSR budget', '$150,000'), f('Projected year-end pace', '94% utilization')],
+  }),
+  'corp-participation-rate': buildSampleMetric({
+    headlineValue: '38.4%',
+    headlineUnit: '142 employees',
+    subline: 'Up from 26.1% in Q1 across 370 eligible Bay Area employees',
+    provenanceBadge: 'Partner stream',
+    chart: spk('Employee CSR participation rate (%)', [26.1, 30.4, 34.8, 38.4]),
+    citationToken: 'csr_engagement:workforce-q4',
+    tableName: 'team_volunteer_shift_holds',
+    fields: [f('Active employees YTD', '142 of 370 (38.4%)')],
+  }),
+  'corp-quarterly-velocity': buildSampleMetric({
+    headlineValue: '$24.0K',
+    headlineUnit: '118 hrs Q4',
+    subline: 'Q4 Giving Tuesday matching surge + 4 group pantry & literacy days',
+    provenanceBadge: 'Verified ledger',
+    chart: {
+      kind: 'bars',
+      ariaLabel: 'Quarterly matched dollars ($K) and VTO hours',
+      groups: [gr('Q1', 18, 84), gr('Q2', 21, 102), gr('Q3', 22, 108), gr('Q4', 24, 118)],
+    },
+    citationToken: 'csr_velocity:q1-q4-2026',
+    tableName: 'corporate_csr_policies',
+    fields: [f('Q4 growth vs Q3', '+9.1% matched dollars')],
+  }),
+  'corp-employee-caps': buildSampleMetric({
+    headlineValue: '$5,000',
+    headlineUnit: 'per-emp cap',
+    subline: '19 employees above 80% cap; 100% ACH/card processing fees covered',
+    provenanceBadge: 'Verified ledger',
+    chart: {
+      kind: 'allocation',
+      items: [
+        al('Median claim ($595)', 595, 5000, '12% of cap'),
+        al('Power givers (19 staff)', 4400, 5000, '88% of cap'),
+      ],
+    },
+    citationToken: 'csr_caps:policy-2026',
+    tableName: 'corporate_csr_policies',
+    fields: [f('Fee coverage policy', 'Enabled (100% net to charity)')],
+  }),
+  'corp-payout-batches': buildSampleMetric({
+    headlineValue: '$18,400',
+    headlineUnit: 'Batch #11 paid',
+    subline: 'Nov ACH settled to 9 charities; Dec Batch #12 ($5,500) staged',
+    provenanceBadge: 'Verified ledger',
+    chart: spk('Monthly treasury batch payouts ($K)', [11.2, 13.8, 15.6, 18.4]),
+    citationToken: 'csr_treasury:batch-2026-11',
+    tableName: 'governed_actions',
+    fields: [f('Human-Only gate', 'Controller sign-off required for ACH')],
+  }),
+  'corp-department-matching': buildSampleMetric({
+    headlineValue: '4 depts',
+    headlineUnit: 'Eng leads',
+    subline: 'Engineering $31.0K · Operations $24.0K · Product $18.0K · Legal $11.5K',
+    provenanceBadge: 'Workspace record',
+    chart: {
+      kind: 'bars',
+      ariaLabel: 'Matched giving by department ($K)',
+      groups: [gr('Eng', 31, 48), gr('Ops', 24, 41), gr('Prod', 18, 32), gr('Legal', 12, 21)],
+    },
+    citationToken: 'csr_depts:fy2026-breakdown',
+    tableName: 'stakeholder_store_rows',
+    fields: [f('Highest participation rate', 'Operations (46%)')],
+  }),
+  'corp-vto-allowance': buildSampleMetric({
+    headlineValue: '412 hrs',
+    headlineUnit: 'of 640 pledge',
+    subline: '16 hrs/yr paid VTO policy; 64.4% annual company pledge fulfilled',
+    provenanceBadge: 'Verified ledger',
+    chart: {
+      kind: 'donut',
+      ariaLabel: 'VTO hours logged vs remaining pledge',
+      slices: [sl('QR-Verified Hours', 412, '412 hrs'), sl('Remaining Pledge', 228, '228 hrs')],
+    },
+    citationToken: 'csr_vto:bank-fy2026',
+    tableName: 'volunteer_hours',
+    fields: [f('Paid VTO policy', '2 days (16 hours) per employee')],
+  }),
+  'corp-upcoming-rosters': buildSampleMetric({
+    headlineValue: '22 staff',
+    headlineUnit: '2 shifts Dec',
+    subline: '14 rostered Sat Dec 13 (Oakland Pantry) · 8 rostered Wed Dec 17 (Reading)',
+    provenanceBadge: 'Coordinator signed',
+    chart: {
+      kind: 'allocation',
+      items: [
+        al('Dec 13 Oakland Pantry', 14, 15, '14/15 filled'),
+        al('Dec 17 Reading Mentors', 8, 10, '8/10 filled'),
+      ],
+    },
+    citationToken: 'csr_roster:dec-2026',
+    tableName: 'team_volunteer_shift_holds',
+    fields: [f('Team grant tied', '$5,500 across 2 shifts')],
+  }),
+  'corp-waiver-readiness': buildSampleMetric({
+    headlineValue: '20 / 22',
+    headlineUnit: 'waivers signed',
+    subline: '20 digital waivers & Apple Wallet QR check-in passes active; 2 reminders sent',
+    provenanceBadge: 'Coordinator signed',
+    chart: {
+      kind: 'allocation',
+      items: [
+        al('Digital waivers signed', 20, 22, '91% complete'),
+        al('Apple Wallet QR passes', 20, 22, '20 synced'),
+      ],
+    },
+    citationToken: 'csr_waivers:dec-shifts',
+    tableName: 'team_volunteer_shift_holds',
+    fields: [f('Pending signatures', '2 automatic Slack nudges sent')],
+  }),
+  'corp-sdg-cause-mix': buildSampleMetric({
+    headlineValue: '3 pillars',
+    headlineUnit: 'NTEE verified',
+    subline: 'Food Security (K31) 46% · Youth Literacy (B20) 32% · Family Stability (P20) 22%',
+    provenanceBadge: 'Verified ledger',
+    chart: {
+      kind: 'donut',
+      ariaLabel: 'CSR cause pillar mix',
+      slices: [
+        sl('Food Security', 46, '46%'),
+        sl('Youth Literacy', 32, '32%'),
+        sl('Family Stability', 22, '22%'),
+      ],
+    },
+    citationToken: 'csr_ntee_mix:fy2026',
+    tableName: 'org_assertions',
+    fields: [f('Primary region', 'Alameda & San Francisco Counties')],
+  }),
+  'corp-verified-outcomes': buildSampleMetric({
+    headlineValue: '3,840',
+    headlineUnit: 'baskets + labs',
+    subline: 'Zero-PII outcome counts streamed directly from connected charity ledgers',
+    provenanceBadge: 'Partner stream',
+    chart: spk('Quarterly verified partner outcomes', [780, 910, 1020, 1130]),
+    citationToken: 'csr_outcomes:bilateral-q4',
+    tableName: 'bilateral_workspace_grants',
+    fields: [f('Client PII exposure', '0 bytes (aggregate proofs only)')],
+  }),
+  'corp-board-deck-brief': buildSampleMetric({
+    headlineValue: 'Q4 Deck',
+    headlineUnit: '100% cited',
+    subline: '1-page executive ESG narrative with 14 live receipt & AB 488 footnotes',
+    provenanceBadge: 'Workspace record',
+    chart: {
+      kind: 'allocation',
+      items: [al('Cited ESG Claims', 14, 14, '14/14 verified')],
+    },
+    citationToken: 'csr_esg_brief:q4-board',
+    tableName: 'phil_governance_events',
+    fields: [f('Uncited claims', '0 (verified by cite-or-strip)')],
+  }),
+  'corp-sanctions-ofac-guard': buildSampleMetric({
+    headlineValue: '0 hits',
+    headlineUnit: 'daily sweep',
+    subline: 'All 14 partner EINs clear on IRS BMF revocations, Pub 78, and OFAC SDN',
+    provenanceBadge: 'Verified ledger',
+    chart: {
+      kind: 'allocation',
+      items: [al('Federal BMF & OFAC Screen', 14, 14, '14/14 clear')],
+    },
+    citationToken: 'csr_ofac_bmf:2026-12-06',
+    tableName: 'org_assertions',
+    fields: [f('Last automated sweep', 'Dec 6, 2026 06:00 PT')],
+  }),
+  'corp-pending-nominations': buildSampleMetric({
+    headlineValue: '2 orgs',
+    headlineUnit: 'AB 488 green',
+    subline: 'Staff nominated East Bay Food Rescue & Mission Tutoring (both 501(c)(3) active)',
+    provenanceBadge: 'Coordinator signed',
+    chart: {
+      kind: 'bars',
+      ariaLabel: 'Employee votes on nominated charities',
+      groups: [gr('FoodRs', 19, 14), gr('MissTu', 14, 11)],
+    },
+    citationToken: 'csr_nominations:dec-queue',
+    tableName: 'governed_actions',
+    fields: [f('Pre-screen verdict', 'Both pass IRS Pub 78 & CA AB 488')],
+  }),
+  'corp-holdback-exceptions': buildSampleMetric({
+    headlineValue: '$0 held',
+    headlineUnit: 'auto-guard ON',
+    subline: 'Automatic payout hold triggers if any charity drops to delinquent AG status',
+    provenanceBadge: 'Verified ledger',
+    chart: spk('Blocked delinquent payouts ($)', [0, 0, 0, 0]),
+    citationToken: 'csr_holdback_guard:ab488',
+    tableName: 'corporate_csr_policies',
+    fields: [f('AB 488 statutory rule', 'Platform blocks delinquent solicitation')],
+  }),
+  'corp-irs-1771-audit': buildSampleMetric({
+    headlineValue: '100%',
+    headlineUnit: '38 / 38 valid',
+    subline: 'Every receipt carries EIN, date, cash amount, and zero quid-pro-quo attestation',
+    provenanceBadge: 'Verified ledger',
+    chart: {
+      kind: 'donut',
+      ariaLabel: 'IRS Pub 1771 receipt audit status',
+      slices: [sl('Pub 1771 Compliant', 38, '38 receipts')],
+    },
+    citationToken: 'csr_pub1771:audit-fy26',
+    tableName: 'org_assertions',
+    fields: [f('Missing disclosures', '0 across FY2026')],
+  }),
+  'corp-fee-coverage-ledger': buildSampleMetric({
+    headlineValue: '$1,690',
+    headlineUnit: 'fees covered',
+    subline: '2.0% ACH & rail fees absorbed by company so charities received $84,500 net',
+    provenanceBadge: 'Verified ledger',
+    chart: {
+      kind: 'bars',
+      ariaLabel: 'Covered fees by quarter ($)',
+      groups: [gr('Q1', 360, 360), gr('Q2', 420, 420), gr('Q3', 430, 430), gr('Q4', 480, 480)],
+    },
+    citationToken: 'csr_fees:covered-fy26',
+    tableName: 'corporate_csr_policies',
+    fields: [f('Net delivery ratio', '100.0% to recipient 501(c)(3)')],
+  }),
+  'corp-controller-close-pack': buildSampleMetric({
+    headlineValue: 'Q4 Ready',
+    headlineUnit: 'NetSuite + QBO',
+    subline: 'Balanced GL journal CSV + 38 merged 501(c)(3) substantiation PDFs',
+    provenanceBadge: 'Verified ledger',
+    chart: {
+      kind: 'allocation',
+      items: [al('GL & Tax Tie-Out', 38, 38, '100% reconciled')],
+    },
+    citationToken: 'csr_close_pack:fy26-q4',
+    tableName: 'corporate_csr_policies',
+    fields: [f('Expense account', 'GL 6420 Charitable Contributions')],
+  }),
+  'corp-slack-bot-feed': buildSampleMetric({
+    headlineValue: 'Connected',
+    headlineUnit: '#giving-vto',
+    subline: 'Workspace T09MINDLIGHT · 19 shift claims & 24 receipt uploads via Slack',
+    provenanceBadge: 'Partner stream',
+    chart: spk('Monthly Slack CSR bot actions', [9, 14, 18, 24]),
+    citationToken: 'csr_slack:T09MINDLIGHT',
+    tableName: 'team_volunteer_shift_holds',
+    fields: [f('Slash commands', '/mindlight match · /mindlight shifts')],
+  }),
+  'corp-mcp-agent-policy': buildSampleMetric({
+    headlineValue: 'Guarded',
+    headlineUnit: 'Read + Stage',
+    subline: 'MCP agents may query standing & stage holds; ACH & public posts stay Human-Only',
+    provenanceBadge: 'Verified ledger',
+    chart: {
+      kind: 'allocation',
+      items: [
+        al('Read & Stage scopes', 4, 4, 'Enabled'),
+        al('Autonomous treasury spend', 0, 1, 'Blocked (Human-Only)'),
+      ],
+    },
+    citationToken: 'csr_mcp_policy:v1',
+    tableName: 'governed_actions',
+    fields: [f('Treasury gate', 'Strictly Human-Only')],
+  }),
+};

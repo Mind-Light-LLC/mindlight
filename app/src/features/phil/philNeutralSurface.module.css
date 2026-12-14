@@ -1,0 +1,68 @@
+/**
+ * Phil's panel on neutral ground (2026-11-16): no tan, no bronze.
+ *
+ * The panel is scene-native, so theme-contract.css hands it the warm-paper
+ * morning set and the warm-dark evening set at (0,2,0). This republishes the
+ * surface, border, ink and accent tokens in the zinc family the island sheet
+ * and Settings already use. The doubled class plus the two attribute selectors
+ * lift it to (0,4,0), so it wins whatever order the stylesheets load in.
+ *
+ * `--ml-color-bg-app` is deliberately left alone: the island sheet publishes it
+ * clear so the thread sits on the sheet's own glass.
+ */
+
+[data-ml-scene='morning'] .surface.surface[data-scene-native='true'] {
+  --ml-elev-0: #ffffff;
+  --ml-elev-1: #ffffff;
+  --ml-elev-2: #ffffff;
+  --ml-elev-3: #ffffff;
+  --ml-color-bg-surface: #f4f4f5;
+  --ml-color-bg-elevated: #f4f4f5;
+  --ml-color-surface-card: #ffffff;
+  --ml-color-surface-muted: rgba(24, 24, 27, 0.05);
+  --ml-color-surface-elevated: #ffffff;
+  --ml-color-bg-muted: rgba(24, 24, 27, 0.05);
+  --ml-color-border-subtle: rgba(24, 24, 27, 0.09);
+  --ml-color-border-strong: rgba(24, 24, 27, 0.16);
+  --ml-color-text-primary: #09090b;
+  --ml-color-text-muted: #52525b;
+  --ml-color-accent-gold: #18181b;
+  --ml-color-accent-gold-soft: rgba(24, 24, 27, 0.06);
+  --ml-color-accent-gold-ink: #fafafa;
+  --ml-glass-button-gold-bg: #18181b;
+  --ml-glass-button-gold-bg-hover: #27272a;
+  --ml-glass-button-gold-bg-solid: #18181b;
+  --ml-glass-button-gold-border: #18181b;
+  --ml-glass-button-gold-ink: #fafafa;
+  --ml-glass-button-gold-shadow: 0 1px 2px rgba(9, 9, 11, 0.12);
+  --ml-glass-button-gold-shadow-hover: 0 2px 6px rgba(9, 9, 11, 0.16);
+  --ml-glass-button-focus-ring: rgba(9, 9, 11, 0.35);
+}
+
+[data-ml-scene='evening'] .surface.surface[data-scene-native='true'] {
+  --ml-elev-0: #141418;
+  --ml-elev-1: #18181c;
+  --ml-elev-2: #1d1d22;
+  --ml-elev-3: #222228;
+  --ml-color-bg-surface: #18181c;
+  --ml-color-bg-elevated: #222228;
+  --ml-color-surface-card: #18181c;
+  --ml-color-surface-muted: rgba(255, 255, 255, 0.05);
+  --ml-color-surface-elevated: #222228;
+  --ml-color-bg-muted: rgba(255, 255, 255, 0.06);
+  --ml-color-border-subtle: rgba(255, 255, 255, 0.1);
+  --ml-color-border-strong: rgba(255, 255, 255, 0.18);
+  --ml-color-text-primary: #fafafa;
+  --ml-color-text-muted: #b4b4bc;
+  --ml-color-accent-gold: #e4e4e7;
+  --ml-color-accent-gold-soft: rgba(255, 255, 255, 0.08);
+  --ml-color-accent-gold-ink: #09090b;
+  --ml-glass-button-gold-bg: #f4f4f5;
+  --ml-glass-button-gold-bg-hover: #e4e4e7;
+  --ml-glass-button-gold-bg-solid: #f4f4f5;
+  --ml-glass-button-gold-border: #f4f4f5;
+  --ml-glass-button-gold-ink: #09090b;
+  --ml-glass-button-gold-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --ml-glass-button-gold-shadow-hover: 0 2px 6px rgba(0, 0, 0, 0.45);
+  --ml-glass-button-focus-ring: rgba(250, 250, 250, 0.4);
+}

@@ -1,0 +1,184 @@
+/* Carta-inspired architectural matte obsidian hero & scroll-down workspace stage */
+
+.cartaHeroViewport {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  background: #141416;
+  color: #f8f7f4;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 96px 28px 34px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.cartaHeroVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.srOnlyTitle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.cartaHeroTopBlock {
+  position: relative;
+  z-index: 2;
+  max-width: 1040px;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.cartaHeroSub {
+  margin: 0;
+  max-width: 580px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgba(244, 244, 245, 0.72);
+  letter-spacing: -0.005em;
+}
+
+.cartaHeroBottomBlock {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.flowLegendPill {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(20, 20, 22, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgba(244, 244, 245, 0.84);
+}
+
+.flowLegendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.flowLegendSq {
+  width: 7px;
+  height: 7px;
+  display: inline-block;
+}
+
+.cartaCtaGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.exploreWorkspaceBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(20, 20, 22, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #f8f7f4;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.exploreWorkspaceBtn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(243, 213, 122, 0.65);
+  transform: translateY(-1px);
+}
+
+/* Scroll-down Interactive Workspace Section with ambient cursor-tracking discipline glow */
+.workspaceStageSection {
+  --cursor-x: 50%;
+  --cursor-y: 38%;
+  --beam-angle: 18deg;
+  --beam-boost: 1;
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  background: linear-gradient(180deg, #090b10 0%, #0e1118 58%, #13141a 100%);
+  color: #f8f7f4;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 92px 28px 44px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.workspaceStageInner {
+  position: relative;
+  z-index: 2;
+  max-width: 1320px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.workspaceDevicesOffset {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 14px;
+}
+
+@media (max-width: 1023px) {
+  .cartaHeroViewport {
+    padding: 96px 18px 28px;
+  }
+
+  .workspaceStageSection {
+    padding: 72px 18px 34px;
+  }
+}

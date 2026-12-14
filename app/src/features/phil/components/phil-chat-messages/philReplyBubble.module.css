@@ -1,0 +1,208 @@
+/* Phil's reply as message bubbles (the bubble thread mockup, 2026-11-16).
+ *
+ * The answer's prose sits in grey bubbles on the left, grouped the way a phone
+ * thread groups one speaker's messages: tight gaps, the inner corners pulled in
+ * to 6px, and Phil's orb beside the last bubble of the group only. Everything
+ * else in the turn (the working line, sources, the action card, next steps,
+ * figures and cards) hangs off the bubble column, so the reply reads as one
+ * speaker's block. The person's own warm bubble is untouched.
+ *
+ * Each scene publishes its own fill, ink and muted pair here, on the bubble, and
+ * re-points the page's ink tokens inside it, so markdown, links and streamed
+ * text paint against the bubble rather than the page. Every pair is held to
+ * 4.5:1 by philReplyBubble.contrast.test.ts.
+ */
+
+/* The turn's column: the avatar gutter (26px orb plus an 8px gap) is the indent
+ * every slot below the bubbles shares. */
+.reply {
+  --phil-reply-gutter: 34px;
+  padding-left: var(--phil-reply-gutter);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  margin-left: calc(-1 * var(--phil-reply-gutter));
+}
+
+.row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  min-width: 0;
+}
+
+.avatar {
+  display: block;
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+}
+
+/* The island orb, held still and sized for the gutter. The doubled scope beats
+ * the orb's own state rules (`.orb[data-orb='idle']`, 0,2,0) without
+ * !important: one breathing orb per reply in a long thread reads as noise.
+ * The orb is a span that only ever sat in a flex row, so it is made a block
+ * here or it collapses to nothing. */
+.row .avatar [data-orb] {
+  display: block;
+  width: 26px;
+  height: 26px;
+  flex-basis: 26px;
+  animation: none;
+}
+
+.row .avatar [data-orb] span span {
+  animation: none;
+}
+
+.bubble {
+  --phil-bubble-fill: #f4f4f5;
+  --phil-bubble-ink: #09090b;
+  --phil-bubble-muted: #52525b;
+  --phil-bubble-edge: transparent;
+  --ml-color-text-primary: var(--phil-bubble-ink);
+  --ml-color-text-muted: var(--phil-bubble-muted);
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: min(88%, 44rem);
+  padding: 12px 16px;
+  border-radius: 18px 18px 18px 6px;
+  border: 1px solid var(--phil-bubble-edge);
+  background: var(--phil-bubble-fill);
+  color: var(--phil-bubble-ink);
+  letter-spacing: -0.006em;
+  overflow-wrap: anywhere;
+}
+
+/* A bubble that follows another from Phil pulls its top-left corner in too. */
+.row + .row .bubble {
+  border-top-left-radius: 6px;
+}
+
+/* A proposal beat ("Want me to...") keeps the gold hairline it had as a card. */
+.bubble[data-beat-kind='proposal'] {
+  --phil-bubble-edge: color-mix(in srgb, var(--ml-color-accent-gold) 38%, transparent);
+}
+
+:global([data-ml-scene='evening']) .bubble,
+:global([data-isl-scene='evening']) .bubble {
+  --phil-bubble-fill: #27272a;
+  --phil-bubble-ink: #fafafa;
+  --phil-bubble-muted: #b4b4bc;
+}
+
+.streamingDots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 10px 14px;
+  min-height: 32px;
+}
+
+.streamingDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--phil-bubble-muted);
+  opacity: 0.45;
+  animation: philBeatDotPulse 1.2s ease-in-out infinite;
+}
+
+.streamingDot:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+.streamingDot:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
+@keyframes philBeatDotPulse {
+  0%,
+  80%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 0.95;
+    transform: translateY(-2px);
+  }
+}
+
+/* ---------- Next steps: one pill per action the turn returned ---------- */
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  max-width: 100%;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid var(--ml-color-border-strong, rgba(24, 24, 27, 0.14));
+  background: var(--ml-color-surface-card, #ffffff);
+  color: var(--ml-color-text-primary);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.chip:hover {
+  border-color: color-mix(in srgb, var(--ml-color-text-primary) 28%, transparent);
+  background: color-mix(in srgb, var(--ml-color-text-primary) 3%, var(--ml-color-surface-card));
+}
+
+.chip:focus-visible {
+  outline: 2px solid var(--ml-color-accent-gold);
+  outline-offset: 2px;
+}
+
+.chipIcon {
+  flex-shrink: 0;
+  color: var(--ml-color-text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip {
+    transition: none;
+  }
+
+  .streamingDot {
+    animation: none;
+    opacity: 0.65;
+  }
+}
+
+/* Compact widths: a narrower gutter, and bubbles may use more of the line. */
+@media (max-width: 639px) {
+  .reply {
+    --phil-reply-gutter: 30px;
+  }
+
+  .avatar,
+  .row .avatar [data-orb] {
+    width: 22px;
+    height: 22px;
+    flex-basis: 22px;
+  }
+
+  .bubble {
+    max-width: 88%;
+  }
+}

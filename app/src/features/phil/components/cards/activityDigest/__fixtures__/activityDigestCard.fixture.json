@@ -1,0 +1,113 @@
+{
+  "id": "digest-week-1",
+  "kind": "activity_digest",
+  "title": "What changed",
+  "data": {
+    "period": "this_week",
+    "asOf": "2026-12-09T16:31:00.000Z",
+    "periods": {
+      "today": {
+        "label": "Today",
+        "since": "2026-12-09T08:00:00.000Z",
+        "rows": [
+          {
+            "workspace": "grants",
+            "headline": "Hartwell application is almost done",
+            "detail": "Budget needs your sign-off. Due **Fri, Dec 11**.",
+            "by": "Maria Chen, this morning",
+            "badge": { "label": "Needs you", "tone": "needs_you" }
+          }
+        ],
+        "quiet": ["donors", "financials", "programs", "events"]
+      },
+      "this_week": {
+        "label": "Since Monday",
+        "since": "2026-12-07T08:00:00.000Z",
+        "rows": [
+          {
+            "workspace": "grants",
+            "headline": "Hartwell application is almost done",
+            "detail": "Sections 1 to 4 finished. Budget needs your sign-off. Due **Fri, Dec 11**.",
+            "by": "Maria Chen, this morning",
+            "badge": { "label": "Needs you", "tone": "needs_you" },
+            "open": {
+              "taskActionVersion": 1,
+              "stepIndex": 0,
+              "intent": "Open the Hartwell application",
+              "actionKind": "navigate",
+              "target": "grants:3f2b8c1e-9a4d-4e6f-8b7a-1c2d3e4f5a6b",
+              "args": { "label": "Open the Hartwell application" },
+              "risk": "read_only"
+            }
+          },
+          {
+            "workspace": "donors",
+            "headline": "3 new gifts, $2,150",
+            "detail": "Largest is **$1,000** from the Okafor Family Fund. 1 monthly gift lapsed when a card expired.",
+            "by": "Stripe, and Phil sent 3 thank-you notes you approved",
+            "badge": { "label": "1 lapsed", "tone": "needs_you" },
+            "open": {
+              "taskActionVersion": 1,
+              "stepIndex": 1,
+              "intent": "Open donor activity",
+              "actionKind": "navigate",
+              "target": "donors:activity",
+              "args": { "label": "Open donor activity" },
+              "risk": "read_only"
+            }
+          },
+          {
+            "workspace": "financials",
+            "headline": "14 transactions sorted",
+            "detail": "Phil sorted 12. Dev checked the 2 Phil was unsure about.",
+            "by": "Dev Patel, Tuesday",
+            "badge": { "label": "14", "tone": "info" },
+            "open": {
+              "taskActionVersion": 1,
+              "stepIndex": 2,
+              "intent": "Open the spending inbox",
+              "actionKind": "navigate",
+              "target": "financials:spending:inbox",
+              "args": { "label": "Open the spending inbox" },
+              "risk": "read_only"
+            }
+          },
+          {
+            "workspace": "programs",
+            "headline": "42 tutoring sessions logged",
+            "detail": "8 more than last week. Attendance 91%.",
+            "by": "Site leads",
+            "badge": { "label": "42", "tone": "info" }
+          },
+          {
+            "workspace": "events",
+            "headline": "Fall Gala closed out",
+            "detail": "Final net **$18,420**, 6% over goal. 61 of 74 thank-you notes sent.",
+            "by": null,
+            "badge": { "label": "Done", "tone": "done" }
+          }
+        ],
+        "quiet": ["team", "discovery-map"]
+      },
+      "this_month": {
+        "label": "Since Dec 1",
+        "since": "2026-12-01T08:00:00.000Z",
+        "rows": [
+          {
+            "workspace": "donors",
+            "headline": "11 new gifts, $9,480",
+            "detail": "2 monthly gifts lapsed when cards expired.",
+            "by": "Stripe",
+            "badge": { "label": "2 lapsed", "tone": "needs_you" }
+          },
+          {
+            "workspace": "events",
+            "headline": "Fall Gala closed out",
+            "detail": "Final net **$18,420**, 6% over goal.",
+            "badge": { "label": "Done", "tone": "done" }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,65 @@
+-- 20260903011410_donations_connector_arbiter_total_index.sql
+--
+-- Allocated by: npm run migrations:new -- donations_connector_arbiter_total_index
+--
+-- Give the connector donation upsert an arbiter it can actually infer.
+--
+-- Every CRM adapter writes gifts with
+--   .from('donations').upsert(rows, { onConflict: 'nonprofit_id, connector_id, external_id' })
+-- and the only index on those columns is PARTIAL:
+--
+--   idx_donations_connector_external_unique
+--     on donations (nonprofit_id, connector_id, external_id)
+--     where connector_id is not null and external_id is not null
+--
+-- Postgres will use a partial unique index as an ON CONFLICT arbiter only when
+-- the statement carries a WHERE clause implying the predicate, and PostgREST's
+-- on_conflict= parameter names columns only. So the inference finds no
+-- candidate and the whole statement is rejected. Not a partial write, not a
+-- silent duplicate: a hard 400 that drops the entire batch.
+--
+-- Reproduced 2026-09-02 against PostgreSQL 17.6 (prod's version) behind
+-- PostgREST v14.1, driving the real giftRow projection through supabase-js
+-- 2.39.3 over a donations table carrying both live partial indexes verbatim:
+--
+--   {"code":"42P10","message":"there is no unique or exclusion constraint
+--    matching the ON CONFLICT specification"}
+--
+-- Same defect, same fix, same reasoning as 20260802200000_grade_index_not_partial.
+--
+-- Why a plain index is the right shape, and what happens to NULL rows.
+-- A unique index treats NULLs as DISTINCT, so a row with a null connector_id or
+-- a null external_id collides with nothing, which is exactly the permissiveness
+-- the predicate `connector_id is not null and external_id is not null` was
+-- written to get. The new index therefore enforces precisely what the partial
+-- one enforces, by NULL distinctness rather than by a predicate, and unlike a
+-- predicate that mechanism is one ON CONFLICT can infer. Emphatically NOT
+-- `nulls not distinct`, which would collapse every manual donation for an org
+-- onto a single row.
+--
+-- Additive and non-destructive. Verified against prod 2026-09-02 before
+-- writing: 211 donation rows, 0 with a connector_id, 4 with an external_id, and
+-- 0 groups of rows sharing a non-null (nonprofit_id, connector_id, external_id),
+-- so the index builds without touching or rejecting any existing row.
+--
+-- The partial index is deliberately LEFT IN PLACE. It is now redundant, since
+-- the two enforce the same thing, but dropping an index on a live financial
+-- table is the destructive class that waits for a person, and nothing breaks
+-- while both exist: ON CONFLICT simply infers the one it can. Retiring
+-- idx_donations_connector_external_unique is a separate, human-gated cleanup.
+--
+-- NOT fixed here, and escalated instead: the connector-LESS half of the same
+-- key space. finance-orchestrator's donationConflictTarget() routes a CSV or
+-- manual import at 'nonprofit_id,integration_source,external_id', whose only
+-- backing index (idx_donations_source_external_unique) is also partial and
+-- reproduces the same 42P10. That one cannot be fixed the same way, because its
+-- predicate `connector_id is null` references a column outside the index, so a
+-- total index on those three columns is NOT equivalent: it would newly collapse
+-- a connector-synced gift and a CSV row that share an external id. That is a
+-- decision about how donation records dedupe, so it goes to a person.
+
+create unique index if not exists donations_connector_external_arbiter_key
+  on public.donations (nonprofit_id, connector_id, external_id);
+
+comment on index public.donations_connector_external_arbiter_key is
+  'Conflict arbiter for the connector gift upsert. NOT partial: PostgREST sends a bare column list, so ON CONFLICT can never infer a predicated index, and the sibling idx_donations_connector_external_unique is partial. Enforces the same rule by NULL distinctness: rows with a null connector_id or external_id collide with nothing, which is what that sibling predicate was for.';

@@ -1,0 +1,177 @@
+/* The hero's two horizontal doors: slim glass tabs pinned to the left and right
+   middle of the hero, plus the gold workspace pill beside the Giving Map pill. */
+
+.edgeTab {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  /* 44px is the touch floor; the glass reads slim because the label runs
+     vertically rather than widening the tab. */
+  min-width: 2.75rem;
+  min-height: 4.5rem;
+  padding: 0.75rem 0.4rem;
+  font-family:
+    'Manrope',
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition:
+    background 160ms ease,
+    padding 160ms ease;
+}
+
+.edgeTab:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.edgeTab:focus-visible {
+  outline: 2px solid #ebc969;
+  outline-offset: 2px;
+}
+
+.edgeTabRight {
+  right: 0;
+  border-right: none;
+  border-radius: 14px 0 0 14px;
+}
+
+.edgeTabRight:hover {
+  padding-right: 0.65rem;
+}
+
+.edgeLabel {
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+}
+
+/* The row that holds the workspace sign-in pill. */
+.doorRow {
+  margin-top: clamp(1.05rem, 2.4vh, 1.6rem);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.workspacePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.72rem 1.3rem;
+  font-family:
+    'Manrope',
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+  font-size: clamp(13.5px, 1.15vw, 15px);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #1a1a1a;
+  text-decoration: none;
+  background: #ebc969;
+  border: 1px solid #ebc969;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 160ms ease;
+}
+
+.workspacePill:hover {
+  background: #f2d888;
+}
+
+.workspacePill:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* Narrow screens keep the tabs as glyph-only handles; the accessible name
+   still comes from aria-label. */
+@media (max-width: 1023px) {
+  .edgeLabel {
+    display: none;
+  }
+}
+
+/* On a phone the Phil card fills the hero's middle, so a tab pinned there
+   covers its text. The two pills in .doorRow open the same two doors, and the
+   swipe still works, so the tabs step aside below 640px. */
+@media (max-width: 639px) {
+  .edgeTab {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edgeTab,
+  .workspacePill {
+    transition: none;
+  }
+
+  .edgeTabRight:hover {
+    padding-right: 0.4rem;
+  }
+}
+
+/* What a swipe reveals behind the hero: the room the door opens onto, in the
+   map's own near-black, so the route change lands on a matching ground. The
+   gesture hook sets data-door and --door-progress (0 to 1). */
+.doorBackdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100svh;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  background: #0f0f0f;
+  pointer-events: none;
+}
+
+.doorRoom {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0 clamp(1.5rem, 6vw, 4rem);
+  color: #ebc969;
+  font-family:
+    'Manrope',
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: var(--door-progress, 0);
+  transform: scale(calc(0.9 + var(--door-progress, 0) * 0.1));
+}
+
+.doorBackdrop[data-door='workspace'] .doorRoomWorkspace {
+  display: flex;
+}
+
+.doorRoomWorkspace {
+  margin-left: auto;
+}

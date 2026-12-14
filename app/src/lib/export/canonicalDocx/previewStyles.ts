@@ -1,0 +1,142 @@
+import type { CSSProperties } from 'react';
+import { DOCUMENT_PAPER } from '@lib/export/reportStandards';
+
+const PAPER_FONT = '"Liberation Sans", Arimo, Arial, Helvetica, sans-serif';
+const SERIF_FONT = 'Georgia, "Times New Roman", Times, serif';
+
+export const PACKET_PREVIEW_STYLES = {
+  toolbar: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    flexWrap: 'wrap',
+    gap: 10,
+  } satisfies CSSProperties,
+  statusLine: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: 8,
+    fontSize: '0.78rem',
+    color: 'var(--ml-color-text-muted)',
+  } satisfies CSSProperties,
+  readinessBanner: {
+    padding: '10px 14px',
+    borderRadius: 8,
+    border: '1px solid var(--ml-color-border-strong)',
+    backgroundColor: 'var(--ml-color-surface-card)',
+    fontSize: '0.78rem',
+    color: 'var(--ml-color-text-primary)',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: 4,
+  } satisfies CSSProperties,
+  metaBar: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    gap: '4px 18px',
+    padding: '10px 0',
+    borderBottom: `1px solid ${DOCUMENT_PAPER.rule}`,
+    fontSize: '0.74rem',
+    color: DOCUMENT_PAPER.caption,
+  } satisfies CSSProperties,
+  gapBox: {
+    marginTop: 12,
+    padding: '8px 12px',
+    border: `1px solid ${DOCUMENT_PAPER.warning}`,
+    borderRadius: 4,
+    fontSize: '0.74rem',
+  } satisfies CSSProperties,
+  footer: {
+    marginTop: 16,
+    paddingTop: 8,
+    borderTop: `1px solid ${DOCUMENT_PAPER.rule}`,
+    display: 'flex',
+    flexDirection: 'column',
+    gap: 3,
+    fontSize: '0.64rem',
+    color: DOCUMENT_PAPER.caption,
+  } satisfies CSSProperties,
+  draftBadge: {
+    fontSize: '0.68rem',
+    fontWeight: 700,
+    letterSpacing: '0.12em',
+    color: DOCUMENT_PAPER.warning,
+    border: `1px solid ${DOCUMENT_PAPER.warning}`,
+    padding: '2px 8px',
+    borderRadius: 3,
+    flex: 'none',
+  } satisfies CSSProperties,
+  signaturesGrid: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))',
+    gap: 16,
+    marginTop: 18,
+  } satisfies CSSProperties,
+  signatureItem: {
+    borderTop: `1px solid ${DOCUMENT_PAPER.ink}`,
+    paddingTop: 4,
+    fontSize: '0.68rem',
+    color: DOCUMENT_PAPER.ink,
+  } satisfies CSSProperties,
+};
+
+export function buildPacketPaperStyles(accentHex: string, isLetter: boolean) {
+  return {
+    paper: {
+      backgroundColor: DOCUMENT_PAPER.ground,
+      color: DOCUMENT_PAPER.ink,
+      border: `1px solid ${DOCUMENT_PAPER.edge}`,
+      borderTop: `6px solid ${accentHex}`,
+      borderRadius: 4,
+      aspectRatio: isLetter ? '8.5 / 11' : '210 / 297',
+      width: '100%',
+      maxWidth: 680,
+      margin: '0 auto',
+      padding: '28px 34px 24px',
+      display: 'flex',
+      flexDirection: 'column',
+      fontFamily: PAPER_FONT,
+      fontSize: '0.78rem',
+      lineHeight: 1.45,
+      boxSizing: 'border-box',
+    } satisfies CSSProperties,
+    monogram: {
+      width: 40,
+      height: 40,
+      borderRadius: 6,
+      backgroundColor: accentHex,
+      color: DOCUMENT_PAPER.ground,
+      display: 'grid',
+      placeItems: 'center',
+      fontWeight: 700,
+      fontSize: '0.95rem',
+      flex: 'none',
+    } satisfies CSSProperties,
+    sectionHeading: {
+      margin: '0 0 6px',
+      paddingBottom: 3,
+      borderBottom: `1px solid ${DOCUMENT_PAPER.rule}`,
+      fontSize: '0.72rem',
+      fontWeight: 700,
+      letterSpacing: '0.08em',
+      textTransform: 'uppercase',
+      color: accentHex,
+    } satisfies CSSProperties,
+    header: {
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'flex-start',
+      gap: 16,
+      paddingBottom: 12,
+      borderBottom: `1px solid ${accentHex}`,
+    } satisfies CSSProperties,
+    title: {
+      margin: '10px 0 2px',
+      fontFamily: SERIF_FONT,
+      fontSize: '1.35rem',
+      fontWeight: 700,
+      lineHeight: 1.15,
+      color: DOCUMENT_PAPER.ink,
+    } satisfies CSSProperties,
+  };
+}

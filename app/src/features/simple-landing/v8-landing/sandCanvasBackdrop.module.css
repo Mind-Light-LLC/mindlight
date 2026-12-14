@@ -1,0 +1,45 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+  background-color: #f3ebdc;
+  background-image:
+    radial-gradient(ellipse 72% 58% at 18% 14%, rgba(252, 248, 238, 0.86) 0%, transparent 62%),
+    radial-gradient(ellipse 68% 54% at 84% 26%, rgba(224, 198, 152, 0.42) 0%, transparent 64%),
+    radial-gradient(ellipse 76% 62% at 52% 86%, rgba(214, 186, 138, 0.36) 0%, transparent 66%),
+    linear-gradient(168deg, #f6f0e4 0%, #efe5d2 48%, #e8dac2 100%);
+}
+
+.duneWaveA,
+.duneWaveB {
+  position: absolute;
+  inset: 0;
+}
+
+.duneWaveA {
+  background:
+    radial-gradient(ellipse 64% 38% at 32% 34%, rgba(236, 212, 168, 0.42) 0%, transparent 68%),
+    radial-gradient(ellipse 56% 32% at 74% 68%, rgba(255, 251, 242, 0.52) 0%, transparent 64%);
+}
+
+.duneWaveB {
+  background:
+    radial-gradient(ellipse 58% 30% at 70% 24%, rgba(216, 186, 132, 0.3) 0%, transparent 66%),
+    radial-gradient(ellipse 66% 36% at 26% 78%, rgba(232, 206, 160, 0.34) 0%, transparent 68%);
+}
+
+.grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.16;
+  background-image: repeating-linear-gradient(
+    118deg,
+    rgba(156, 128, 84, 0.045) 0px,
+    rgba(156, 128, 84, 0.045) 1px,
+    transparent 1px,
+    transparent 7px
+  );
+}

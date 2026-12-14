@@ -1,0 +1,106 @@
+/* Finance Overview: the money flow figure and the Needs you doors.
+
+   The composition is the homepage demo's OverviewPanel
+   (src/features/simple-landing/sections/homepage-finance-demo), which mirrors
+   the real chrome and is the shape Dishant approved for this tab on
+   2026-09-14. The card shell, the page stack and the two-column row live in
+   financeCard.module.css since Spending adopted them (T375). This file carries
+   only what inline styles cannot: hover, focus, reduced motion. Every colour is
+   a contract token, so the parts follow the scene. */
+
+/* ── Money flow figure ──────────────────────────────────────────────────── */
+
+.figure {
+  display: block;
+  width: 100%;
+}
+
+.band {
+  cursor: pointer;
+  outline: none;
+}
+.band rect {
+  transition: filter 0.18s ease;
+}
+.band:hover rect,
+.band:focus-visible rect {
+  filter: saturate(1.15) brightness(0.94);
+}
+.band:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--ml-workspace-accent) 45%, transparent);
+  outline-offset: 2px;
+}
+
+.summary {
+  margin: 0.55rem 0 0;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  color: var(--ml-color-text-muted);
+}
+
+/* ── Needs you ──────────────────────────────────────────────────────────── */
+
+.needsList {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.needsBtn {
+  display: flex;
+  width: 100%;
+  min-height: 54px;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--ml-color-border-subtle);
+  border-radius: 11px;
+  color: var(--ml-color-text-primary);
+  background: var(--ml-color-surface-muted);
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease;
+}
+.needsBtn:hover {
+  border-color: color-mix(in srgb, var(--ml-workspace-accent) 40%, transparent);
+  background: color-mix(in srgb, var(--ml-workspace-accent) 8%, transparent);
+}
+.needsBtn:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--ml-workspace-accent) 45%, transparent);
+  outline-offset: 2px;
+}
+
+.needsIcon {
+  flex: none;
+  color: var(--ml-finance-series-2);
+}
+
+.needsText {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+.needsText strong {
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.needsText small {
+  font-size: 0.7rem;
+  color: var(--ml-color-text-muted);
+}
+
+.needsGo {
+  flex: none;
+  margin-left: auto;
+  color: var(--ml-color-text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .band rect,
+  .needsBtn {
+    transition-duration: 0.01ms;
+  }
+}

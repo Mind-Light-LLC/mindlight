@@ -1,0 +1,202 @@
+.body,
+.requestForm,
+.destination,
+.reviewFields {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  min-width: 0;
+  font-family: 'Manrope', sans-serif;
+  color: var(--ml-color-text-primary);
+}
+
+.requestForm {
+  gap: 1rem;
+}
+
+.reviewIntro {
+  padding: 0.2rem 0 1rem;
+  border-bottom: 1px solid var(--ml-color-border-subtle);
+}
+
+.eyebrow,
+.reviewLegend {
+  margin: 0;
+  color: var(--ml-color-text-muted);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.proposalTitle {
+  margin: 0.45rem 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(1.25rem, 3vw, 1.65rem);
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.copy,
+.helper,
+.provenance {
+  margin: 0;
+  color: var(--ml-color-text-muted);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.helper {
+  font-size: 0.76rem;
+}
+
+.provenance {
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--ml-color-border-subtle);
+}
+
+.fieldLabel {
+  display: block;
+  margin: 0;
+  color: var(--ml-color-text-primary);
+  font-size: 0.78rem;
+  font-weight: 750;
+}
+
+.input,
+.textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--ml-color-border-strong);
+  border-radius: 10px;
+  background: var(--ml-color-bg-elevated, #fff);
+  color: var(--ml-color-text-primary);
+  font: inherit;
+  font-size: 0.85rem;
+}
+
+.textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.kindRow,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.actions {
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.kindButton,
+.kindSelected,
+.primaryButton,
+.secondaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--ml-color-border-strong);
+  border-radius: 10px;
+  background: var(--ml-color-bg-elevated, #fff);
+  color: var(--ml-color-text-primary);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.kindSelected {
+  border-color: var(--ml-color-text-primary);
+  background: var(--ml-color-text-primary);
+  color: var(--ml-color-bg-app, #fff);
+}
+
+.primaryButton {
+  align-self: flex-start;
+  border-color: var(--ml-color-text-primary);
+  background: var(--ml-color-text-primary);
+  color: var(--ml-color-bg-app, #fff);
+}
+
+.reviewFields,
+.choiceGroup {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.reviewFields {
+  gap: 0.7rem;
+}
+
+.reviewLegend {
+  padding: 0 0 0.7rem;
+}
+
+.choiceGroup {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--ml-color-border-subtle);
+}
+
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.choice input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  flex: 0 0 auto;
+}
+
+.destination {
+  padding-top: 1rem;
+  border-top: 1px solid var(--ml-color-border-subtle);
+}
+
+.error {
+  margin: 0;
+  color: var(--ml-color-danger);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.input:focus-visible,
+.textarea:focus-visible,
+.choice input:focus-visible,
+.kindButton:focus-visible,
+.kindSelected:focus-visible,
+.primaryButton:focus-visible,
+.secondaryButton:focus-visible {
+  outline: 3px solid var(--ml-color-accent-gold);
+  outline-offset: 2px;
+}
+
+.kindButton:disabled,
+.kindSelected:disabled,
+.primaryButton:disabled,
+.secondaryButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+@media (max-width: 639px) {
+  .actions > button {
+    flex: 1 1 100%;
+  }
+}

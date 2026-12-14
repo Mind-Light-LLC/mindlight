@@ -1,0 +1,17 @@
+/*
+ * The cover-art and icon rails scroll horizontally. `scrollbar-width: none`
+ * covers Firefox; WebKit needs the pseudo-element, which an inline style cannot
+ * reach, which is why this file exists for two rules.
+ *
+ * Without it a Mac set to always-show scrollbars drew a track straight across
+ * the composer, immediately above the real progress rail, and read as a second
+ * progress bar.
+ */
+.rail {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.rail::-webkit-scrollbar {
+  display: none;
+}

@@ -1,0 +1,307 @@
+/**
+ * Citation-grounded sample card projections for all Foundation workspace tabs
+ * (`Home`, `Open calls`, `Grantee rooms`, `Drawdowns`, `Compliance`, `Site Visits`,
+ * `Citation Trail`, `Reports`) on the Mind Light Test Nonprofit (`D-2026-10-06a`).
+ * Zero `any`, zero em dashes.
+ */
+import type { StakeholderCardResolvedData } from './stakeholderCardProjections';
+import { buildSampleMetric } from './testOrgSampleMetricsGovernance';
+
+const f = (label: string, value: string) => ({ label, value });
+const al = (label: string, current: number, max: number, formatted: string) => ({
+  label,
+  current,
+  max,
+  formatted,
+});
+const sl = (label: string, value: number, displayValue: string) => ({ label, value, displayValue });
+const gr = (label: string, primary: number, secondary: number) => ({ label, primary, secondary });
+
+export const FOUNDATION_SAMPLE_METRICS: Readonly<Record<string, StakeholderCardResolvedData>> = {
+  'portfolio-overview': buildSampleMetric({
+    headlineValue: '$1.45M',
+    headlineUnit: '6 grantees',
+    subline: '92% Q4 milestone completion; 6 of 6 grantees in CA AB 488 good standing',
+    provenanceBadge: 'Partner stream',
+    chart: {
+      kind: 'bars',
+      ariaLabel: 'Portfolio milestone completion by grantee (%)',
+      groups: [
+        gr('MindLt', 96, 100),
+        gr('Narika', 94, 100),
+        gr('OakFd', 91, 100),
+        gr('BayYth', 88, 100),
+      ],
+    },
+    citationToken: 'fnd_portfolio:pac-horizon-2026',
+    tableName: 'bilateral_workspace_grants',
+    fields: [f('Active grantees', '6 California 501(c)(3) organizations')],
+  }),
+  'fnd-payout-pace': buildSampleMetric({
+    headlineValue: '5.4%',
+    headlineUnit: '$1.45M / $1.35M',
+    subline: 'Exceeds IRS 5.0% minimum qualifying distribution target ahead of Q4 close',
+    provenanceBadge: 'Verified ledger',
+    chart: {
+      kind: 'donut',
+      ariaLabel: 'Qualifying payout pace',
+      slices: [sl('Disbursed YTD', 1120000, '$1.12M'), sl('Q4 Scheduled', 330000, '$330K')],
+    },
+    citationToken: 'fnd_payout:irs-5pct-fy26',
+    tableName: 'foundation_grant_rfps',
+    fields: [f('IRS 5% floor', '$1.35M (107% covered)')],
+  }),
+  'fnd-applicant-fit-queue': buildSampleMetric({
+    headlineValue: '11 LOIs',
+    headlineUnit: '100% AB 488',
+    subline: '8 high-fit California food & literacy applicants cleared automated Pub 78 screen',
+    provenanceBadge: 'Partner stream',
+    chart: {
+      kind: 'bars',
+      ariaLabel: 'LOI fit tiers',
+      groups: [gr('90%+ Fit', 8, 8), gr('75-89%', 3, 3)],
+    },
+    citationToken: 'fnd_loi_queue:2027-cycle',
+    tableName: 'foundation_grant_rfps',
+    fields: [f('Top applicant', 'Mind Light Test Nonprofit (96% fit)')],
+  }),
+  'fnd-award-pool-allocation': buildSampleMetric({
+    headlineValue: '$520K',
+    headlineUnit: 'unallocated',
+    subline: 'Remaining across Food & Youth ($310K) and Family Stability ($210K) dockets',
+    provenanceBadge: 'Verified ledger',
+    chart: {
+      kind: 'allocation',
+      items: [
+        al('Food & Youth ($750K)', 440, 750, '$310K open'),
+        al('Stability ($500K)', 290, 500, '$210K open'),
+      ],
+    },
+    citationToken: 'fnd_docket_pool:fy2027',
+    tableName: 'foundation_grant_rfps',
+    fields: [f('Docket decision date', 'Feb 18, 2027')],
+  }),
+  'fnd-milestone-heatmap': buildSampleMetric({
+    headlineValue: '22 / 24',
+    headlineUnit: 'on-track',
+    subline: '92% deliverables verified via shared rooms; 2 Q1 timeline extensions reviewed',
+    provenanceBadge: 'Partner stream',
+    chart: {
+      kind: 'sparkline',
+      ariaLabel: 'Portfolio milestone completion (%)',
+      points: [86, 89, 90, 92],
+    },
+    citationToken: 'fnd_milestones:q4-heatmap',
+    tableName: 'org_assertions',
+    fields: [f('Overdue reports', '0 across 6 grantees')],
+  }),
+  'verify-drawdowns': buildSampleMetric({
+    headlineValue: '$64,200',
+    headlineUnit: '100% tied',
+    subline: 'Mind Light Test Nonprofit Q4 drawdowns reconciled to Clause 3.1 & 3.4',
+    provenanceBadge: 'Verified ledger',
+    chart: {
+      kind: 'donut',
+      ariaLabel: 'Grant drawdown utilization',
+      slices: [sl('Verified Drawdown', 64200, '$64,200'), sl('Remaining Award', 60800, '$60,800')],
+    },
+    citationToken: 'drawdown_audit:mlf-014-q4',
+    tableName: 'bilateral_workspace_grants',
+    fields: [f('Disallowed line items', '0 (verified against agreement)')],
+  }),
+  'approve-tranche': buildSampleMetric({
+    headlineValue: '$31,250',
+    headlineUnit: 'Tranche 3',
+    subline: 'Q1 2027 disbursement unlocked: Q4 pantry & literacy milestones verified',
+    provenanceBadge: 'Coordinator signed',
+    chart: {
+      kind: 'allocation',
+      items: [
+        al('Milestone threshold (90%)', 96, 100, '96% achieved'),
+        al('AB 488 + 990 gate', 1, 1, 'Verified active'),
+      ],
+    },
+    citationToken: 'tranche_gate:pac-horizon-t3',
+    tableName: 'governed_actions',
+    fields: [f('Authority gate', 'Human-Only Program Officer sign-off')],
+  }),
+  'fnd-clause-variance-guard': buildSampleMetric({
+    headlineValue: '3.2% max',
+    headlineUnit: '< 10% limit',
+    subline: 'All grantee line-item shifts within 10% tolerance; 0 amendments needed',
+    provenanceBadge: 'Verified ledger',
+    chart: {
+      kind: 'bars',
+      ariaLabel: 'Line variance vs 10% cap',
+      groups: [gr('Pantry', 3, 10), gr('Staff', 2, 10), gr('Supply', 3, 10)],
+    },
+    citationToken: 'fnd_variance:clause-3-4',
+    tableName: 'org_assertions',
+    fields: [f('Amendment threshold', '10.0% per budget category')],
+  }),
+  'fnd-wire-disbursement-log': buildSampleMetric({
+    headlineValue: '$330K',
+    headlineUnit: '4 Q4 wires',
+    subline: '3 wires settled; 1 tranche ($31,250) staged for Program Officer release',
+    provenanceBadge: 'Verified ledger',
+    chart: {
+      kind: 'sparkline',
+      ariaLabel: 'Quarterly wire disbursements ($K)',
+      points: [260, 290, 240, 330],
+    },
+    citationToken: 'fnd_wires:q4-schedule',
+    tableName: 'governed_actions',
+    fields: [f('Wire release authority', 'Human-Only officer + controller')],
+  }),
+  'grantee-standing': buildSampleMetric({
+    headlineValue: '6 / 6',
+    headlineUnit: 'good standing',
+    subline: 'Automated IRS Pub 78, Form 990, and CA AG Registry AB 488 sweep passed',
+    provenanceBadge: 'Verified ledger',
+    chart: {
+      kind: 'allocation',
+      items: [
+        al('IRS Pub 78 501(c)(3)', 6, 6, '6/6 active'),
+        al('CA AB 488 Registry', 6, 6, '6/6 current'),
+      ],
+    },
+    citationToken: 'ab488_sweep:portfolio-2026-12',
+    tableName: 'org_assertions',
+    fields: [f('Last registry check', 'Dec 6, 2026 (automated)')],
+  }),
+  'fnd-990-currency-check': buildSampleMetric({
+    headlineValue: '100%',
+    headlineUnit: 'FY24-25 filed',
+    subline: 'All 6 grantees have current Form 990s and board-accepted financial statements',
+    provenanceBadge: 'Verified ledger',
+    chart: {
+      kind: 'allocation',
+      items: [al('Form 990 e-File Currency', 6, 6, '6/6 current')],
+    },
+    citationToken: 'fnd_990_check:portfolio',
+    tableName: 'org_assertions',
+    fields: [f('Delinquent returns', '0')],
+  }),
+  'fnd-expenditure-responsibility': buildSampleMetric({
+    headlineValue: '24 certs',
+    headlineUnit: 'Pub 78 sealed',
+    subline: 'Time-stamped pre-disbursement IRS Pub 78 & BMF verification certificates',
+    provenanceBadge: 'Verified ledger',
+    chart: {
+      kind: 'bars',
+      ariaLabel: 'Sealed pre-grant certificates by quarter',
+      groups: [gr('Q1', 6, 6), gr('Q2', 6, 6), gr('Q3', 6, 6), gr('Q4', 6, 6)],
+    },
+    citationToken: 'fnd_pub78_certs:fy2026',
+    tableName: 'phil_governance_events',
+    fields: [f('Audit retention', '7-year immutable archive')],
+  }),
+  'site-visit-notes': buildSampleMetric({
+    headlineValue: '2 visits',
+    headlineUnit: '0 open flags',
+    subline: 'Oakland pantry cold-chain walkthrough & Youth Reading Lab observation logged',
+    provenanceBadge: 'Partner stream',
+    chart: {
+      kind: 'allocation',
+      items: [al('Nov 18 Oakland Visit', 3, 3, '3/3 items closed')],
+    },
+    citationToken: 'site_visit:oakland-nov18',
+    tableName: 'bilateral_workspace_grants',
+    fields: [f('Shared room status', 'Synchronized with grantee ED')],
+  }),
+  'fnd-upcoming-visit-docket': buildSampleMetric({
+    headlineValue: 'Jan 14',
+    headlineUnit: 'Pre-brief ready',
+    subline: 'Harbor Civic Arts Q1 site walkthrough · Phil 1-page cited pre-brief attached',
+    provenanceBadge: 'Workspace record',
+    chart: {
+      kind: 'allocation',
+      items: [al('Cited Pre-Brief Packet', 1, 1, 'Ready for mobile')],
+    },
+    citationToken: 'fnd_visit_docket:jan14',
+    tableName: 'bilateral_workspace_grants',
+    fields: [f('Mobile sync', 'Available via iMessage with Phil')],
+  }),
+  'fnd-grantee-clarifications': buildSampleMetric({
+    headlineValue: '4 / 4',
+    headlineUnit: 'resolved',
+    subline: 'Two-way Q&A threads answered with direct ledger citations (zero email chains)',
+    provenanceBadge: 'Partner stream',
+    chart: {
+      kind: 'sparkline',
+      ariaLabel: 'Median grantee turnaround hours',
+      points: [18, 14, 11, 8],
+    },
+    citationToken: 'fnd_qa_threads:q4',
+    tableName: 'bilateral_workspace_grants',
+    fields: [f('Median response time', '8.2 hours')],
+  }),
+  'inspect-citations': buildSampleMetric({
+    headlineValue: '19 links',
+    headlineUnit: 'zero-PII',
+    subline: 'Every headline metric traces to redacted bank vouchers and QR intake counts',
+    provenanceBadge: 'Verified ledger',
+    chart: {
+      kind: 'sparkline',
+      ariaLabel: 'Verified citation coverage (%)',
+      points: [100, 100, 100, 100],
+    },
+    citationToken: 'citation_chain:mlf-q4-lineage',
+    tableName: 'org_assertions',
+    fields: [f('PII redaction', 'Enforced (household IDs hashed)')],
+  }),
+  'fnd-zero-pii-attestation': buildSampleMetric({
+    headlineValue: '0 PII',
+    headlineUnit: 'RLS enforced',
+    subline: 'Cryptographic proof that survivor & household identities never enter funder views',
+    provenanceBadge: 'Verified ledger',
+    chart: {
+      kind: 'allocation',
+      items: [al('Household RLS Isolation', 6, 6, '6/6 rooms clean')],
+    },
+    citationToken: 'fnd_zero_pii:rls-proof',
+    tableName: 'org_assertions',
+    fields: [f('Confidentiality tier', 'Aggregate receipts only')],
+  }),
+  'fnd-outcome-cost-efficiency': buildSampleMetric({
+    headlineValue: '$45.21',
+    headlineUnit: '/ household',
+    subline: 'Reconciled Q4 pantry & reading delivery cost across $64,200 verified spend',
+    provenanceBadge: 'Verified ledger',
+    chart: {
+      kind: 'bars',
+      ariaLabel: 'Cost per household served ($)',
+      groups: [gr('Q2', 49, 52), gr('Q3', 47, 52), gr('Q4', 45, 52)],
+    },
+    citationToken: 'fnd_unit_cost:mlf-q4',
+    tableName: 'org_assertions',
+    fields: [f('Efficiency trend', '-7.8% unit cost vs Q2')],
+  }),
+  'fnd-board-docket-pack': buildSampleMetric({
+    headlineValue: 'Q1 Docket',
+    headlineUnit: '3 renewals',
+    subline: 'Trustee recommendation packet with verified milestone & AB 488 appendices',
+    provenanceBadge: 'Workspace record',
+    chart: {
+      kind: 'allocation',
+      items: [al('Cited Renewal Briefs', 3, 3, '3/3 staged')],
+    },
+    citationToken: 'fnd_trustee_docket:2027q1',
+    tableName: 'org_assertions',
+    fields: [f('Total recommended awards', '$275,000')],
+  }),
+  'fnd-990pf-payout-schedule': buildSampleMetric({
+    headlineValue: 'Part XIV',
+    headlineUnit: '18 grants',
+    subline: 'Recipient legal names, EINs, foundation status, and purpose codes reconciled',
+    provenanceBadge: 'Verified ledger',
+    chart: {
+      kind: 'donut',
+      ariaLabel: '990-PF public charity vs ER split',
+      slices: [sl('PC 509(a)(1)/(2)', 18, '18 public charities')],
+    },
+    citationToken: 'fnd_990pf:part14-fy26',
+    tableName: 'phil_governance_events',
+    fields: [f('Tax export status', 'Human-Only CPA sign-off gate')],
+  }),
+};

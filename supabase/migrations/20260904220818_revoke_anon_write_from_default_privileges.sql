@@ -1,0 +1,77 @@
+-- Stop new public tables being BORN writable by anon.
+--
+-- WHAT IS TRUE TODAY, measured on prod 2026-09-04:
+--
+--   select defaclrole::regrole, defaclnamespace::regnamespace, defaclobjtype, defaclacl
+--   from pg_default_acl;
+--
+--   postgres | public | r | {postgres=arwdDxtm/postgres,
+--                            anon=arwdDxtm/postgres,          <- this line
+--                            authenticated=arwdDxtm/postgres,
+--                            service_role=arwdDxtm/postgres,
+--                            ci_gate=r/postgres}
+--
+-- `arwdDxtm` is INSERT, SELECT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER,
+-- MAINTAIN. Every table `postgres` creates in `public` is born handing all eight
+-- to `anon` and to `authenticated`, before a single policy is written. A
+-- migration that carefully grants SELECT to one role is decorating a table that
+-- already gave the browser roles everything.
+--
+-- The result, also measured: **229 public tables grant `anon` at least one of
+-- INSERT, UPDATE, DELETE or TRUNCATE** (255 for `authenticated`). None of them
+-- is an open door today, because all 229 have RLS enabled and no permissive
+-- write policy admits `anon`. That was checked directly, and it came back zero
+-- rows:
+--
+--   anon holds a write verb AND relrowsecurity = false  ->  0 tables
+--
+-- So this is not an incident. It is a defense-in-depth problem: on 229 tables
+-- RLS is the ONLY thing standing between anonymous callers and a write verb they
+-- already hold. The day someone ships a table and forgets `enable row level
+-- security`, or writes one permissive policy a little too wide, the grant is
+-- already sitting there waiting. The default ACL guarantees the next table
+-- starts in that state too.
+--
+-- WHAT THIS MIGRATION DOES, AND DELIBERATELY DOES NOT DO.
+--
+-- Does: removes INSERT, UPDATE, DELETE and TRUNCATE from what `anon` receives
+-- on FUTURE tables and sequences in `public`.
+--
+-- Does NOT: touch a single existing table. `ALTER DEFAULT PRIVILEGES` applies
+-- only to objects created after it runs, so nothing that works today stops
+-- working. Revoking the grant on the existing 229 is a separate, per-table,
+-- human-reviewed job, because some of them are anon-writable on purpose (guest
+-- RSVP, contact capture) and a blanket revoke would break those silently.
+--
+-- Does NOT touch `authenticated`. That role holds write verbs on 255 tables and
+-- the whole signed-in product rides on them. Narrowing it is a bigger change
+-- with a much larger blast radius and it wants its own cell and its own
+-- measurement. `anon` is the slice where the answer is unambiguous: an
+-- anonymous caller should essentially never hold a write verb by default, and
+-- the handful of tables that genuinely want one can say so out loud.
+--
+-- Does NOT touch SELECT. Public reads (the map, BMF search, published profiles)
+-- depend on anon SELECT, and RLS still filters the rows. Removing read here
+-- would break live surfaces to buy nothing this migration is about.
+--
+-- THE COST, STATED PLAINLY. After this, a new table that genuinely needs anon to
+-- write must grant it explicitly:
+--
+--   grant insert on public.guest_rsvps to anon;
+--
+-- That is the point. An explicit grant is reviewable in a diff; an implicit one
+-- is invisible by construction. If a future feature breaks with "permission
+-- denied for table X" as anon, the fix is that one line, not reverting this.
+--
+-- Reversible. To undo:
+--   alter default privileges in schema public
+--     grant insert, update, delete, truncate on tables to anon;
+
+alter default privileges in schema public
+  revoke insert, update, delete, truncate on tables from anon;
+
+-- Sequences: `anon` keeps USAGE and SELECT (needed to read a currval where a
+-- policy already permits the row) but loses UPDATE, which is what advances a
+-- sequence. A role that cannot insert has no business advancing one.
+alter default privileges in schema public
+  revoke update on sequences from anon;

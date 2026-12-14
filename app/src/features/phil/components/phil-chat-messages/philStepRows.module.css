@@ -1,0 +1,248 @@
+/* Phil 3.5 step rows: what Phil is doing, shown as one inset group of rows.
+ *
+ * Source: frames F2 (steps), F3 (progress note), F6 (answer streaming), F7a
+ * (folded) and F7b (What Phil did) on the Phil 3.5 design canvas, under its
+ * Refine rules: group, don't frame (one inset group with hairline separators,
+ * not a stack of bordered pills); hierarchy by size and opacity; one gold moment
+ * per screen (checks, chips and captions stay neutral, the spinner is the only
+ * gold); under reduced motion everything fades instead of moving.
+ *
+ * Every colour is a theme token, so the morning and evening scenes each get
+ * their own ink, plate and tint from the scene layer. Secondary text reads from
+ * --ml-color-text-muted rather than an alpha of the primary ink, because the
+ * token is the one the contrast matrix measures (DR-001).
+ */
+
+.caption {
+  margin: 0.15rem 0 0.35rem;
+  padding: 0 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ml-color-text-muted);
+}
+
+.group {
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--ml-color-accent-gold) 8%, transparent);
+  overflow: hidden;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.item {
+  animation: phil-step-in 0.24s ease-out both;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.35rem 14px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  color: var(--ml-color-text-primary);
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.row:focus-visible {
+  outline: 2px solid var(--ml-color-accent-gold);
+  outline-offset: -2px;
+  border-radius: 12px;
+}
+
+.plate {
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: var(--ml-elev-3, var(--ml-color-surface-card));
+  box-shadow: 0 0.5px 1.5px color-mix(in srgb, var(--ml-color-text-primary) 16%, transparent);
+  color: color-mix(in srgb, var(--ml-color-accent-gold) 72%, var(--ml-color-text-primary));
+}
+
+.label {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.006em;
+  overflow-wrap: anywhere;
+}
+
+.detail {
+  flex-shrink: 0;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ml-color-text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.status {
+  flex: 0 0 16px;
+  display: grid;
+  place-items: center;
+}
+
+.check {
+  color: var(--ml-color-text-muted);
+}
+
+.failed {
+  color: var(--ml-color-danger);
+}
+
+/* The one gold moment while Phil works. A CSS ring, so the chat carries no
+ * ad-hoc Loader2 spinner (design gate, ad-hoc-loading). */
+.spinner {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--ml-color-accent-gold) 22%, transparent);
+  border-top-color: var(--ml-color-accent-gold);
+  box-sizing: border-box;
+  animation: phil-step-spin 0.9s linear infinite;
+}
+
+.separator {
+  height: 0.5px;
+  margin-left: 52px;
+  background: var(--ml-color-border-subtle);
+}
+
+.note {
+  margin: -0.35rem 0 0;
+  padding: 0 14px 0.7rem 52px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--ml-color-text-muted);
+}
+
+.detailPanel {
+  padding: 0 14px 0.7rem 52px;
+}
+
+/* The folded turn: "Phil worked through 4 steps · 5.3s". A true capsule. */
+.fold {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ml-color-accent-gold) 10%, transparent);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ml-color-text-primary);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.fold[aria-expanded='true'] {
+  background: color-mix(in srgb, var(--ml-color-accent-gold) 15%, transparent);
+}
+
+.fold:focus-visible {
+  outline: 2px solid var(--ml-color-accent-gold);
+  outline-offset: 2px;
+}
+
+.foldChevron {
+  color: var(--ml-color-text-muted);
+  transition: transform 0.2s ease;
+}
+
+.fold[aria-expanded='true'] .foldChevron {
+  transform: rotate(90deg);
+}
+
+.footer {
+  margin: 0.4rem 0 0;
+  padding: 0 0.25rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ml-color-text-muted);
+}
+
+/* The live phase line above the rows: a quiet line, not a pill. */
+.phase {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  min-width: 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ml-color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.phaseIcon {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+  color: var(--ml-color-text-muted);
+}
+
+.phaseWarning {
+  color: var(--ml-color-danger);
+}
+
+@keyframes phil-step-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes phil-step-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes phil-step-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes phil-step-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item {
+    animation-name: phil-step-fade;
+  }
+
+  .spinner {
+    animation: phil-step-pulse 1.6s ease-in-out infinite;
+  }
+
+  .foldChevron {
+    transition: none;
+  }
+}

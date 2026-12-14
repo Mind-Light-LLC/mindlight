@@ -1,0 +1,274 @@
+.page {
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  width: 100%;
+  background: #fcfbf8;
+  color: #1c1915;
+  display: grid;
+  grid-template-columns: minmax(410px, 0.82fr) 1.18fr;
+  font-family:
+    'Manrope',
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+}
+
+.authColumn {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2rem clamp(1.75rem, 4vw, 3.5rem) 1.75rem;
+  min-width: 0;
+  background: #fcfbf8;
+}
+
+.brandHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brandLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  text-decoration: none;
+  color: #171512;
+}
+
+.brandLink:focus-visible {
+  outline: 2px solid rgba(180, 140, 20, 0.65);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+.brandLighthouse {
+  height: 58px;
+  width: 58px;
+  object-fit: contain;
+  display: block;
+  margin-left: -12px;
+  margin-right: -12px;
+}
+
+.brandMark {
+  height: 50px;
+  width: auto;
+  display: block;
+}
+
+.formShell {
+  width: 100%;
+  max-width: 376px;
+  margin: 0 auto;
+  padding: 1.5rem 0;
+}
+
+.headingBlock {
+  margin-bottom: 1.6rem;
+}
+
+.heading {
+  margin: 0 0 0.4rem;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(1.85rem, 2.4vw, 2.15rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: #171512;
+}
+
+.subheading {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #6b645c;
+}
+
+.formBody {
+  width: 100%;
+  position: relative;
+  overflow-wrap: anywhere;
+}
+
+.errorAlert {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 1rem;
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  color: #9f1239;
+  padding: 0.875rem 1rem;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.showcaseColumn {
+  padding: 14px 14px 14px 0;
+  display: flex;
+  min-width: 0;
+}
+
+.showcaseFrame {
+  position: relative;
+  flex: 1;
+  min-height: 100%;
+  border-radius: 22px;
+  overflow: hidden;
+  background-color: #19130c;
+  background-image:
+    radial-gradient(ellipse at 24% 82%, rgba(212, 175, 55, 0.24) 0%, transparent 56%),
+    linear-gradient(135deg, #17120d 0%, #3a2a16 44%, #8e692c 68%, #211910 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 240, 200, 0.14);
+}
+
+.backdropImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 38%;
+  transform: scale(1.08);
+  opacity: 0.98;
+  pointer-events: none;
+  user-select: none;
+}
+
+.backdropScrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 52% 16%, rgba(236, 198, 108, 0.22) 0%, transparent 58%),
+    linear-gradient(180deg, rgba(18, 13, 8, 0.08) 0%, rgba(18, 13, 8, 0.28) 100%);
+  pointer-events: none;
+}
+
+.windowStage {
+  position: absolute;
+  inset: clamp(82px, 13vh, 136px) clamp(26px, 3vw, 48px) 0 clamp(26px, 3vw, 48px);
+  display: flex;
+}
+
+.workspaceWindow {
+  position: relative;
+  flex: 1;
+  border-radius: 18px 18px 0 0;
+  overflow: hidden;
+  background: #faf6ea;
+  box-shadow:
+    0 28px 72px rgba(10, 7, 3, 0.56),
+    0 6px 20px rgba(10, 7, 3, 0.32),
+    0 0 0 1px rgba(255, 248, 232, 0.28);
+}
+
+.workspaceScaledInner {
+  width: 152%;
+  height: 152%;
+  transform: scale(0.658);
+  transform-origin: top left;
+}
+
+.workspaceLoading {
+  width: 100%;
+  height: 100%;
+  background: #faf6ea;
+  display: grid;
+  place-items: center;
+  color: #6b645c;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.phoneStage {
+  position: absolute;
+  inset: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+.phoneRolePills {
+  position: relative;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(18, 14, 9, 0.56);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 248, 232, 0.16);
+}
+
+.phoneRolePill {
+  border: 0;
+  border-radius: 999px;
+  padding: 6px 13px;
+  background: transparent;
+  color: rgba(252, 248, 240, 0.78);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    color 160ms ease;
+}
+
+.phoneRolePill:hover {
+  color: #ffffff;
+}
+
+.phoneRolePillActive {
+  background: #ffffff;
+  color: #161411;
+}
+
+.phoneCenterWrap {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.phoneScaler {
+  transform-origin: center center;
+  will-change: transform;
+}
+
+@media (max-width: 1279px) {
+  .workspaceScaledInner {
+    width: 175%;
+    height: 175%;
+    transform: scale(0.571);
+  }
+}
+
+@media (max-width: 1023px) {
+  .page {
+    height: auto;
+    max-height: none;
+    min-height: 100dvh;
+    overflow: visible;
+    grid-template-columns: 1fr;
+    border-top: 4px solid #c9a243;
+  }
+
+  .showcaseColumn {
+    display: none;
+  }
+
+  .authColumn {
+    padding: 1.5rem 1.25rem 1.25rem;
+  }
+}

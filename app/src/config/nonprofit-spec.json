@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "eligibility": {
+    "usTaxStatus": "501c3",
+    "supportedCountries": ["US"],
+    "note": "Non-US nonprofits onboard read-only — 'Phil workspace coming soon'."
+  },
+  "fields": [
+    {
+      "column": "name",
+      "tier": "identity",
+      "required": true,
+      "weight": 10,
+      "label": "Organization name"
+    },
+    {
+      "column": "ein",
+      "tier": "identity",
+      "required": true,
+      "weight": 15,
+      "label": "EIN"
+    },
+    {
+      "column": "category",
+      "tier": "identity",
+      "required": true,
+      "weight": 10,
+      "label": "Category"
+    },
+    {
+      "column": "description",
+      "tier": "showcase_core",
+      "required": true,
+      "weight": 10,
+      "label": "Description"
+    },
+    {
+      "column": "website_url",
+      "tier": "showcase_core",
+      "required": true,
+      "weight": 7,
+      "label": "Website"
+    },
+    {
+      "column": "logo_url",
+      "tier": "showcase_core",
+      "required": false,
+      "weight": 8,
+      "label": "Logo"
+    },
+    {
+      "column": "location",
+      "tier": "showcase_core",
+      "required": false,
+      "weight": 5,
+      "label": "Location"
+    },
+    {
+      "column": "issue",
+      "tier": "impact",
+      "required": false,
+      "weight": 5,
+      "label": "Issue addressed"
+    },
+    {
+      "column": "solution",
+      "tier": "impact",
+      "required": false,
+      "weight": 5,
+      "label": "Solution"
+    },
+    {
+      "column": "video_url",
+      "tier": "impact",
+      "required": false,
+      "weight": 5,
+      "label": "Impact video"
+    },
+    {
+      "column": "gallery_images",
+      "tier": "impact",
+      "required": false,
+      "weight": 3,
+      "label": "Gallery images"
+    },
+    {
+      "column": "hero_image_url",
+      "tier": "impact",
+      "required": false,
+      "weight": 2,
+      "label": "Hero image"
+    },
+    {
+      "column": "revenue",
+      "tier": "transparency",
+      "required": false,
+      "weight": 3,
+      "label": "Annual revenue"
+    },
+    {
+      "column": "expenses",
+      "tier": "transparency",
+      "required": false,
+      "weight": 3,
+      "label": "Annual expenses"
+    },
+    {
+      "column": "founded_year",
+      "tier": "transparency",
+      "required": false,
+      "weight": 2,
+      "label": "Year founded"
+    },
+    {
+      "column": "ai_impact_summary",
+      "tier": "enrichment",
+      "required": false,
+      "weight": 3,
+      "label": "AI impact summary"
+    },
+    {
+      "column": "discovery_tags",
+      "tier": "enrichment",
+      "required": false,
+      "weight": 2,
+      "label": "Discovery tags"
+    },
+    {
+      "column": "executive_director_name",
+      "tier": "enrichment",
+      "required": false,
+      "weight": 2,
+      "label": "Executive director"
+    }
+  ]
+}

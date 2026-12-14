@@ -1,0 +1,52 @@
+/*
+ * Home's briefing type. DR-011: the name is the display, the sentence under it
+ * is the one thing the page says, and both are editorial. The card grid below
+ * is the evidence, not a second headline.
+ */
+.brief {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.greeting {
+  font-family: Fraunces, Georgia, 'Times New Roman', serif;
+  font-weight: 500;
+  font-size: clamp(1.65rem, 2.2vw, 1.875rem);
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  color: var(--ml-color-text-primary);
+  text-wrap: balance;
+}
+
+.period {
+  color: var(--ml-color-accent-gold);
+}
+
+.lede {
+  display: block;
+  max-width: 40rem;
+  font-family: Fraunces, Georgia, 'Times New Roman', serif;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--ml-color-text-primary);
+  text-wrap: pretty;
+}
+
+.lede b {
+  font-weight: 650;
+}
+
+:global([data-page='home']) > header > div:first-child {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

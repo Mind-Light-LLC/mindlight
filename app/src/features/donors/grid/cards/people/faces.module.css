@@ -1,0 +1,112 @@
+/*
+ * The people faces (faces.ts): a figure, an optional short-read caveat, a line and an
+ * optional flag, then counts, preview rows and plain notes as the card grows. A wide card
+ * sets the figure beside the rest. Ink comes from the theme's text tokens and pills from
+ * the frame's --card-tint, so every face clears contrast in both scenes.
+ */
+.face,
+.main,
+.more {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+  min-height: 0;
+}
+.face,
+.more {
+  flex: 1;
+}
+.face[data-size='wide'] {
+  flex-direction: row;
+  gap: 1rem;
+}
+.face[data-size='wide'] > .main {
+  flex: 0 0 44%;
+}
+.figure {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ml-color-text-primary);
+}
+.face[data-size='large'] .figure {
+  font-size: 2.4rem;
+}
+/* Pills for short-read caveats and person-needed flags. */
+.pill {
+  align-self: flex-start;
+  margin: 0;
+  padding: 0.12rem 0.55rem;
+  border-radius: 999px;
+  background: var(--card-tint);
+  color: var(--ml-color-text-primary);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.line,
+.note,
+.stats,
+.rows {
+  margin: 0;
+  padding: 0;
+  line-height: 1.35;
+  list-style: none;
+  color: var(--ml-color-text-muted);
+}
+.line {
+  font-size: 0.85rem;
+}
+.note {
+  font-size: 0.75rem;
+}
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.9rem;
+  font-size: 0.8rem;
+}
+.stats b {
+  font-variant-numeric: tabular-nums;
+  color: var(--ml-color-text-primary);
+}
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.82rem;
+}
+.rows li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.rowTitle {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ml-color-text-primary);
+}
+.rowDetail {
+  flex: none;
+  white-space: nowrap;
+}
+.welcomeList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+.welcomeQuiet {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--ml-color-text-muted);
+}

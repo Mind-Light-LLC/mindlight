@@ -1,0 +1,440 @@
+/**
+ * Domain intake — glass surface + motion contract (see PhilDomainIntakeCard.tsx).
+ * Accent via parent: style={{ '--phil-intake-accent': accent }}.
+ */
+
+@keyframes philIntakeGlowSweep {
+  0% {
+    opacity: 0;
+    transform: translateX(-18%) skewX(-12deg);
+  }
+  18% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(118%) skewX(-12deg);
+  }
+}
+
+@keyframes philIntakeDotPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 10px
+      color-mix(in srgb, var(--phil-intake-accent, var(--ml-color-accent-gold)) 55%, transparent);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(0.9);
+    box-shadow: 0 0 14px
+      color-mix(in srgb, var(--phil-intake-accent, var(--ml-color-accent-gold)) 70%, transparent);
+  }
+}
+
+/**
+ * High-contrast “paper” intake — always used (`data-phil-intake-paper` on root).
+ * Avoids :root dark + glass tokens that made controls + labels nearly illegible.
+ */
+.card[data-phil-intake-paper='true'] {
+  color-scheme: light;
+  margin-top: 1.15rem;
+  margin-bottom: 0.35rem;
+  padding: 1.25rem 1.35rem 1.35rem;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  background: linear-gradient(168deg, #ffffff 0%, #f8fafc 48%, #f1f5f9 100%);
+  box-shadow:
+    0 0 0 1px
+      color-mix(in srgb, var(--phil-intake-accent, var(--ml-color-accent-gold)) 22%, transparent),
+    0 8px 10px rgba(15, 23, 42, 0.04),
+    0 28px 64px rgba(15, 23, 42, 0.14);
+}
+
+.card[data-phil-intake-paper='true'] .domainEyebrow {
+  color: #64748b;
+  opacity: 1;
+}
+
+.card[data-phil-intake-paper='true'] .contextChip {
+  color: #475569;
+  background: color-mix(
+    in srgb,
+    var(--phil-intake-accent, var(--ml-color-accent-gold)) 14%,
+    #f8fafc
+  );
+  border-color: color-mix(
+    in srgb,
+    var(--phil-intake-accent, var(--ml-color-accent-gold)) 28%,
+    #e2e8f0
+  );
+}
+
+.card[data-phil-intake-paper='true'] .headline {
+  color: #0f172a;
+  max-width: 36ch;
+}
+
+.card[data-phil-intake-paper='true'] .intro {
+  color: #475569;
+}
+
+.card[data-phil-intake-paper='true'] .fieldsSection {
+  border-top-color: rgba(15, 23, 42, 0.09);
+}
+
+.card[data-phil-intake-paper='true'] .fieldsSectionLabel {
+  color: #64748b;
+}
+
+.card[data-phil-intake-paper='true'] .error {
+  color: #b91c1c;
+}
+
+.card {
+  position: relative;
+  margin-top: 0.9rem;
+  padding: 1.15rem 1.2rem 1.2rem;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(255, 255, 255, 0.76) 45%,
+    rgba(252, 252, 250, 0.82) 100%
+  );
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  box-shadow:
+    0 0 0 1px
+      color-mix(in srgb, var(--phil-intake-accent, var(--ml-color-accent-gold)) 18%, transparent),
+    0 20px 48px rgba(15, 23, 42, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: -40% -60%;
+  width: 45%;
+  background: linear-gradient(
+    105deg,
+    transparent,
+    color-mix(in srgb, var(--phil-intake-accent, var(--ml-color-accent-gold)) 35%, transparent),
+    transparent
+  );
+  animation: philIntakeGlowSweep 2s cubic-bezier(0.22, 1, 0.36, 1) 0.12s 1 forwards;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cardInner {
+  position: relative;
+  z-index: 1;
+  padding-left: 0.85rem;
+  margin-left: 0.1rem;
+}
+
+/* Vertical “brief” rail — reads as a designed artifact, not a stock form */
+.cardInner::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.25rem;
+  bottom: 2.75rem;
+  width: 3px;
+  border-radius: 999px;
+  background: linear-gradient(
+    185deg,
+    var(--phil-intake-accent, var(--ml-color-accent-gold)) 0%,
+    color-mix(in srgb, var(--phil-intake-accent, var(--ml-color-accent-gold)) 45%, transparent) 52%,
+    color-mix(in srgb, var(--phil-intake-accent, var(--ml-color-accent-gold)) 12%, transparent) 100%
+  );
+  box-shadow: 0 0 18px
+    color-mix(in srgb, var(--phil-intake-accent, var(--ml-color-accent-gold)) 35%, transparent);
+  pointer-events: none;
+}
+
+.hero {
+  margin-bottom: 0.2rem;
+}
+
+.eyebrowRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.65rem;
+  margin-bottom: 0.65rem;
+}
+
+.domainEyebrow {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ml-color-text-muted);
+  opacity: 0.88;
+}
+
+.contextChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.55rem 0.22rem;
+  border-radius: 999px;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: color-mix(
+    in srgb,
+    var(--phil-intake-accent, var(--ml-color-accent-gold)) 50%,
+    var(--ml-color-text-muted)
+  );
+  background: color-mix(
+    in srgb,
+    var(--phil-intake-accent, var(--ml-color-accent-gold)) 11%,
+    transparent
+  );
+  border: 1px solid
+    color-mix(in srgb, var(--phil-intake-accent, var(--ml-color-accent-gold)) 24%, transparent);
+}
+
+.contextChipDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--phil-intake-accent, var(--ml-color-accent-gold));
+  animation: philIntakeDotPulse 2.2s ease-in-out infinite;
+}
+
+/* Topic: editorial display — Fraunces is loaded site-wide */
+.headline {
+  margin: 0;
+  font-family: 'Fraunces', 'Palatino Linotype', Georgia, serif;
+  font-size: clamp(1.22rem, 2.2vw + 0.55rem, 1.68rem);
+  font-weight: 600;
+  font-optical-sizing: auto;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  color: var(--ml-color-text-primary);
+  max-width: 26ch;
+}
+
+.headlineAccent {
+  color: var(--phil-intake-accent, var(--ml-color-accent-gold));
+  font-weight: 600;
+}
+
+.headline_withIntroBelow {
+  margin-bottom: 0.45rem;
+}
+
+.headline_solitary {
+  margin-bottom: 0.55rem;
+}
+
+.intro {
+  font-family: 'Manrope', system-ui, sans-serif;
+  font-size: 0.805rem;
+  font-weight: 500;
+  color: var(--ml-color-text-muted);
+  line-height: 1.62;
+  margin-bottom: 0;
+  max-width: 40rem;
+}
+
+.intro_withFieldsBelow {
+  margin-bottom: 1.05rem;
+}
+
+.fieldsSection {
+  margin-top: 0.35rem;
+  padding-top: 1rem;
+  border-top: 1px solid color-mix(in srgb, var(--ml-color-border-subtle) 85%, transparent);
+}
+
+.fieldsSectionLabel {
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ml-color-text-muted) 92%, transparent);
+  margin-bottom: 0.75rem;
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.error {
+  margin-top: 0.65rem;
+  font-size: 0.78rem;
+  color: #b91c1c;
+}
+
+:root[data-theme='dark'] .error {
+  color: #fca5a5;
+}
+
+.submit {
+  margin-top: 0.95rem;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.76rem 1.05rem;
+  border-radius: 12px;
+  border: 1px solid
+    color-mix(in srgb, var(--phil-intake-accent, var(--ml-color-accent-gold)) 35%, transparent);
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--phil-intake-accent, var(--ml-color-accent-gold)) 88%, white),
+    var(--phil-intake-accent, var(--ml-color-accent-gold))
+  );
+  color: #0f172a;
+  font-family: 'Manrope', system-ui, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  cursor: pointer;
+  box-shadow:
+    0 2px 12px
+      color-mix(in srgb, var(--phil-intake-accent, var(--ml-color-accent-gold)) 28%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    filter 0.18s ease;
+}
+
+.submit:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.03);
+  box-shadow:
+    0 4px 18px
+      color-mix(in srgb, var(--phil-intake-accent, var(--ml-color-accent-gold)) 34%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.submit:focus-visible {
+  outline: 2px solid
+    color-mix(in srgb, var(--phil-intake-accent, var(--ml-color-accent-gold)) 55%, transparent);
+  outline-offset: 2px;
+}
+
+.submit:disabled {
+  cursor: wait;
+  opacity: 0.92;
+  transform: none;
+  filter: saturate(0.95);
+}
+
+.workspaceSkipRow {
+  margin-top: 0.55rem;
+  display: flex;
+  justify-content: center;
+}
+
+.workspaceSkipRow button {
+  margin-top: 0;
+}
+
+.submitSpinner {
+  flex-shrink: 0;
+  animation: spin 0.75s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.queuedBanner {
+  position: relative;
+  margin-top: 0.9rem;
+  padding: 0.95rem 1.05rem;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.9), rgba(250, 250, 248, 0.78));
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  box-shadow:
+    0 0 0 1px
+      color-mix(in srgb, var(--phil-intake-accent, var(--ml-color-accent-gold)) 22%, transparent),
+    0 16px 40px rgba(15, 23, 42, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  font-size: 0.8125rem;
+  color: var(--ml-color-text-primary);
+  line-height: 1.55;
+}
+
+.queuedBannerIcon {
+  display: inline-flex;
+  vertical-align: middle;
+  margin-right: 0.35rem;
+}
+
+/* Dark / glass skins */
+:root[data-theme='dark'] .card {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(160deg, rgba(30, 35, 45, 0.82) 0%, rgba(22, 26, 34, 0.72) 100%);
+  box-shadow:
+    0 0 0 1px
+      color-mix(in srgb, var(--phil-intake-accent, var(--ml-color-accent-gold)) 28%, transparent),
+    0 20px 48px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+:root[data-theme='dark'] .cardInner::before {
+  opacity: 0.82;
+  box-shadow: none;
+}
+
+:root[data-theme='dark'] .queuedBanner {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(155deg, rgba(32, 38, 48, 0.88), rgba(22, 26, 34, 0.75));
+  box-shadow:
+    0 0 0 1px
+      color-mix(in srgb, var(--phil-intake-accent, var(--ml-color-accent-gold)) 25%, transparent),
+    0 16px 40px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+:root[data-theme='dark'] .submit {
+  color: #0f172a;
+}
+
+/* Dark global theme must not revert paper intake to glass (was unreadable). */
+:root[data-theme='dark'] .card[data-phil-intake-paper='true'] {
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: linear-gradient(168deg, #ffffff 0%, #f8fafc 48%, #f1f5f9 100%);
+  box-shadow:
+    0 0 0 1px
+      color-mix(in srgb, var(--phil-intake-accent, var(--ml-color-accent-gold)) 22%, transparent),
+    0 8px 10px rgba(15, 23, 42, 0.06),
+    0 28px 64px rgba(15, 23, 42, 0.18);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+:root[data-theme='dark'] .card[data-phil-intake-paper='true'] .headline {
+  color: #0f172a;
+}
+
+:root[data-theme='dark'] .card[data-phil-intake-paper='true'] .intro {
+  color: #475569;
+}
+
+:root[data-theme='dark'] .card[data-phil-intake-paper='true'] .cardInner::before {
+  opacity: 1;
+  box-shadow: 0 0 18px
+    color-mix(in srgb, var(--phil-intake-accent, var(--ml-color-accent-gold)) 35%, transparent);
+}

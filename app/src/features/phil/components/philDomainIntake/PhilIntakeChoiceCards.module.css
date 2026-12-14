@@ -1,0 +1,100 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.legend {
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ml-color-text-muted) 88%, var(--ml-color-text-primary));
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.62rem;
+  padding: 0.62rem 0.72rem;
+  border-radius: 13px;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  background: rgba(255, 255, 255, 0.75);
+  font-family: inherit;
+  cursor: pointer;
+  text-align: left;
+  color: var(--ml-color-text-primary);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease;
+}
+
+.row:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--ml-color-border-strong) 55%, transparent);
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.rowSelected {
+  border-color: color-mix(in srgb, var(--ml-color-accent-gold) 38%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 0 0 2px color-mix(in srgb, var(--ml-color-accent-gold) 12%, transparent);
+  background: color-mix(in srgb, var(--ml-color-accent-gold) 6%, rgba(255, 255, 255, 0.95));
+}
+
+.row:disabled {
+  opacity: 0.72;
+  cursor: wait;
+}
+
+.badge {
+  flex-shrink: 0;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: rgba(15, 23, 42, 0.06);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  color: var(--ml-color-text-primary);
+}
+
+.rowSelected .badge {
+  background: color-mix(in srgb, var(--ml-color-accent-gold) 25%, transparent);
+  border-color: color-mix(in srgb, var(--ml-color-accent-gold) 35%, transparent);
+}
+
+.labelText {
+  flex: 1;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.chevron {
+  flex-shrink: 0;
+  opacity: 0.35;
+  color: color-mix(in srgb, var(--ml-color-text-muted) 80%, var(--ml-color-text-primary));
+}
+
+.rowSelected .chevron {
+  opacity: 0.72;
+}
+
+:global([data-phil-intake-paper='true']) .legend {
+  color: #475569;
+}

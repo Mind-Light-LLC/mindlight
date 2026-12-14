@@ -1,0 +1,113 @@
+/**
+ * Trust view styling.
+ *
+ * Colour is carried by theme tokens (`--ml-color-success`, `--ml-color-warning`)
+ * rather than literals, so evening mode is not a second palette that drifts. The
+ * `color-mix` against `transparent` derives the wash from one token instead of
+ * needing a light and a dark value per state.
+ *
+ * TWO CHANNELS, NOT ONE. Intact and stale differ by colour AND by underline
+ * style, because roughly one in twelve men has a colour vision deficiency and a
+ * green/amber pair is the classic confusion. A reader who cannot tell the hues
+ * apart can still see solid versus wavy. This is a trust signal on a document
+ * somebody may send to a funder; it does not get to be ambiguous.
+ *
+ * The base `.ml-citation` class carries NO trust colour of its own. That is
+ * deliberate: with the trust view off, a citation is ordinary text. Provenance
+ * is a thing you ask to see, not a permanent decoration on every sentence.
+ */
+
+.ml-citation {
+  /* Intentionally unstyled. See the header. */
+  background: transparent;
+}
+
+.ml-citation--traceable {
+  background: color-mix(in srgb, var(--ml-color-success, #0f766e) 10%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--ml-color-success, #0f766e) 55%, transparent);
+  border-radius: 2px;
+}
+
+/* Edited: the sentence moved. Wavy amber. */
+.ml-citation--edited {
+  background: color-mix(in srgb, var(--ml-color-warning, #b45309) 12%, transparent);
+  text-decoration: underline wavy
+    color-mix(in srgb, var(--ml-color-warning, #b45309) 75%, transparent);
+  text-underline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Evidence changed: the sentence is fine, the data underneath moved. Dashed
+   rather than wavy, so it is distinguishable from `edited` without relying on
+   colour, since the two share a hue and mean different things. */
+.ml-citation--evidence-changed {
+  background: color-mix(in srgb, var(--ml-color-warning, #b45309) 12%, transparent);
+  text-decoration: underline dashed
+    color-mix(in srgb, var(--ml-color-warning, #b45309) 80%, transparent);
+  text-underline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Unresolved: points at nothing. The strongest treatment, because it is the
+   only state where the citation is not evidence at all. */
+.ml-citation--unresolved {
+  background: color-mix(in srgb, var(--ml-color-danger, #b42318) 12%, transparent);
+  text-decoration: line-through color-mix(in srgb, var(--ml-color-danger, #b42318) 70%, transparent);
+  border-radius: 2px;
+}
+
+/* Unsealed: cannot say. Deliberately NEUTRAL and deliberately not green: it is
+   the state that most wants to be mistaken for verified. */
+.ml-citation--unsealed {
+  background: transparent;
+  border-bottom: 1px dotted var(--ml-color-text-muted, #5f5a50);
+}
+
+/**
+ * Motion is opt-out, not opt-in: a document that flickers as somebody types is
+ * worse than one that changes instantly, and a reduced-motion preference must
+ * win over a decorative transition.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .ml-citation--traceable,
+  .ml-citation--edited,
+  .ml-citation--evidence-changed,
+  .ml-citation--unresolved,
+  .ml-citation--unsealed {
+    transition:
+      background 120ms ease-out,
+      border-color 120ms ease-out;
+  }
+}
+
+/**
+ * Print: the wash disappears on most printers and colour cannot be relied on at
+ * all, so the distinction becomes a border weight. A printed board report should
+ * still show which claims were traceable.
+ */
+@media print {
+  .ml-citation--traceable {
+    background: none;
+    border-bottom: 1px solid #555;
+  }
+
+  .ml-citation--edited {
+    background: none;
+    text-decoration: underline wavy #555;
+  }
+
+  .ml-citation--evidence-changed {
+    background: none;
+    text-decoration: underline dashed #555;
+  }
+
+  .ml-citation--unresolved {
+    background: none;
+    text-decoration: line-through #555;
+  }
+
+  .ml-citation--unsealed {
+    background: none;
+    border-bottom: 1px dotted #999;
+  }
+}

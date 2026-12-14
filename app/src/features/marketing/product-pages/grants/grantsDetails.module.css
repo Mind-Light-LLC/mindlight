@@ -1,0 +1,221 @@
+.interactivePreview button {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* Timeline */
+.timeline {
+  position: relative;
+  padding: 36px 40px 24px;
+}
+.months {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 26px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pp-muted);
+}
+.track {
+  position: relative;
+  height: 2px;
+  margin: 44px 0 64px;
+  background: rgba(31, 29, 18, 0.1);
+  cursor: crosshair;
+}
+.track::before {
+  /* a taller hit area than the hairline itself */
+  content: '';
+  position: absolute;
+  inset: -22px 0;
+}
+.today {
+  position: absolute;
+  top: -12px;
+  bottom: -12px;
+  width: 2px;
+  background: #d4af37;
+  transform: translateX(-50%);
+  transition: left 0.5s var(--pp-ease);
+}
+.today span {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pp-gold);
+  white-space: nowrap;
+}
+.ghost {
+  position: absolute;
+  top: 16px;
+  transform: translateX(-50%);
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: var(--pp-wash);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--pp-ink-soft);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.marker {
+  position: absolute;
+  top: -21px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  transform: translateX(-50%);
+  transition: left 0.5s var(--pp-ease);
+}
+.markerDot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin: 11px auto;
+  border-radius: 999px;
+  border: 3px solid var(--pp-white);
+  background: var(--pp-accent);
+  box-shadow: 0 0 0 2px var(--pp-accent-line);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  transition: transform 0.2s var(--pp-ease);
+}
+.marker:hover .markerDot,
+.markerOn .markerDot {
+  transform: scale(1.3);
+}
+.tip {
+  position: absolute;
+  top: 46px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--pp-ink);
+  color: #f5efe0;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: normal;
+  width: 200px;
+  text-align: left;
+  animation: rise 0.2s ease-out both;
+  z-index: 2;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-size: 12px;
+  color: var(--pp-muted);
+}
+.legend b {
+  color: var(--pp-accent-ink);
+}
+.detail {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 18px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: var(--pp-paper);
+  border: 1px solid var(--pp-line-soft);
+}
+.detailName {
+  margin: 4px 0 2px;
+  font:
+    600 20px / 1.2 'Fraunces',
+    serif;
+}
+
+/* Draft */
+.draftGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: 28px;
+  align-items: start;
+}
+.question {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+.draft {
+  min-height: 150px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--pp-line-soft);
+  background: var(--pp-white);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 16px;
+  margin-left: 2px;
+  vertical-align: -3px;
+  background: var(--pp-accent);
+  animation: blink 1s step-end infinite;
+}
+.source {
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(31, 29, 18, 0.08);
+  background: var(--pp-white);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    transform 0.2s;
+}
+.sourceLit {
+  border-color: var(--pp-accent-line);
+  box-shadow: 0 12px 28px -14px var(--pp-accent);
+  transform: translateX(-4px);
+}
+.sourceTitle {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+@media (max-width: 1023px) {
+  .draftGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .timeline {
+    padding: 28px 18px 18px;
+  }
+}

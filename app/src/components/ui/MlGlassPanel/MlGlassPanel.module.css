@@ -1,0 +1,34 @@
+.panel {
+  background: var(--ml-glass-bg-light, var(--ml-glass-bg, rgba(8, 10, 9, 0.72)));
+  backdrop-filter: var(--ml-glass-blur, blur(26px));
+  -webkit-backdrop-filter: var(--ml-glass-blur, blur(26px));
+  border: 1px solid var(--ml-glass-border-light, var(--ml-glass-border, rgba(212, 175, 55, 0.22)));
+  box-shadow: var(--ml-glass-shadow-light, var(--ml-glass-shadow));
+  border-radius: var(--ml-glass-radius-panel, 1.1rem);
+}
+
+.pill {
+  background: var(--ml-glass-bg-light, var(--ml-glass-bg, rgba(8, 10, 9, 0.72)));
+  backdrop-filter: var(--ml-glass-blur, blur(26px));
+  -webkit-backdrop-filter: var(--ml-glass-blur, blur(26px));
+  border: 1px solid var(--ml-glass-border-light, var(--ml-glass-border, rgba(212, 175, 55, 0.22)));
+  box-shadow: var(--ml-glass-shadow-light, var(--ml-glass-shadow));
+  border-radius: var(--ml-glass-radius-pill, 999px);
+}
+
+.banner {
+  background: var(--ml-glass-bg-light, var(--ml-glass-bg, rgba(8, 10, 9, 0.72)));
+  backdrop-filter: var(--ml-glass-blur, blur(26px));
+  -webkit-backdrop-filter: var(--ml-glass-blur, blur(26px));
+  border: 1px solid var(--ml-glass-border-light, var(--ml-glass-border, rgba(212, 175, 55, 0.22)));
+  box-shadow: var(--ml-glass-shadow-light, var(--ml-glass-shadow));
+  border-radius: var(--ml-glass-radius-panel, 1.1rem);
+  padding: 0.65rem 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(212, 175, 55, 0.92);
+  text-align: center;
+}

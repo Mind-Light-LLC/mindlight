@@ -1,0 +1,489 @@
+{
+  "id": "tutoring-matches",
+  "org": {
+    "name": "Bright Path Tutoring",
+    "city": "Sacramento, CA",
+    "category": "Youth education"
+  },
+  "workspace": {
+    "name": "Tutoring Matches",
+    "subtitle": "Volunteer tutors matched to students, with reading progress by term.",
+    "intro": "142 students matched. 17 are waiting for a tutor, 5 of them for more than two weeks.",
+    "iconId": "school",
+    "colorId": "team",
+    "phil_placeholder": "Ask about matches, sessions, or reading progress"
+  },
+  "lists": [
+    {
+      "key": "students",
+      "label": "Students",
+      "importedFrom": null,
+      "rowCount": 159,
+      "fields": [
+        {
+          "key": "initials",
+          "label": "Student",
+          "kind": "text",
+          "sensitivity": "everyone",
+          "lockLabel": null
+        },
+        {
+          "key": "full_name",
+          "label": "Full name",
+          "kind": "text",
+          "sensitivity": "program_staff",
+          "lockLabel": "Full names: program staff only"
+        },
+        {
+          "key": "grade",
+          "label": "Grade",
+          "kind": "enum",
+          "options": ["Grade 1", "Grade 2", "Grade 3", "Grade 4", "Grade 5"],
+          "sensitivity": "everyone",
+          "lockLabel": null
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "kind": "enum",
+          "options": ["Matched", "Waiting"],
+          "sensitivity": "everyone",
+          "lockLabel": null
+        },
+        {
+          "key": "waiting_since",
+          "label": "Waiting since",
+          "kind": "date",
+          "sensitivity": "everyone",
+          "lockLabel": null
+        }
+      ]
+    },
+    {
+      "key": "assessments",
+      "label": "Assessments",
+      "importedFrom": null,
+      "rowCount": 278,
+      "fields": [
+        {
+          "key": "student",
+          "label": "Student",
+          "kind": "text",
+          "sensitivity": "everyone",
+          "lockLabel": null
+        },
+        {
+          "key": "term",
+          "label": "Term",
+          "kind": "enum",
+          "options": ["Fall", "Winter"],
+          "sensitivity": "everyone",
+          "lockLabel": null
+        },
+        {
+          "key": "reading_level",
+          "label": "Reading level",
+          "kind": "number",
+          "sensitivity": "staff",
+          "lockLabel": null
+        }
+      ]
+    },
+    {
+      "key": "tutors",
+      "label": "Tutors",
+      "importedFrom": null,
+      "rowCount": 64,
+      "fields": [
+        {
+          "key": "name",
+          "label": "Tutor",
+          "kind": "text",
+          "sensitivity": "staff",
+          "lockLabel": null
+        },
+        {
+          "key": "active",
+          "label": "Active",
+          "kind": "boolean",
+          "sensitivity": "everyone",
+          "lockLabel": null
+        },
+        {
+          "key": "hours_logged",
+          "label": "Hours logged this month",
+          "kind": "number",
+          "sensitivity": "staff",
+          "lockLabel": null
+        }
+      ]
+    },
+    {
+      "key": "sessions",
+      "label": "Sessions",
+      "importedFrom": null,
+      "rowCount": 2184,
+      "fields": [
+        {
+          "key": "held_on",
+          "label": "Date",
+          "kind": "date",
+          "sensitivity": "everyone",
+          "lockLabel": null
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "kind": "enum",
+          "options": ["Held", "Missed"],
+          "sensitivity": "everyone",
+          "lockLabel": null
+        },
+        {
+          "key": "tutor",
+          "label": "Tutor",
+          "kind": "text",
+          "sensitivity": "staff",
+          "lockLabel": null
+        },
+        {
+          "key": "student_initials",
+          "label": "Student",
+          "kind": "text",
+          "sensitivity": "everyone",
+          "lockLabel": null
+        },
+        {
+          "key": "minutes",
+          "label": "Minutes",
+          "kind": "number",
+          "sensitivity": "everyone",
+          "lockLabel": null
+        }
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "key": "waiting",
+      "title": "Students waiting for a tutor",
+      "icon": "Hourglass",
+      "grid": {
+        "cols": 2,
+        "rows": 2
+      },
+      "face": "table",
+      "source": {
+        "kind": "list",
+        "dataset": null,
+        "listKey": "students",
+        "label": "From your Students list, 159 rows"
+      },
+      "headline": "17 waiting",
+      "sub": "oldest first",
+      "columns": ["Student", "Grade", "Waiting"],
+      "rows": [
+        {
+          "student": "J.M.",
+          "grade": "Grade 3",
+          "waiting": "19 days",
+          "waitingDays": 19,
+          "overTwoWeeks": true,
+          "action": "Suggest a match"
+        },
+        {
+          "student": "A.R.",
+          "grade": "Grade 2",
+          "waiting": "16 days",
+          "waitingDays": 16,
+          "overTwoWeeks": true,
+          "action": "Suggest a match"
+        },
+        {
+          "student": "T.N.",
+          "grade": "Grade 4",
+          "waiting": "15 days",
+          "waitingDays": 15,
+          "overTwoWeeks": true,
+          "action": "Suggest a match"
+        },
+        {
+          "student": "D.S.",
+          "grade": "Grade 1",
+          "waiting": "15 days",
+          "waitingDays": 15,
+          "overTwoWeeks": true,
+          "action": "Suggest a match"
+        },
+        {
+          "student": "M.P.",
+          "grade": "Grade 5",
+          "waiting": "15 days",
+          "waitingDays": 15,
+          "overTwoWeeks": true,
+          "action": "Suggest a match"
+        },
+        {
+          "student": "K.L.",
+          "grade": "Grade 3",
+          "waiting": "9 days",
+          "waitingDays": 9,
+          "overTwoWeeks": false,
+          "action": "Suggest a match"
+        }
+      ],
+      "lockPill": "Full names: program staff only",
+      "actions": ["Suggest a match"],
+      "footnote": "and 11 more. 5 have waited more than two weeks.",
+      "outcome": "card"
+    },
+    {
+      "key": "reading-growth",
+      "title": "Reading level growth",
+      "icon": "BookOpen",
+      "grid": {
+        "cols": 1,
+        "rows": 2
+      },
+      "face": "rings",
+      "source": {
+        "kind": "list",
+        "dataset": null,
+        "listKey": "assessments",
+        "label": "From your Assessments list, fall and winter"
+      },
+      "headline": "61%",
+      "sub": "moved up at least one reading level since fall, 87 of 142 students",
+      "rows": [
+        {
+          "label": "Moved up 1 or more",
+          "count": 87,
+          "pct": 61,
+          "tone": "accent-ink"
+        },
+        {
+          "label": "Moved up 2 or more",
+          "count": 31,
+          "pct": 22,
+          "tone": "ink"
+        },
+        {
+          "label": "Assessed this winter",
+          "count": 136,
+          "pct": 96,
+          "tone": "muted"
+        }
+      ],
+      "lockPill": null,
+      "actions": [],
+      "footnote": null,
+      "outcome": "card"
+    },
+    {
+      "key": "tutor-hours",
+      "title": "Tutor hours this month",
+      "icon": "Handshake",
+      "grid": {
+        "cols": 1,
+        "rows": 2
+      },
+      "face": "area",
+      "source": {
+        "kind": "list",
+        "dataset": null,
+        "listKey": "tutors",
+        "label": "From your Tutors list, 64 tutors"
+      },
+      "headline": "507 hrs",
+      "sub": "Dec 1 to 11, logged by 58 of 64 tutors. Fridays run lighter.",
+      "axis": ["Dec 1", "Dec 7", "Dec 11"],
+      "rows": [
+        {
+          "date": "2026-12-01",
+          "hours": 47
+        },
+        {
+          "date": "2026-12-02",
+          "hours": 59
+        },
+        {
+          "date": "2026-12-03",
+          "hours": 63
+        },
+        {
+          "date": "2026-12-04",
+          "hours": 27
+        },
+        {
+          "date": "2026-12-07",
+          "hours": 55
+        },
+        {
+          "date": "2026-12-08",
+          "hours": 71
+        },
+        {
+          "date": "2026-12-09",
+          "hours": 79
+        },
+        {
+          "date": "2026-12-10",
+          "hours": 67
+        },
+        {
+          "date": "2026-12-11",
+          "hours": 39
+        }
+      ],
+      "lockPill": null,
+      "actions": [],
+      "footnote": null,
+      "outcome": "card"
+    },
+    {
+      "key": "sessions",
+      "title": "Sessions this term",
+      "icon": "BarChart3",
+      "grid": {
+        "cols": 3,
+        "rows": 2
+      },
+      "face": "bars",
+      "source": {
+        "kind": "list",
+        "dataset": null,
+        "listKey": "sessions",
+        "label": "From your Sessions list, 2,184 rows"
+      },
+      "headline": "2,184 sessions",
+      "sub": "Fall term, 10 weeks in. 1,987 held and 197 missed, about 9 in 100.",
+      "pill": "Most misses in Thanksgiving week",
+      "axis": [
+        "Oct 5",
+        "Oct 12",
+        "Oct 19",
+        "Oct 26",
+        "Nov 2",
+        "Nov 9",
+        "Nov 16",
+        "Nov 23",
+        "Nov 30",
+        "Dec 7",
+        "Dec 14"
+      ],
+      "legend": [
+        {
+          "label": "Held",
+          "total": 1987,
+          "series": "s1"
+        },
+        {
+          "label": "Missed",
+          "total": 197,
+          "series": "s3"
+        },
+        {
+          "label": "Week of Dec 14, still ahead",
+          "total": null,
+          "series": "future"
+        }
+      ],
+      "rows": [
+        {
+          "week": "Oct 5",
+          "held": 165,
+          "missed": 15,
+          "ahead": false
+        },
+        {
+          "week": "Oct 12",
+          "held": 179,
+          "missed": 17,
+          "ahead": false
+        },
+        {
+          "week": "Oct 19",
+          "held": 192,
+          "missed": 18,
+          "ahead": false
+        },
+        {
+          "week": "Oct 26",
+          "held": 208,
+          "missed": 18,
+          "ahead": false
+        },
+        {
+          "week": "Nov 2",
+          "held": 205,
+          "missed": 19,
+          "ahead": false
+        },
+        {
+          "week": "Nov 9",
+          "held": 214,
+          "missed": 19,
+          "ahead": false
+        },
+        {
+          "week": "Nov 16",
+          "held": 232,
+          "missed": 20,
+          "ahead": false
+        },
+        {
+          "week": "Nov 23",
+          "held": 149,
+          "missed": 32,
+          "ahead": false
+        },
+        {
+          "week": "Nov 30",
+          "held": 219,
+          "missed": 19,
+          "ahead": false
+        },
+        {
+          "week": "Dec 7",
+          "held": 224,
+          "missed": 20,
+          "ahead": false
+        },
+        {
+          "week": "Dec 14",
+          "held": null,
+          "missed": null,
+          "ahead": true
+        }
+      ],
+      "lockPill": null,
+      "actions": [],
+      "footnote": null,
+      "outcome": "card"
+    },
+    {
+      "key": "consent",
+      "title": "Parent consent forms",
+      "icon": "ClipboardCheck",
+      "grid": {
+        "cols": 1,
+        "rows": 2
+      },
+      "face": "cantshow",
+      "source": {
+        "kind": "none",
+        "dataset": null,
+        "listKey": null,
+        "label": "Phil looked in Students, Sessions, and Memory and files. Nothing on record."
+      },
+      "headline": "Phil can't show this yet",
+      "sub": "Nothing on record yet. Want a list to track consent?",
+      "lookedIn": ["Students", "Sessions", "Memory and files"],
+      "rows": [],
+      "lockPill": null,
+      "actions": ["Create a consent list", "Import a spreadsheet"],
+      "footnote": null,
+      "outcome": "needs_data"
+    }
+  ]
+}

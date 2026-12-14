@@ -1,0 +1,356 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.15rem 1.25rem;
+  border-radius: 1rem;
+  border: 1px solid var(--scene-border, var(--ml-color-border-subtle));
+  background: var(--scene-surface-card, var(--ml-elev-3));
+  color: var(--scene-ink, var(--ml-color-text-primary));
+  box-shadow: 0 4px 16px
+    color-mix(in srgb, var(--scene-ink, var(--ml-color-text-primary)) 5%, transparent);
+}
+
+.header,
+.controlsRow,
+.modalFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.headingGroup,
+.cardMain,
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.cardMain {
+  flex: 1 1 16rem;
+}
+
+.title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--scene-ink, var(--ml-color-text-primary));
+}
+
+.subtitle,
+.metaText {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--scene-ink-muted, var(--ml-color-text-muted));
+}
+
+.metaText {
+  font-size: 0.75rem;
+}
+
+.searchBar,
+.filterGroup,
+.titleRow,
+.cardActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cardActions {
+  flex-shrink: 0;
+}
+
+.inputWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+.inputIcon {
+  position: absolute;
+  left: 0.8rem;
+  color: var(--scene-ink-muted, var(--ml-color-text-muted));
+  pointer-events: none;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.6rem 0.9rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--scene-border, var(--ml-color-border-subtle));
+  background: var(--ml-elev-0, var(--scene-surface-card));
+  color: var(--scene-ink, var(--ml-color-text-primary));
+  font-size: 0.875rem;
+  line-height: 1.45;
+  outline: none;
+}
+
+.inputWithIcon {
+  composes: input;
+  padding-left: 2.3rem;
+}
+
+.textarea {
+  resize: vertical;
+}
+
+.input:focus,
+.textarea:focus {
+  border-color: var(--ml-color-accent-gold);
+}
+
+.filterPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--scene-border, var(--ml-color-border-subtle));
+  background: transparent;
+  color: var(--scene-ink-muted, var(--ml-color-text-muted));
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filterPillActive {
+  composes: filterPill;
+  background: var(--scene-ink, var(--ml-color-text-primary));
+  border-color: var(--scene-ink, var(--ml-color-text-primary));
+  color: var(--ml-elev-0);
+}
+
+.toggleLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--scene-ink, var(--ml-color-text-primary));
+  cursor: pointer;
+}
+
+.list,
+.toggleStack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card,
+.toggleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.85rem 1rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--scene-border, var(--ml-color-border-subtle));
+  background: var(--ml-elev-0, var(--scene-surface-card));
+  color: var(--scene-ink, var(--ml-color-text-primary));
+}
+
+.cardTitle,
+.sectionHeading {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--scene-ink, var(--ml-color-text-primary));
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--scene-border, var(--ml-color-border-subtle));
+  background: color-mix(in srgb, var(--scene-ink, var(--ml-color-text-primary)) 4%, transparent);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--scene-ink-muted, var(--ml-color-text-muted));
+}
+
+.badgeVerified {
+  composes: badge;
+  color: var(--ml-color-success);
+  border-color: color-mix(in srgb, var(--ml-color-success) 30%, transparent);
+  background: color-mix(in srgb, var(--ml-color-success) 10%, transparent);
+}
+
+.badgeDirectory {
+  composes: badge;
+  color: var(--ml-color-accent-gold);
+  border-color: color-mix(in srgb, var(--ml-color-accent-gold) 35%, transparent);
+  background: color-mix(in srgb, var(--ml-color-accent-gold) 10%, transparent);
+}
+
+.badgeWeb {
+  composes: badge;
+}
+
+.primaryBtn,
+.secondaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  padding: 0.48rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.primaryBtn {
+  border: none;
+  background: var(--scene-ink, var(--ml-color-text-primary));
+  color: var(--ml-elev-0);
+}
+
+.secondaryBtn {
+  border: 1px solid var(--scene-border, var(--ml-color-border-subtle));
+  background: transparent;
+  color: var(--scene-ink, var(--ml-color-text-primary));
+}
+
+.primaryBtn:hover:not(:disabled) {
+  opacity: 0.88;
+}
+
+.secondaryBtn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--scene-ink, var(--ml-color-text-primary)) 5%, transparent);
+}
+
+.primaryBtn:disabled,
+.secondaryBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.dangerBtn {
+  composes: secondaryBtn;
+  color: var(--ml-color-danger);
+  border-color: color-mix(in srgb, var(--ml-color-danger) 35%, transparent);
+}
+
+.stateBox,
+.errorBox,
+.noticeBox {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.85rem 1rem;
+  border-radius: 0.85rem;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.stateBox {
+  flex-direction: column;
+  border: 1px dashed var(--scene-border, var(--ml-color-border-subtle));
+  background: var(--ml-elev-0, var(--scene-surface-card));
+  color: var(--scene-ink-muted, var(--ml-color-text-muted));
+}
+
+.errorBox {
+  justify-content: space-between;
+  border: 1px solid color-mix(in srgb, var(--ml-color-danger) 35%, transparent);
+  background: color-mix(in srgb, var(--ml-color-danger) 10%, transparent);
+  color: var(--ml-color-danger);
+}
+
+.noticeBox {
+  border: 1px solid color-mix(in srgb, var(--ml-color-success) 30%, transparent);
+  background: color-mix(in srgb, var(--ml-color-success) 8%, transparent);
+  color: var(--scene-ink, var(--ml-color-text-primary));
+}
+
+.tierGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.75rem;
+}
+
+.tierCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.9rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--scene-border, var(--ml-color-border-subtle));
+  background: var(--ml-elev-0, var(--scene-surface-card));
+}
+
+.modalShell {
+  display: flex;
+  flex-direction: column;
+  background: var(--ml-elev-0, var(--scene-surface-card));
+  color: var(--scene-ink, var(--ml-color-text-primary));
+  border-radius: 1.25rem;
+  overflow: hidden;
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1.35rem;
+  border-bottom: 1px solid var(--scene-border, var(--ml-color-border-subtle));
+}
+
+.modalBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.15rem 1.35rem;
+}
+
+.fieldLabel {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--scene-ink-muted, var(--ml-color-text-muted));
+}
+
+.modalFooter {
+  padding: 0.9rem 1.35rem;
+  border-top: 1px solid var(--scene-border, var(--ml-color-border-subtle));
+  background: var(--scene-surface-card, var(--ml-elev-3));
+}
+
+.closeBtn {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--scene-ink-muted, var(--ml-color-text-muted));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.closeBtn:hover {
+  background: color-mix(in srgb, var(--scene-ink, var(--ml-color-text-primary)) 7%, transparent);
+}

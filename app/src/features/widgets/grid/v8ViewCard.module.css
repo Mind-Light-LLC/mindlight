@@ -1,0 +1,393 @@
+.viewRoot,
+.ganttWrap,
+.funnelWrap,
+.popupRoot,
+.popupSection,
+.shimmerStack {
+  display: flex;
+  flex-direction: column;
+}
+.viewRoot {
+  gap: 10px;
+  min-height: 0;
+  flex: 1;
+}
+.ganttWrap,
+.funnelWrap {
+  gap: 8px;
+  flex: 1;
+}
+.popupRoot {
+  gap: 16px;
+}
+.popupSection,
+.shimmerStack {
+  gap: 8px;
+}
+.reviewBar,
+.shareRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--wg-line-2);
+  background: var(--wg-glass);
+}
+.reviewCopy,
+.developingBadge,
+.ganttLabel {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--wg-ink);
+}
+.reviewActions,
+.developingBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.primaryBtn,
+.ghostBtn,
+.pillOption {
+  border-radius: 999px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.primaryBtn,
+.pillOption[aria-pressed='true'] {
+  border: 1px solid transparent;
+  background: var(--wg-accent-ink);
+  color: var(--wg-on-btn);
+}
+.ghostBtn,
+.pillOption {
+  border: 1px solid var(--wg-line-2);
+  background: var(--wg-card);
+  color: var(--wg-ink);
+}
+.groundedFoot {
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1px solid var(--wg-line);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--wg-soft);
+}
+
+.ganttBoard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px 0;
+}
+
+.ganttToday {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1.5px;
+  background: var(--wg-accent-ink);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.ganttRow {
+  display: grid;
+  grid-template-columns: minmax(96px, 34%) 1fr;
+  align-items: center;
+  gap: 10px;
+}
+
+.ganttMeta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ganttLabel,
+.ganttSub {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ganttSub {
+  font-size: 11px;
+  color: var(--wg-muted);
+}
+
+.ganttTrack,
+.funnelTrack {
+  border-radius: 999px;
+  background: var(--wg-glass);
+  border: 1px solid var(--wg-line);
+  overflow: hidden;
+}
+
+.ganttTrack {
+  position: relative;
+  height: 22px;
+}
+
+.ganttBar {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 8px;
+}
+
+.s1 {
+  background: var(--wg-s1);
+}
+.s2 {
+  background: var(--wg-s2);
+}
+.s3 {
+  background: var(--wg-s3);
+}
+.s4 {
+  background: var(--wg-s4);
+}
+
+.ganttAmt {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--wg-on-btn);
+  font-variant-numeric: tabular-nums;
+}
+
+.donutWrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+}
+
+.donutLegend {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.donutLegendRow,
+.funnelHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--wg-muted);
+}
+
+.donutLegendRow strong,
+.funnelHead strong {
+  color: var(--wg-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.funnelRow {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.funnelTrack {
+  height: 10px;
+}
+
+.funnelFill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--wg-accent-ink);
+}
+
+.developingCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid var(--wg-line-2);
+  background: var(--wg-card);
+}
+
+.developingHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.developingPrompt {
+  margin: 0;
+  font-size: 13px;
+  color: var(--wg-muted);
+}
+
+.developingBadgeError {
+  background: var(--wg-warn-soft);
+  color: var(--wg-warn);
+}
+.plainList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.stageText,
+.inlineBox {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.stageItem,
+.inlineBox {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--wg-line);
+  background: var(--wg-glass);
+  font-size: 12px;
+  color: var(--wg-muted);
+}
+.stageItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: var(--wg-card);
+}
+.stageItem[data-stage-status='active'] {
+  border-color: color-mix(in srgb, var(--wg-accent) 45%, var(--wg-line-2));
+  background: var(--wg-accent-soft);
+}
+.stageItem[data-stage-status='failed'],
+.inlineAlert {
+  border-color: color-mix(in srgb, var(--wg-warn) 45%, var(--wg-line-2));
+  background: var(--wg-warn-soft);
+  color: var(--wg-ink);
+}
+.inlineOk {
+  border-color: color-mix(in srgb, var(--wg-ok) 38%, var(--wg-line));
+  background: var(--wg-ok-soft);
+  color: var(--wg-ok);
+  font-weight: 600;
+}
+.stageDot {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 10.5px;
+  font-weight: 800;
+  background: var(--wg-well);
+}
+.stageItem[data-stage-status='active'] .stageDot {
+  background: var(--wg-accent-ink);
+  color: var(--wg-on-btn);
+}
+.stageItem[data-stage-status='done'] .stageDot,
+.stageItem[data-stage-status='failed'] .stageDot {
+  background: var(--wg-ok-soft);
+  color: var(--wg-ok);
+}
+.stageItem[data-stage-status='failed'] .stageDot {
+  background: var(--wg-warn-soft);
+  color: var(--wg-warn);
+}
+.pillGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.triggerBadge,
+.actionChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: var(--wg-accent-soft);
+  color: var(--wg-accent-deep);
+  border: 1px solid color-mix(in srgb, var(--wg-accent) 35%, var(--wg-line));
+  cursor: pointer;
+}
+.actionChip {
+  border-color: var(--wg-line);
+  background: var(--wg-glass);
+  color: var(--wg-muted);
+  cursor: default;
+}
+.levelFieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.levelLegend {
+  float: left;
+  padding: 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--wg-muted);
+}
+.taskRoot {
+  border-top: 2px solid var(--wg-accent, var(--ml-color-accent-gold));
+  padding-top: 10px;
+}
+.taskHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.taskTitle {
+  margin: 0;
+  font-family: var(--wg-display, 'Fraunces', Georgia, serif);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--wg-ink);
+}
+.cadencePill {
+  composes: triggerBadge;
+  cursor: default;
+}
+.authorityTrack {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--wg-line-2);
+  background: var(--wg-glass);
+}
+.primaryBtn:focus-visible,
+.ghostBtn:focus-visible,
+.pillOption:focus-visible,
+.triggerBadge:focus-visible {
+  outline: 2px solid var(--wg-accent);
+  outline-offset: 2px;
+}

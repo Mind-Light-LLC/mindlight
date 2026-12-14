@@ -1,0 +1,153 @@
+/* Both layers share one grid cell, so the stage is as tall as the taller one;
+   the "With Phil" layer is clipped from the left by the slider value. */
+.head {
+  composes: row from './meetPhil.module.css';
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px 40px;
+  margin-bottom: 22px;
+}
+.slider {
+  composes: stack from './meetPhil.module.css';
+  gap: 8px;
+  width: min(340px, 100%);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mp-muted);
+}
+.slider input {
+  width: 100%;
+  accent-color: var(--mp-gold);
+}
+.stage {
+  position: relative;
+  display: grid;
+  min-height: 560px;
+  margin-bottom: 22px;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid var(--mp-line);
+}
+.layer {
+  grid-area: 1 / 1;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 34px 40px;
+  background: #ece5d3;
+}
+.after {
+  composes: layer;
+  background: var(--mp-card);
+}
+.label {
+  composes: tag from './meetPhil.module.css';
+  margin-bottom: 22px;
+  font-size: 12px;
+  color: var(--mp-muted);
+}
+.notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  max-width: 760px;
+}
+.note {
+  padding: 16px;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 6px 16px -10px rgba(0, 0, 0, 0.35);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.note b {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 11px;
+  color: var(--mp-muted);
+  overflow-wrap: anywhere;
+}
+.note .alert {
+  color: var(--mp-rust);
+}
+.sticky {
+  border-radius: 4px;
+  background: #f7e27a;
+  font-size: 15px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+.afterInner {
+  composes: stack from './meetPhil.module.css';
+  gap: 16px;
+  max-width: 560px;
+  margin-left: auto;
+}
+.withHead {
+  composes: label row from './meetPhil.module.css';
+  margin: 0;
+  color: var(--mp-gold);
+}
+.greeting {
+  font:
+    400 clamp(22px, 3vw, 28px) / 1.2 'Fraunces',
+    serif;
+}
+.ready {
+  composes: stack from './meetPhil.module.css';
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ready li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(146, 112, 44, 0.18);
+  background: #ffffff;
+  font-size: 14.5px;
+}
+.ready li > span:nth-child(2) {
+  flex-grow: 1;
+  min-width: 0;
+}
+.pill {
+  composes: pill from './meetPhil.module.css';
+  padding: 4px 10px;
+  white-space: nowrap;
+  font-weight: 700;
+}
+.pillAsk {
+  color: #2a1f05;
+  background: rgba(212, 175, 55, 0.35);
+}
+.line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: #d4af37;
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.18);
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .stage {
+    min-height: 0;
+  }
+  .layer {
+    padding: 24px 20px;
+  }
+  .notes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+@media (max-width: 639px) {
+  .notes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

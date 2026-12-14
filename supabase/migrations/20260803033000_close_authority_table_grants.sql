@@ -1,0 +1,420 @@
+-- 20260803033000_close_authority_table_grants.sql
+-- SECURITY (CRITICAL): revoke the browser write grants on public.nonprofits,
+-- public.nonprofit_team and public.nonprofit_admins, and split the FOR ALL
+-- policy on public.nonprofits into the one verb it is actually used for.
+--
+-- PROPOSED. NOT APPLIED. Human-gated (ESCALATE-class: grants and RLS on the
+-- organization tables).
+-- APPLIED TO PRODUCTION. The two lines above were true when written and are kept
+-- for history. Confirmed 2026-08-03 by ledger (version 20260803033000) and BY
+-- OBJECT, which is the stronger proof:
+--   * on all three tables (nonprofits, nonprofit_team, nonprofit_admins)
+--     `authenticated` now holds SELECT and UPDATE only. INSERT, DELETE and
+--     TRUNCATE all read false through has_table_privilege. `anon` holds no
+--     write verb on any of the three.
+--   * the FOR ALL policy "Owners can manage their own nonprofit" is gone.
+-- 2026-08-03 is the confirmation date. The ledger has no applied-at column, so
+-- the date this was actually applied is not recoverable from it.
+--
+-- CAVEAT found while confirming, and the reason this header is not just "done":
+-- the policy this migration CREATES, "Owners can update their own nonprofit",
+-- does not exist under that name on production. It was absorbed. Its predicate
+-- survives as the trailing `OR owner_id = auth.uid()` branch inside
+-- `nonprofits_update_authenticated_norm`, and that policy's own comment names
+-- its sources:
+--
+--   normalized 2026-08-03, OR of: Admins have full control | Nonprofit owners
+--   and admins can update their org | Owners can update their own nonprofit
+--
+-- The absorber is 20260803044000_normalize_permissive_policies.sql, which reads
+-- pg_policy at execution time and builds names by interpolation
+-- (tablename || '_' || cmd || '_' || role || '_norm'). No literal grep for
+-- `nonprofits_update_authenticated_norm` finds it in this repo, which is a trap
+-- worth knowing: a dynamically named object cannot be traced back to its
+-- migration by search. Use the policy COMMENT, which that migration writes.
+--
+-- That file also shares this pair's other timestamp, 20260803044000, with
+-- 20260803044000_close_authority_grants_remainder.sql, and the ledger row for
+-- that version belongs to the remainder file. So the normalizer is applied on
+-- prod and can never be recorded. It is knowingly allowlisted in
+-- scripts/audit/migration_version_allowlist.json (owner dpujara@mindlight.studio,
+-- expires 2026-09-01) with a decision still owed.
+--
+-- The absorption is not cosmetic. It froze a PRE-FIX predicate in place, which
+-- is why 20260803044500 is applied and still ineffective. Read that file's
+-- header before touching RLS on this table.
+--
+-- This is SEC-06 on three tables at once. Same bug class as the profiles
+-- escalation closed by 20260731184000, different tables, and worse in one
+-- respect: on profiles the attacker had to delete their own row first, and on
+-- nonprofits they do not have to destroy anything at all. They create.
+--
+-- ---------------------------------------------------------------------------
+-- THE HOLE
+--
+-- Live, and re-introspected 2026-08-03 immediately before this file was
+-- written (project zdcbqrqriawuutsbambd):
+--
+--   anon AND authenticated both hold
+--     DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+--   on all three tables. (nonprofit_team lacks SELECT for anon. Otherwise the
+--   three sets are identical, and identical to service_role's.)
+--
+--   public.nonprofits carries
+--     policy "Owners can manage their own nonprofit"
+--       FOR ALL  TO PUBLIC
+--       USING      (owner_id = (select auth.uid()))
+--       WITH CHECK (owner_id = (select auth.uid()))
+--
+-- FOR ALL means INSERT is one of the verbs. So any signed-in user can run,
+-- straight from the browser with the publishable key:
+--
+--   insert into nonprofits (id, name, status, latitude, longitude, owner_id)
+--   values ('anything', 'Anything', 'active', 40.7, -74.0, auth.uid());
+--
+-- The WITH CHECK passes, because they named themselves owner. That single
+-- statement bypasses the entire Edge onboarding path: EIN verification, claim
+-- affiliation review, trial provisioning, and every other gate in
+-- nonprofit-api. Those gates are real and they are enforced. They are simply
+-- not on this road.
+--
+-- It does not stop at a row in a table. public.nonprofits carries
+-- tr_public_map_items_nonprofits, AFTER INSERT OR UPDATE OF (id, status,
+-- latitude, longitude, ...), which calls public_map_items_sync_from_nonprofit.
+-- That function is SECURITY DEFINER, so it writes public_map_items regardless
+-- of what the caller may touch, and its entire publish condition is:
+--
+--   IF r.status = 'active' AND public.public_map_coord_ok(latitude, longitude)
+--
+-- public_map_coord_ok only rejects nulls, out-of-range values and exactly
+-- (0,0). Both inputs are columns the attacker just supplied. The row is
+-- inserted into public_map_items with is_published = true and title = r.name.
+--
+-- So the reachable outcome is arbitrary attacker-controlled text and
+-- coordinates published on the public Giving Map, with no review, by anyone who
+-- can sign up. Test organizations reaching that map has already been a shipped
+-- incident once; this is the same destination by a shorter road, and this one
+-- is open to the public rather than to us.
+--
+-- Second stage, for completeness. public.nonprofit_admins carries
+--   policy "Org owners can insert admins"  FOR INSERT  TO PUBLIC
+--     WITH CHECK (nonprofit_id IN
+--                 (select id from nonprofits where owner_id = (select auth.uid())))
+-- Having minted an organization they own, the attacker satisfies that predicate
+-- and can enroll themselves, or anyone else, as an admin of it. Self-contained
+-- and self-serve from end to end.
+--
+-- ---------------------------------------------------------------------------
+-- WHY 20260731184000 DID NOT COVER THIS
+--
+-- It was scoped to one table. It revoked insert/delete/truncate on
+-- public.profiles and split that table's FOR ALL policy, and it did both
+-- correctly: authenticated now holds only SELECT and UPDATE on profiles, and
+-- has_table_privilege('authenticated','public.profiles','INSERT') is false on
+-- prod today. Nothing in it looked at any other table, and the identical grant
+-- shape sat on the three organization tables the whole time.
+--
+-- 20260731185500 is also NOT this fix, and the distinction matters because it
+-- is easy to assume it was. That migration IS applied to prod (verified by
+-- object below, not by ledger), and its trigger fires BEFORE INSERT on
+-- nonprofits. But it guards the wrong thing for this attack. Its INSERT branch
+-- is:
+--
+--   if new.owner_id is not null and new.owner_id is distinct from actor then
+--     raise exception 'Not authorized to create an organization owned by
+--                      another user'
+--
+-- It blocks creating an organization owned by SOMEBODY ELSE. Creating one owned
+-- by YOURSELF is explicitly permitted, and its own comment says so: "Creating
+-- your own organization is fine." That is exactly the attack. The ownership
+-- guard and this grant fix are orthogonal, and both are needed.
+--
+-- This is the composition rule in .claude/rules/security-truth.md, playing out
+-- a third time: a guard was assessed as sufficient because of what it was named
+-- rather than which verb and which predicate it actually covers.
+--
+-- ---------------------------------------------------------------------------
+-- WHY THIS IS SAFE, AND WHAT WAS CHECKED
+--
+-- Org creation is the one that would hurt to get wrong, so it was traced to
+-- the call site rather than assumed in either direction.
+--
+-- Every write reaching these tables from src/ goes through the @api barrel
+-- (api.create / update / upsert / delete in src/api/client/ApiClient.ts), which
+-- calls supabase.from(table) with the caller's JWT and is therefore subject to
+-- these grants. Enumerating every such call:
+--
+--   nonprofits
+--     api.create('nonprofits', submission)   src/api/domains/nonprofitIntake.ts:124
+--       -> nonprofitIntakeApi.createSubmission. DEAD. Grepping the whole repo
+--          (src, api, supabase) for "createSubmission" returns exactly one hit:
+--          its own definition. No component, hook, page or test calls it. The
+--          three live importers of nonprofitIntakeApi use only
+--          getJoiningOrganization, getPendingInvitation and acceptTeamJoin.
+--     api.delete('nonprofits', id)           src/api/domains/admin.ts:36
+--       -> adminApi.deleteNonprofit. DEAD. Only its own test and a .d.ts entry.
+--     api.upsert('nonprofits', ...)          src/api/domains/nonprofits.ts:330
+--       -> upsertNonprofit. Re-exported through the barrels, never called by any
+--          feature. Listed because upsert CAN insert, so it is the one helper
+--          that would newly fail if someone wired it to a create form. That is
+--          the correct outcome, not a regression: see below.
+--     api.update('nonprofits', ...)          src/api/domains/nonprofits.ts:193,
+--                                            localization.ts:45,
+--                                            DiscoveryTagsSection.tsx:55,
+--                                            ComplianceDocsSection.tsx:123
+--       -> LIVE, 11 UI call sites in total (public profile save, giving toggle,
+--          go-live gates, discovery presence draft, team settings, tags,
+--          compliance docs, the workspace-verification wizard). No Edge action
+--          exists for "update my org profile", so UPDATE is genuinely needed and
+--          is deliberately retained for authenticated.
+--     api.updateWhere('nonprofits', ...)     src/api/domains/nonprofits.ts:323
+--       -> updateNonprofitWhere. Its only caller is CanonicalActions
+--          .update_organization in src/api/domains/actions.ts:101, and
+--          executeAction itself has no caller outside the barrel re-exports.
+--          UPDATE anyway, so nothing turns on it.
+--
+--   nonprofit_team
+--     api.update('nonprofit_team', ...)      src/api/domains/team.ts:73
+--       -> teamApi.updateMember. LIVE, four UI call sites (RosterRow,
+--          EmployeeCardModal, useStaffWorkspaceSectionsAccess, PhilViewContent).
+--          UPDATE is retained.
+--     api.create('nonprofit_team', ...)      src/api/domains/team.ts:100
+--     api.delete('nonprofit_team', id)       src/api/domains/team.ts:75
+--       -> createTeamMember / removeMember. DEAD, both of them: only their own
+--          definitions, one vitest mock and .d.ts entries. Nothing in src/ adds
+--          or deletes a team row. Deactivating a member is an UPDATE of
+--          `status`, not a DELETE (EmployeeCardModal.tsx:54).
+--
+--   nonprofit_admins
+--     nothing. src/ reads it (api.query) and subscribes to it over realtime.
+--     It never writes it. Every write to nonprofit_admins in the codebase is in
+--     supabase/functions/nonprofit-api/index.ts (lines 471, 534, 907), all via
+--     getSupabaseClient(), which is built from SUPABASE_SERVICE_ROLE_KEY.
+--
+-- Where organizations are ACTUALLY created: three sites, all Edge, all
+-- service-role, all unaffected by a grant on anon or authenticated.
+--   supabase/functions/nonprofit-api/index.ts:1433   (verified EIN claim path)
+--   supabase/functions/nonprofit-api/index.ts:2310   (workspace shell creation)
+--   supabase/functions/create-managed-user/index.ts:101
+--   supabase/functions/scout/nonprofitUpsert.ts:185  (batch onboarding)
+-- The browser reaches all of them through api.invoke(...), never through
+-- PostgREST. There is no admin "create organization" form either: grepping src/
+-- for createNonprofit / newNonprofit / addNonprofit / createOrg returns nothing.
+--
+-- So: the product does NOT need a browser-side org-creation path, because it
+-- already has a server-side one that does the verification work. Revoking
+-- INSERT removes a bypass, not a feature. No SECURITY DEFINER RPC is required
+-- here; proposing one would re-implement nonprofit-api's gates in a second
+-- place and give the same bypass a friendlier name.
+--
+-- Could this lock out a legitimate flow? Checked, one role at a time:
+--   * anon: loses INSERT/UPDATE/DELETE/TRUNCATE on all three. It could never
+--     have used them. Every write policy on all three tables requires a
+--     non-null auth.uid(): the nonprofits predicates are owner_id =
+--     auth.uid(); can_manage_nonprofit_team_member opens with
+--     "if auth.uid() is null then return false"; the nonprofit_admins INSERT
+--     predicate resolves to an empty subquery. anon writes were already 100%
+--     denied by RLS. This only removes the grant sitting under that denial.
+--   * authenticated, nonprofits: keeps SELECT and UPDATE, which is every live
+--     path (org profile edits, tags, compliance docs, localization, Phil's
+--     staged actions). Loses INSERT/DELETE/TRUNCATE, all three dead in src/.
+--   * authenticated, nonprofit_team: keeps UPDATE, which is every live path
+--     (roster permissions, activate/deactivate, workspace tab access, Phil's
+--     first-run card). Loses INSERT/DELETE/TRUNCATE, none of which src/ uses.
+--   * authenticated, nonprofit_admins: keeps SELECT (the dashboard, the
+--     discovery profile sheet and the workspace realtime bus all read it).
+--     Loses writes it never performs.
+--   * platform admins are the `authenticated` Postgres role too, so they lose
+--     browser INSERT/DELETE on nonprofits as well. Stated plainly rather than
+--     glossed. No admin screen uses either verb, and org DELETE is already
+--     impossible on prod for an unrelated reason (tr_audit_nonprofits writes an
+--     FK-violating audit row). Admin org management runs through nonprofit-api.
+--   * service_role is untouched. Its grants are separate and it bypasses RLS,
+--     so every Edge function, cron job and migration keeps working unchanged.
+--
+-- The nonprofit_team judgment call, recorded because it is the one place a
+-- reviewer could reasonably land differently. Its write policies
+--   "Team managers can insert lower-tier members"  WITH CHECK
+--   "Team managers can delete lower-tier members"  USING
+-- are the only correctly written write policies in this set: both are gated on
+-- can_manage_nonprofit_team_member(nonprofit_id, profile_id, role), which
+-- rejects a null caller, rejects acting on yourself, resolves the actor's tier
+-- from nonprofit_team (or tier 0 from nonprofits.owner_id), and returns
+-- actor_tier < target_tier. That is a real authorization check, not the
+-- ownership tautology that makes the nonprofits INSERT exploitable. So for this
+-- table the grant is defense in depth rather than the only control, and keeping
+-- it would not have been indefensible.
+--
+-- It is revoked anyway, on three grounds:
+--   1. Nothing calls it. Two independent call-site traces agree that
+--      createTeamMember and removeMember have zero callers.
+--   2. The codebase already states the opposite convention as settled law.
+--      src/api/domains/nonprofitIntake.ts:128-134: "Acceptance MUST go through
+--      the SECURITY DEFINER RPC: RLS on nonprofit_team intentionally forbids
+--      self-inserts, so a client-side insert can never work here." Membership
+--      writes go through accept_team_invitation or through nonprofit-api. A
+--      definer RPC executes as its owner and does not consult the caller's table
+--      grants, so that live path is untouched by this revoke.
+--   3. A ratchet should fall as far as it honestly can.
+-- The cost is named rather than hidden: if roster add/remove is wired up later,
+-- teamApi.createTeamMember and teamApi.removeMember will fail with 42501, and
+-- the correct fix is a definer RPC or an Edge action, matching acceptTeamJoin,
+-- not restoring the grant.
+--
+-- TRUNCATE, on all three, from both roles. It is not reachable through
+-- PostgREST and no flow uses it, but it is also not subject to row level
+-- security at all, so it is the one verb where a policy cannot save us. It has
+-- no business being held by a browser role. Same reasoning as 20260731184000.
+--
+-- ---------------------------------------------------------------------------
+-- COMPOSITION WITH THE TRIGGERS ON public.nonprofits
+--
+-- There are FIVE, not three. Introspected live 2026-08-03:
+--   tr_enforce_nonprofit_owner_column  BEFORE INSERT OR UPDATE OR DELETE, ROW
+--   prevent_mass_delete_nonprofits     AFTER DELETE, STATEMENT (transition tbl)
+--   tr_audit_nonprofits                AFTER INSERT OR DELETE OR UPDATE, ROW
+--   tr_public_map_items_nonprofits     AFTER INSERT OR UPDATE OF <cols>, ROW
+--   (plus the trigger set on nonprofit_team and nonprofit_admins, none of which
+--    this migration touches)
+--
+-- This migration creates no trigger and no function, and performs no DML. It
+-- changes grants and one policy. Grants and policies are evaluated before a row
+-- is ever presented to a trigger, so there is no ordering question to resolve
+-- and nothing for the five to compete with. A revoked INSERT fails at
+-- permission-check time; the BEFORE trigger never runs, and no AFTER trigger
+-- fires, so no audit row is written for a write that never happened.
+--
+-- The two known-hostile triggers stay strictly better off. prevent_mass_delete
+-- and tr_audit_nonprofits are documented in .claude/rules/supabase.md as
+-- blocking legitimate deletes; this migration removes DELETE from the browser
+-- roles, so it can only reduce the number of statements that reach them. The
+-- disable/enable workaround in that file is deliberately NOT used: it exists
+-- for migrations performing DML on public.nonprofits, this one performs none,
+-- and disabling a trigger it does not need would only open a window.
+--
+-- ---------------------------------------------------------------------------
+-- VERIFIED ON THE LIVE DATABASE, 2026-08-03, BEFORE WRITING
+--   1. role_table_grants: the seven-privilege set on all three tables for both
+--      anon and authenticated, exactly as described above.
+--   2. pg_policy + pg_get_expr (polqual AND polwithcheck) on all three tables:
+--      "Owners can manage their own nonprofit" is polcmd='*', polroles=NULL
+--      (PUBLIC), both expressions "(owner_id = ( SELECT auth.uid() AS uid))".
+--   3. profiles INSERT for authenticated is now false, so 20260731184000 IS
+--      applied and this migration must not re-fix it.
+--   4. tr_enforce_nonprofit_owner_column EXISTS on prod and its live
+--      pg_get_functiondef matches 20260731185500 byte for byte. That migration
+--      is APPLIED, contrary to its own "NOT APPLIED" header. All four of the
+--      2026-07-31 security migrations are present in the ledger AND by object.
+--   5. public_map_items_sync_from_nonprofit is SECURITY DEFINER and gates only
+--      on status='active' AND public_map_coord_ok(latitude, longitude).
+--   6. can_manage_nonprofit_team_member returns false for a null auth.uid().
+--   7. Authority-table counts, from the SEC-01 and SEC-06 detector SQL in
+--      scripts/audit/securityDetectors.mjs run verbatim against prod:
+--      SEC-01 = 6, SEC-06 = 18, matching security_posture_baseline.json exactly.
+--   8. Live data at time of writing: 6 nonprofits (1 with an owner), 4
+--      nonprofit_admins rows, 7 nonprofit_team rows, 4 published map rows.
+--      Small enough that every consequence below is checkable by hand.
+-- ---------------------------------------------------------------------------
+
+begin;
+
+-- A. The browser roles never needed these.
+--    anon cannot satisfy a single write predicate on any of the three, so it
+--    loses every write verb. authenticated keeps exactly what src/ uses.
+
+-- nonprofits: SELECT and UPDATE are live. INSERT is the escalation, DELETE is
+-- dead code, TRUNCATE is unpoliceable by RLS.
+revoke insert, delete, truncate on public.nonprofits from authenticated;
+revoke insert, delete, truncate, update on public.nonprofits from anon;
+
+-- nonprofit_team: UPDATE is live and stays. Membership add/remove is already
+-- the definer RPC's job (accept_team_invitation) and nonprofit-api's, and a
+-- definer does not consult the caller's grants.
+revoke insert, delete, truncate on public.nonprofit_team from authenticated;
+revoke insert, delete, truncate, update on public.nonprofit_team from anon;
+
+-- nonprofit_admins: src/ never writes this table. Every writer is nonprofit-api
+-- under the service-role key.
+revoke insert, delete, truncate on public.nonprofit_admins from authenticated;
+revoke insert, delete, truncate, update on public.nonprofit_admins from anon;
+
+-- B. Split the FOR ALL policy into the verb it is actually used for.
+--    FOR ALL silently carried INSERT and DELETE. UPDATE is the only verb this
+--    policy was ever needed for, and even that is now belt and braces: the org
+--    edit paths are already served by "Nonprofit owners and admins can update
+--    their org" and "Owners can update their own intake data". It is kept
+--    explicit so an owner who is neither listed in nonprofit_admins nor holding
+--    a pending_owner_id claim is not silently cut off from their own row.
+--
+--    No replacement SELECT policy is created, deliberately. Unlike profiles,
+--    public.nonprofits already has "Anyone can view nonprofits" USING (true) to
+--    PUBLIC, so owner reads are covered and a second read policy would be
+--    duplicate surface. Nothing here narrows read access.
+drop policy if exists "Owners can manage their own nonprofit" on public.nonprofits;
+
+create policy "Owners can update their own nonprofit"
+  on public.nonprofits for update to authenticated
+  using (owner_id = (select auth.uid()))
+  with check (owner_id = (select auth.uid()));
+
+commit;
+
+-- NOT changed here, on purpose, and recorded so it is not mistaken for an
+-- oversight:
+--
+--  * "Org owners can insert admins" on nonprofit_admins is left in place even
+--    though the revoked INSERT grant makes it unreachable from the browser. The
+--    grant is the more fundamental control (SEC-06's own rationale: table grants
+--    sit UNDER row level security), the first link of the chain is now broken at
+--    nonprofits, and dropping a policy the product may yet wire up is a product
+--    decision rather than a security one. If the grant is ever restored, this
+--    policy is live again: that is the tripwire to remember.
+--  * "Admins have full control" on nonprofits is still FOR ALL to authenticated
+--    using is_admin(). It is one of the six SEC-01 findings and wants its own
+--    change; note that is_admin() returns NULL, not false, for a caller with no
+--    profiles row, which is pre-existing defense-in-depth debt.
+--  * The nonprofits UPDATE policy still filters nonprofit_admins by user_id with
+--    no status test, so a revoked or pending admin row still confers UPDATE.
+--    Carried forward from 20260731185500's header; all 4 live rows are 'active'.
+--
+-- Expected posture movement (npm run security:posture):
+--   SEC-01  6 -> 5   ("Owners can manage their own nonprofit" is dropped)
+--   SEC-06 18 -> 12  (all 6 (table, role) pairs on these three tables clear)
+-- The remaining 12 are the same bug class on six other authority tables:
+-- campaign_tasks, grant_milestones, nonprofit_board, nonprofit_invitations,
+-- team_assignments, volunteer_people. Out of scope for this cell, named so the
+-- next person does not have to rediscover the list.
+-- Run with --update-baseline AFTER applying, never before. The ratchet may only
+-- fall, and it must reflect the database rather than the intention.
+--
+-- Post-apply verification (run all eight):
+--   1. As a signed-in non-admin user, from the browser client:
+--        insert into nonprofits (id, name, status, latitude, longitude, owner_id)
+--        values ('pwn','Pwn','active',40.7,-74.0,auth.uid());
+--      -> 42501 permission denied for table nonprofits
+--   2. Same user: select count(*) from public_map_items where title = 'Pwn';
+--      -> 0. Nothing was published.
+--   3. Same user, on an org they own: update nonprofits set description = 'x'
+--      -> succeeds. Org profile editing is intact.
+--   4. An org admin (in nonprofit_admins, not the owner) can still edit the org,
+--      and still CANNOT take owner_id (20260731185500 still holds, unchanged).
+--   5. Team management still works: a manager can still edit a lower-tier
+--      member's role, capabilities, status and workspace tabs (UPDATE retained),
+--      and accepting an invitation through /onboarding?token= still creates the
+--      nonprofit_team row via the accept_team_invitation definer RPC.
+--   6. Onboarding end to end through Edge: nonprofit-api submit-claim /
+--      accept-join-invite still provisions an organization, and create-managed-user
+--      still creates one with its owner set. Service role is unaffected.
+--   7. Read paths: the dashboard, the discovery profile sheet and the workspace
+--      realtime bus still read nonprofit_admins and nonprofit_team.
+--   8. Re-run the grant probe and confirm the intended end state:
+--        select grantee, string_agg(privilege_type, ', ' order by privilege_type)
+--        from information_schema.role_table_grants
+--        where table_schema='public'
+--          and table_name in ('nonprofits','nonprofit_team','nonprofit_admins')
+--          and grantee in ('anon','authenticated')
+--        group by grantee, table_name order by table_name, grantee;
+--      -> anon holds only REFERENCES/SELECT/TRIGGER (and no SELECT at all on
+--         nonprofit_team); authenticated holds exactly
+--         REFERENCES/SELECT/TRIGGER/UPDATE on all three. No INSERT, no DELETE,
+--         no TRUNCATE for either browser role on any of the three.

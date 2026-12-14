@@ -1,0 +1,3697 @@
+.shell {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 44%, rgba(32, 78, 64, 0.22), transparent 42%),
+    linear-gradient(135deg, #020302 0%, #070807 48%, #020302 100%);
+  color: #f5efe0;
+  font-family: Manrope, system-ui, sans-serif;
+
+  /* Map-chrome translucency: re-tune the shared glass tokens for every panel
+     floating over the globe (search pill, mode toggle, auth pill, hover
+     preview, events note, tour card) so the satellite surface reads through.
+     Lower bg alpha + slightly stronger blur keeps the text legible. Scoped to
+     the map shell so dashboard / Phil / marketing glass keeps the shared
+     defaults from discoveryGlassSurfaces.css. */
+  --discovery-glass-bg: rgba(8, 10, 9, 0.55);
+  --discovery-glass-blur: blur(30px);
+}
+
+.standalone {
+  height: 100vh;
+}
+
+.homepage {
+  height: 100vh;
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
+  overscroll-behavior-y: auto;
+  background: transparent;
+}
+
+/* Phase 5 — staggered chrome assembly.
+   Each homepage chrome element defines its own --c-start and --c-window, then derives a
+   per-element 0→1 reveal value from the shell's --chrome-progress. The same eased value drives
+   both opacity and a directional translate so pieces slide into their final positions. */
+
+.homepage .sidebar,
+.homepage .floatingSearch,
+.homepage .modeToggle,
+.homepage .hoverPreview,
+.homepage .selectedDock {
+  pointer-events: var(--map-chrome-pointer-events, auto);
+  transition:
+    opacity 320ms cubic-bezier(0.2, 0.7, 0.1, 1),
+    transform 380ms cubic-bezier(0.2, 0.7, 0.1, 1);
+  will-change: opacity, transform;
+}
+
+/* Sidebar — first to arrive, slides in from the left. */
+.homepage .sidebar {
+  --c-start: 0;
+  --c-window: 0.32;
+  --c-reveal: clamp(0, calc((var(--chrome-progress, 1) - var(--c-start)) / var(--c-window)), 1);
+  opacity: var(--c-reveal);
+  transform: translateX(calc((1 - var(--c-reveal)) * -22px));
+}
+
+/* Floating search bar — drops from above. */
+.homepage .floatingSearch {
+  --c-start: 0.28;
+  --c-window: 0.36;
+  --c-reveal: clamp(0, calc((var(--chrome-progress, 1) - var(--c-start)) / var(--c-window)), 1);
+  opacity: var(--c-reveal);
+  transform: translateX(-50%) translateY(calc((1 - var(--c-reveal)) * -26px));
+}
+
+/* Mode toggle — last to assemble, rises from the bottom. */
+.homepage .modeToggle {
+  --c-start: 0.55;
+  --c-window: 0.4;
+  --c-reveal: clamp(0, calc((var(--chrome-progress, 1) - var(--c-start)) / var(--c-window)), 1);
+  opacity: var(--c-reveal);
+  transform: translateX(-50%) translateY(calc((1 - var(--c-reveal)) * 24px));
+}
+
+/* Hover preview + selected dock — only useful once the world is interactive.
+   The preview itself uses transform: translateX(-50%) for centering, so the
+   homepage entrance reveal layers its Y translate on top via translate3d's
+   ability to compose with the X-centered base transform. */
+.homepage .hoverPreview {
+  --c-start: 0.6;
+  --c-window: 0.34;
+  --c-reveal: clamp(0, calc((var(--chrome-progress, 1) - var(--c-start)) / var(--c-window)), 1);
+  opacity: var(--c-reveal);
+  transform: translateX(-50%) translateY(calc((1 - var(--c-reveal)) * 18px));
+}
+
+.homepage .selectedDock {
+  --c-start: 0.6;
+  --c-window: 0.34;
+  --c-reveal: clamp(0, calc((var(--chrome-progress, 1) - var(--c-start)) / var(--c-window)), 1);
+  opacity: var(--c-reveal);
+  transform: translateY(calc((1 - var(--c-reveal)) * 18px));
+}
+
+.mapLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+}
+
+.mapLayer > * {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+}
+
+/*
+ * Edge vignette over the satellite globe. The original overlay slammed the
+ * map with ~78% black at the corners + a heavy left-side gradient, which
+ * crushed every continent into a dark silhouette. Toning it way down keeps
+ * the cinematic frame (so the chrome still reads against a darker edge)
+ * while letting the actual satellite color — greens, ochres, ocean blues —
+ * show through.
+ */
+.mapLayer::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 0%,
+    transparent 60%,
+    rgba(0, 0, 0, 0.14) 85%,
+    rgba(0, 0, 0, 0.38) 100%
+  );
+}
+
+/*
+ * Homepage hero keeps a stronger vignette so the round globe blends into
+ * the space-themed background of the rest of the marketing page. The
+ * standalone /map uses the lighter overlay above so the user can read the
+ * actual continent colors while interacting.
+ */
+.homepage .mapLayer::after {
+  background: radial-gradient(
+    circle at center,
+    transparent 0%,
+    rgba(0, 0, 0, 0.18) 58%,
+    rgba(0, 0, 0, 0.7) 100%
+  );
+}
+
+.sidebar {
+  position: absolute;
+  /* Logical inset so the sidebar mirrors to the right under dir="rtl". */
+  inset-block: 1rem;
+  inset-inline-start: 1rem;
+  z-index: 4;
+  width: 17rem;
+  overflow: hidden auto;
+  border: 1px solid rgba(212, 175, 55, 0.14);
+  border-radius: 18px;
+  /* Translucent enough for the globe to read through; the heavier blur keeps
+     the small filter labels legible over bright satellite terrain. */
+  background: rgba(2, 2, 2, 0.62);
+  box-shadow: 0 26px 80px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+}
+
+.sidebarBrand {
+  display: flex;
+  flex-direction: row;
+  gap: 0.75rem;
+  align-items: center;
+  min-height: 4.5rem;
+  padding: 1rem 0.95rem 0.9rem;
+  border-bottom: 1px solid rgba(245, 239, 224, 0.08);
+}
+
+.brandMark {
+  display: grid;
+  flex-shrink: 0;
+  width: 2.85rem;
+  height: 2.85rem;
+  place-items: center;
+  border-radius: 0.6rem;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.brandMark img {
+  width: 2.05rem;
+  height: 2.05rem;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.brandTitle {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 1000;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.sidebarSearch {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+  margin: 0.75rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid rgba(245, 239, 224, 0.08);
+  border-radius: 0.65rem;
+  background: rgba(255, 255, 255, 0.045);
+  color: rgba(245, 239, 224, 0.58);
+}
+
+.sidebarSearch input,
+.searchPill input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  /* Manrope, bold, slightly larger than the surrounding chrome — the search
+     bar is the primary CTA on /map so its tone-of-voice deserves a heavier
+     hand than the rest of the floating UI. */
+  font-family:
+    'Manrope',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.005em;
+  outline: none;
+}
+
+.searchPill input::placeholder {
+  color: rgba(255, 255, 255, 0.8);
+  font-family:
+    'Manrope',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  opacity: 1; /* Firefox dims placeholders by default; cancel that. */
+}
+
+.menuSection {
+  padding: 0.25rem 0.6rem 0.7rem;
+}
+
+.menuSectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: calc(100% - 0.9rem);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  margin: 0.7rem 0.45rem 0.35rem;
+  color: #d4af37;
+  font-family: inherit;
+  font-size: 0.54rem;
+  font-weight: 1000;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-align: start;
+  transition: color 150ms ease;
+}
+
+.menuSectionHeader:hover {
+  color: #fff;
+}
+
+.menuSectionContent {
+  display: grid;
+  gap: 0.18rem;
+}
+
+.menuItem {
+  display: flex;
+  gap: 0.52rem;
+  align-items: flex-start;
+  width: 100%;
+  border: 0;
+  border-radius: 0.55rem;
+  background: transparent;
+  color: rgba(245, 239, 224, 0.72);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 0.46rem 0.48rem;
+  text-align: start;
+  transition:
+    background 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.menuItem:hover {
+  background: rgba(212, 175, 55, 0.1);
+  color: #fff;
+  transform: translateX(2px);
+}
+
+.menuItemActive {
+  background: rgba(212, 175, 55, 0.2);
+  color: #d4af37;
+}
+
+/* Language switcher row in the sidebar footer. */
+.sidebarLanguageRow {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 0.5rem;
+}
+
+/* Mirror the menu-item hover nudge under right-to-left locales. */
+[dir='rtl'] .menuItem:hover {
+  transform: translateX(-2px);
+}
+
+.menuItemText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.menuItemHint {
+  color: rgba(245, 239, 224, 0.45);
+  font-size: 0.56rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.sidebarFooter {
+  position: sticky;
+  bottom: 0;
+  padding-bottom: 0.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.75rem;
+  background: linear-gradient(180deg, transparent, rgba(2, 2, 2, 0.88) 28%);
+  color: rgba(245, 239, 224, 0.58);
+  font-size: 0.62rem;
+}
+
+.sidebarFooterRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.62rem;
+}
+
+/* Phase 9 — geographic zoom dial inside the sidebar. */
+.zoomDial {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.45rem 0.6rem 0.6rem;
+  padding: 0.6rem 0.55rem;
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  border-radius: 0.85rem;
+  background: rgba(212, 175, 55, 0.06);
+}
+
+.zoomDialButtons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.32rem;
+}
+
+.zoomDialButton {
+  display: inline-flex;
+  gap: 0.32rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 0.4rem;
+  border: 1px solid rgba(245, 239, 224, 0.12);
+  border-radius: 0.55rem;
+  background: rgba(0, 0, 0, 0.45);
+  color: rgba(245, 239, 224, 0.78);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.6rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition:
+    background 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease;
+}
+
+.zoomDialButton:hover {
+  background: rgba(212, 175, 55, 0.16);
+  color: #fff;
+  border-color: rgba(212, 175, 55, 0.4);
+}
+
+.zoomDialActive {
+  background: rgba(212, 175, 55, 0.85) !important;
+  color: #050505 !important;
+  border-color: rgba(212, 175, 55, 0.95) !important;
+}
+
+.zoomDialStatePicker {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.62rem;
+  color: rgba(245, 239, 224, 0.7);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+
+.zoomDialHint {
+  margin: 0;
+  color: rgba(245, 239, 224, 0.55);
+  font-size: 0.6rem;
+}
+
+.zoomDialReset {
+  border: 0;
+  background: transparent;
+  color: #d4af37;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.6rem;
+  font-weight: 900;
+  text-decoration: underline;
+}
+
+.sidebarFooterRow button,
+.sidebarFooter button,
+.previewButton {
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  border-radius: 999px;
+  background: rgba(212, 175, 55, 0.12);
+  color: #d4af37;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 900;
+  padding: 0.3rem 0.62rem;
+}
+
+.floatingSearch {
+  position: absolute;
+  top: 4.2rem;
+  left: 50%;
+  z-index: 20;
+  /* Widened from 32rem to make room for the add-a-nonprofit coin that now sits
+     inside this block; the pill itself keeps its old width. */
+  width: min(35rem, calc(100vw - 36rem));
+  transform: translateX(-50%);
+}
+
+/* Pill + add-a-nonprofit coin on one line. The coin used to render in normal
+   flow at the top-left of the shell, where the sidebar covered it.
+   flex-start rather than center so the coin stays level with the pill when the
+   results panel grows the column below it. */
+.searchRow {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+}
+
+/* Pill + its results panel share one column, so the panel lines up with the
+   input rather than running under the coin. */
+.searchColumn {
+  flex: 1;
+  min-width: 0;
+}
+
+/* The pill is a slab of dark glass (founder direction 2026-09-14): darker than
+   the panel token, thicker at the rim, and on Blink the basemap labels behind it
+   stretch through the edge like print under a lens. Three layers make it:
+
+   1. A radial tint, deepest at the centre where the visitor's own words sit,
+      thinning toward the rim so what is behind still reads through the edge.
+   2. The rim: an inset top light, a bottom shade, and a hairline inner ring,
+      which is what makes it read as thickness rather than as a darker rectangle.
+   3. The lens, below under [data-lens='refract']: an SVG displacement map on the
+      BACKDROP (`#discovery-lens-refraction`, mounted by DiscoveryFloatingSearch),
+      gated by engine in utils/lensRefraction.ts. Every other engine keeps the
+      shared frost from .discoveryGlassPanel, so the fallback is this same pill
+      minus the stretch, never a different pill. */
+.searchPill {
+  position: relative;
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  /* Logical padding so the search-icon inset mirrors under dir="rtl". */
+  padding-block: 0.82rem;
+  padding-inline: 1.05rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.42) !important;
+  /* Clips the specular sheen to the pill. The results panel is a sibling, so it
+     is unaffected, and box-shadow is never clipped by overflow. */
+  overflow: hidden;
+  /* Sized to the pill (60% of its width, 66% of its height as radii) so the
+     tint thins along ALL four edges, not only the rounded ends: the top and
+     bottom edges are where the basemap labels cross, and they are where the
+     lens below stretches them. The core under the visitor's words stays dark. */
+  background: radial-gradient(
+    60% 66% at 50% 50%,
+    rgba(3, 5, 4, 0.9) 0%,
+    rgba(3, 5, 4, 0.87) 52%,
+    rgba(5, 8, 7, 0.5) 100%
+  ) !important;
+  /* Hazy gold aura outside, the rim light inside. Literal values rather than the
+     shared shadow token because the inset stack IS the rim of this one control. */
+  box-shadow:
+    0 0 12px rgba(212, 175, 55, 0.25),
+    0 0 28px rgba(212, 175, 55, 0.18),
+    0 0 54px rgba(212, 175, 55, 0.1),
+    0 24px 64px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.045),
+    inset 0 -12px 26px rgba(0, 0, 0, 0.38);
+  transition:
+    box-shadow 220ms ease,
+    border-color 220ms ease;
+}
+
+/* Specular sheen across the upper half: the light on the glass, not in it. */
+.searchPill::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 0;
+  height: 54%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.04) 58%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+}
+
+/* The icon, the input and the chips ride above the sheen. */
+.searchPill > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* The lens. `url()` first so the stretch happens BEFORE the blur, and the blur
+   stays slight so the stretched labels are still labels rather than smears.
+   Blink only, by the data-lens gate; see the block comment above. */
+.floatingSearch[data-lens='refract'] .searchPill {
+  backdrop-filter: url('#discovery-lens-refraction') blur(1.4px) saturate(1.55) brightness(1.06);
+  -webkit-backdrop-filter: url('#discovery-lens-refraction') blur(1.4px) saturate(1.55)
+    brightness(1.06);
+}
+
+/* The filter definitions the lens references. Rendered (not display: none) so
+   the reference resolves, but sized to nothing so it takes no room. */
+.lensDefs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.searchPillIcon {
+  flex-shrink: 0;
+  color: #d4af37;
+}
+
+/* The browser's own search clear glyph is a light square that reads as damage on
+   dark gold glass. Suppress it and render .searchPillClear in its place. */
+.searchPill input::-webkit-search-cancel-button,
+.searchPill input::-webkit-search-decoration {
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+/* Two-class selector on purpose: the generic `.searchPill button` rule below
+   carries padding + font sizing for the Ask Phil chip, and its (0,1,1)
+   specificity would otherwise squeeze this 22px icon button's glyph to zero
+   width. */
+.searchPill .searchPillClear {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(245, 239, 224, 0.1);
+  color: rgba(245, 239, 224, 0.66);
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    color 160ms ease;
+}
+
+.searchPill .searchPillClear svg {
+  flex-shrink: 0;
+}
+
+.searchPill .searchPillClear:hover {
+  background: rgba(212, 175, 55, 0.2);
+  color: #d4af37;
+}
+
+/* Matches for the current query, named and clickable.
+   Search filtered the feed but never moved the camera, and the canvas only
+   mounts pins inside the viewport, so a match on the far side of the globe
+   produced a count in the sidebar and an empty planet. This panel is the
+   evidence that was missing. */
+.searchResults {
+  margin-top: 0.55rem;
+  padding: 0.4rem;
+  max-height: min(24rem, 48vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.searchResultRow {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  width: 100%;
+  padding: 0.5rem 0.55rem;
+  border: 0;
+  border-radius: 0.7rem;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  transition: background 150ms ease;
+}
+
+.searchResultRow:hover,
+.searchResultRow:focus-visible {
+  background: rgba(212, 175, 55, 0.13);
+  outline: none;
+}
+
+.searchResultFace {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  overflow: hidden;
+  border: 1.5px solid;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.42);
+  font-size: 0.52rem;
+  font-weight: 1000;
+  letter-spacing: 0.04em;
+}
+
+.searchResultFace img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.searchResultText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.searchResultName {
+  display: flex;
+  gap: 0.3rem;
+  align-items: center;
+  overflow: hidden;
+  color: #f5efe0;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.searchResultName svg {
+  flex-shrink: 0;
+  color: #d4af37;
+}
+
+.searchResultPlace {
+  display: flex;
+  gap: 0.24rem;
+  align-items: center;
+  color: rgba(245, 239, 224, 0.56);
+  font-size: 0.64rem;
+  font-weight: 600;
+}
+
+.searchResultsEmpty,
+.searchResultsOverflow {
+  margin: 0;
+  padding: 0.7rem 0.6rem;
+  color: rgba(245, 239, 224, 0.55);
+  font-size: 0.66rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.searchResultsOverflow {
+  border-top: 1px solid var(--discovery-glass-border-inner);
+  font-size: 0.6rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.searchPill:focus-within {
+  border-color: rgba(212, 175, 55, 0.75) !important;
+  box-shadow:
+    0 0 18px rgba(212, 175, 55, 0.4),
+    0 0 36px rgba(212, 175, 55, 0.28),
+    0 0 72px rgba(212, 175, 55, 0.15),
+    0 24px 64px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05),
+    inset 0 -12px 26px rgba(0, 0, 0, 0.38);
+}
+
+.searchPill button,
+.donateToday,
+.promptChips button {
+  display: inline-flex;
+  gap: 0.38rem;
+  align-items: center;
+  white-space: nowrap;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.64rem;
+  font-weight: 1000;
+  letter-spacing: 0.08em;
+  padding: 0.5rem 0.72rem;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.searchPill button {
+  background: rgba(245, 239, 224, 0.08);
+  color: rgba(245, 239, 224, 0.78);
+}
+
+.donateToday {
+  background: #d4af37;
+  color: #050505;
+}
+
+.promptChips {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.promptChips button {
+  border: 1px solid rgba(212, 175, 55, 0.16);
+  background: rgba(0, 0, 0, 0.5);
+  color: rgba(245, 239, 224, 0.76);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.mapCoverageFootnote {
+  margin: 0.62rem auto 0;
+  padding: 0 0.85rem;
+  max-width: 36rem;
+  text-align: center;
+  font-size: 0.58rem;
+  line-height: 1.45;
+  color: rgba(245, 239, 224, 0.58);
+}
+
+.mapCoverageFootnoteSidebar {
+  text-align: left;
+  padding: 0;
+  margin: 0.12rem 0 0;
+  max-width: none;
+  font-size: 0.58rem;
+  line-height: 1.45;
+  color: rgba(245, 239, 224, 0.55);
+}
+
+.mapTopRightChrome {
+  position: absolute;
+  top: 1.25rem;
+  right: 1rem;
+  z-index: 6;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 0.45rem;
+  pointer-events: auto;
+}
+
+/* The canvas fills its host, always.
+
+   Mapbox writes the canvas CSS size as inline pixels and only rewrites it on
+   `map.resize()`. `attachMapContainerResize` defers that call until the
+   container stops changing size, because resizing per frame reallocates the
+   WebGL buffer and strobes the globe (see the header of
+   `utils/mapContainerResize.ts`). Between the container moving and the settle
+   firing, the canvas would otherwise sit at its old pixel size and the backdrop
+   would show through the difference, which is the strip observed on 2026-08-05.
+
+   Pinning it to 100% makes that window scale the last painted frame instead.
+   `!important` is load-bearing: it is beating an inline style, so no selector
+   wins on specificity alone. The canvas CSS size is presentational only, and
+   Mapbox reads neither it nor its own inline value back (camera math uses the
+   container box, pointer math the canvas CONTAINER), so overriding it changes
+   nothing the map computes. */
+.canvasHost :global(.mapboxgl-canvas) {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Mapbox zoom (+/-) controls: the stock white boxes are the most opaque chrome
+   on the map. Skin them with the shared discovery glass tokens so they match
+   the rest of the floating chrome. Scoped to the map shell so any other Mapbox
+   instance in the app keeps the stock controls. */
+.shell :global(.mapboxgl-ctrl-group) {
+  border: 1px solid var(--discovery-glass-border);
+  border-radius: 999px;
+  background: var(--discovery-glass-bg);
+  backdrop-filter: var(--discovery-glass-blur);
+  -webkit-backdrop-filter: var(--discovery-glass-blur);
+  box-shadow: var(--discovery-glass-shadow);
+  overflow: hidden;
+}
+
+.shell :global(.mapboxgl-ctrl-group) button {
+  background: transparent;
+}
+
+.shell :global(.mapboxgl-ctrl-group) button + button {
+  border-top: 1px solid var(--discovery-glass-border-inner);
+}
+
+.shell :global(.mapboxgl-ctrl-group) button:not(:disabled):hover {
+  background-color: rgba(212, 175, 55, 0.14);
+}
+
+/* Mapbox draws the +/- glyphs as dark background-image SVGs; flip them to a
+   soft warm white so they read on the dark glass. */
+.shell :global(.mapboxgl-ctrl-icon) {
+  filter: brightness(0) invert(0.94);
+}
+
+/* Mapbox wordmark + attribution: recede, do not disappear.
+   Mapbox's terms of service require the wordmark and attribution to stay
+   visible and clickable on a map served with their tiles, so this is a
+   prominence change and not a removal: the mark drops to a dim monochrome
+   watermark that sits under the globe's own light, shrinks slightly, and
+   returns to full strength on hover or keyboard focus. Do not replace this
+   with `display: none` — that is a licence violation, not a design choice. */
+.shell :global(.mapboxgl-ctrl-bottom-left) {
+  z-index: 1;
+}
+
+.shell :global(.mapboxgl-ctrl-logo) {
+  opacity: 0.26;
+  transform: scale(0.82);
+  transform-origin: bottom left;
+  filter: grayscale(1) brightness(1.6);
+  transition:
+    opacity 220ms ease,
+    filter 220ms ease;
+}
+
+.shell :global(.mapboxgl-ctrl-logo:hover),
+.shell :global(.mapboxgl-ctrl-logo:focus-visible) {
+  opacity: 0.95;
+  filter: none;
+}
+
+.shell :global(.mapboxgl-ctrl-attrib) {
+  background: transparent;
+  opacity: 0.3;
+  font-size: 0.6rem;
+  transition: opacity 220ms ease;
+}
+
+.shell :global(.mapboxgl-ctrl-attrib:hover),
+.shell :global(.mapboxgl-ctrl-attrib:focus-within) {
+  opacity: 0.9;
+}
+
+.mapAuthWrap {
+  position: relative;
+  top: auto;
+  right: auto;
+  z-index: auto;
+  pointer-events: auto;
+}
+
+.mapAuthCluster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  justify-content: flex-end;
+  max-width: 280px;
+}
+
+.mapAuthButton,
+.mapAuthButtonSecondary {
+  display: inline-flex;
+  gap: 0.45rem;
+  align-items: center;
+  padding: 0.52rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-family: Manrope, sans-serif;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  color: #d4af37;
+  cursor: pointer;
+}
+
+.mapAuthButton {
+  /* discoveryGlassPanel when signed out */
+  border: 1px solid var(--discovery-glass-border, rgba(212, 175, 55, 0.22));
+}
+
+.mapAuthButtonIcon {
+  flex-shrink: 0;
+  color: #d4af37;
+}
+
+.mapAuthButtonSecondary {
+  border: 1px solid rgba(245, 239, 224, 0.15);
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.mapAuthButtonSecondary {
+  border-color: rgba(245, 239, 224, 0.15);
+  color: rgba(245, 239, 224, 0.85);
+}
+
+.mapAuthButtonGhost {
+  padding: 0.45rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  border: none;
+  background: transparent;
+  color: rgba(245, 239, 224, 0.45);
+  cursor: pointer;
+}
+
+.modeToggle {
+  position: absolute;
+  bottom: 1.35rem;
+  left: 50%;
+  z-index: 5;
+  display: flex;
+  gap: 0.28rem;
+  padding: 0.4rem;
+  border-radius: 999px;
+  transform: translateX(-50%);
+  /* discoveryGlassPanel supplies bg, blur, border, shadow */
+}
+
+.modeToggle button {
+  display: inline-flex;
+  gap: 0.35rem;
+  align-items: center;
+  /* Tolerate longer translated labels: the pill grows, the label never wraps. */
+  white-space: nowrap;
+  /* Glass thickness is border plus inset highlight plus blur, never a flat fill. The inset
+     highlight along the top edge is what reads as a lit pane rather than a grey rectangle. */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.09) 0%,
+    rgba(255, 255, 255, 0.035) 46%,
+    rgba(255, 255, 255, 0.015) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+  color: rgba(245, 239, 224, 0.78);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.64rem;
+  font-weight: 1000;
+  letter-spacing: 0.08em;
+  padding: 0.52rem 0.9rem;
+  text-transform: uppercase;
+  backdrop-filter: blur(18px) saturate(1.35);
+  -webkit-backdrop-filter: blur(18px) saturate(1.35);
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.modeToggle button:hover:not(.modeActive) {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(255, 255, 255, 0.07) 46%,
+    rgba(255, 255, 255, 0.03) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+  color: rgba(245, 239, 224, 0.96);
+}
+
+.modeActive {
+  border-color: rgba(255, 255, 255, 0.22) !important;
+  background: linear-gradient(
+    145deg,
+    rgba(212, 175, 55, 0.95) 0%,
+    rgba(180, 145, 40, 0.88) 100%
+  ) !important;
+  color: #050505 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 6px 20px rgba(212, 175, 55, 0.32) !important;
+}
+
+.selectedDock,
+.hoverPreview {
+  position: absolute;
+  z-index: 6;
+  width: 22rem;
+}
+
+/* Selected dock sits to the right of the centered preview so the two never
+   stack when both a hover and selection are active. Bottom edge clears the
+   mode toggle (Discover / Watch / Events). */
+.selectedDock {
+  right: 1rem;
+  bottom: 5.2rem;
+}
+
+/*
+ * Hover/selected preview now floats directly above the Discover / Watch /
+ * Events mode toggle so the user's eye doesn't have to jump from the top of
+ * the map (where pins live) to the top-right (the old position). The card
+ * is centered, narrow, and renders a faded ghost of the nonprofit's logo as
+ * a watermark so the nonprofit's identity reads at a glance even before the
+ * user processes the text. Pointer-events stay off the card body so hovering
+ * onto the preview itself never breaks the underlying marker hover chain.
+ */
+.hoverPreview {
+  bottom: 4.4rem;
+  left: 50%;
+  width: min(24rem, calc(100vw - 18rem));
+  padding: 1.1rem 1.15rem 1rem;
+  border: 1px solid var(--discovery-glass-border, rgba(212, 175, 55, 0.22));
+  border-radius: 1.1rem;
+  background: var(--discovery-glass-bg, rgba(8, 10, 9, 0.72));
+  box-shadow: var(--discovery-glass-shadow, 0 24px 64px rgba(0, 0, 0, 0.55));
+  backdrop-filter: var(--discovery-glass-blur, blur(26px));
+  -webkit-backdrop-filter: var(--discovery-glass-blur, blur(26px));
+  transform: translateX(-50%);
+  pointer-events: auto;
+  isolation: isolate;
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity 220ms ease;
+}
+
+.hoverPreview button,
+.hoverPreview a {
+  pointer-events: auto;
+}
+
+/*
+ * Watermark layer: an oversized, low-opacity copy of the nonprofit's logo
+ * bleeding off the right edge. It's positioned absolutely so the foreground
+ * text/buttons sit on top, and brightness/contrast push the image toward a
+ * faded white silhouette regardless of the source logo's color palette.
+ */
+.hoverPreviewGhost {
+  position: absolute;
+  inset: -10% -20% -10% 30%;
+  z-index: -1;
+  pointer-events: none;
+  background-position: center right;
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: 0.12;
+  filter: grayscale(1) brightness(2.2) contrast(0.85);
+  mask-image: linear-gradient(
+    270deg,
+    rgba(0, 0, 0, 1) 30%,
+    rgba(0, 0, 0, 0.6) 60%,
+    rgba(0, 0, 0, 0) 95%
+  );
+}
+
+.hoverPreviewBody {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 0.6rem;
+}
+
+/*
+ * Glance hint. The hover preview is read-only now (click the pin to open the
+ * stable profile sheet), so the card shows a short affordance instead of action
+ * buttons the user has to chase with the cursor.
+ */
+.hoverPreviewHint {
+  margin: 0.2rem 0 0;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(212, 175, 55, 0.85);
+}
+
+/* Giving signal on the glance preview: a lead mark plus the payment rails the
+   org's coin takes. Same glass vocabulary as the trust chips: quiet border,
+   no solid fill, gold reserved for the lead mark. */
+.givingChips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.35rem;
+}
+
+.givingChipLead {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  font-size: 0.64rem;
+  font-weight: 1000;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #d4af37;
+}
+
+.givingChip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.88);
+  background: rgba(212, 175, 55, 0.08);
+}
+
+.hoverPreviewPrimary {
+  background: #d4af37;
+  color: #050505;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.hoverPreviewSecondary {
+  border: 1px solid var(--discovery-glass-border-inner, rgba(255, 255, 255, 0.08)) !important;
+  background: rgba(245, 239, 224, 0.06);
+  backdrop-filter: blur(12px);
+  color: #f5efe0;
+}
+
+.hoverPreviewTag {
+  display: inline-flex;
+  gap: 0.32rem;
+  align-items: center;
+  align-self: flex-start;
+  padding: 0.22rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(159, 211, 255, 0.16);
+  color: rgba(159, 211, 255, 0.95);
+  font-size: 0.56rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hoverPreviewTagWatch {
+  background: rgba(212, 175, 55, 0.18);
+  color: #d4af37;
+}
+
+.hoverPreviewTagGlobal {
+  background: rgba(212, 175, 55, 0.12);
+  color: rgba(212, 175, 55, 0.88);
+  border: 1px solid rgba(212, 175, 55, 0.28);
+}
+
+.philPrompts {
+  position: absolute;
+  left: 16.7rem;
+  bottom: 1.35rem;
+  z-index: 5;
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  max-width: calc(100vw - 39rem);
+  overflow: auto;
+  padding: 0.35rem;
+  border: 1px solid rgba(245, 239, 224, 0.1);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(16px);
+}
+
+/* Phase 11 — inline "Ask Phil" CTA inside the floating search pill, surfaces only when the
+   query is question-shaped so the chip doesn't compete with normal keyword search. */
+/* The pulse carries the pill's rim (the inset stack from .searchPill) through
+   every frame; an animated box-shadow replaces the whole list, so leaving the
+   insets out would flatten the glass for the two seconds the chip pulses. */
+@keyframes goldGlowPulse {
+  0% {
+    box-shadow:
+      0 0 20px rgba(212, 175, 55, 0.22),
+      0 24px 64px rgba(0, 0, 0, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.045),
+      inset 0 -12px 26px rgba(0, 0, 0, 0.38);
+    border-color: rgba(212, 175, 55, 0.42) !important;
+  }
+  50% {
+    box-shadow:
+      0 0 32px rgba(212, 175, 55, 0.65),
+      0 24px 64px rgba(0, 0, 0, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.045),
+      inset 0 -12px 26px rgba(0, 0, 0, 0.38);
+    border-color: rgba(212, 175, 55, 0.85) !important;
+  }
+  100% {
+    box-shadow:
+      0 0 20px rgba(212, 175, 55, 0.22),
+      0 24px 64px rgba(0, 0, 0, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.045),
+      inset 0 -12px 26px rgba(0, 0, 0, 0.38);
+    border-color: rgba(212, 175, 55, 0.42) !important;
+  }
+}
+
+@keyframes slideInPhilBtn {
+  from {
+    opacity: 0;
+    transform: translateX(12px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.searchPillPhilActiveGlow {
+  animation: goldGlowPulse 2s infinite ease-in-out !important;
+}
+
+.searchPillPhil {
+  display: inline-flex;
+  gap: 0.32rem;
+  align-items: center;
+  padding: 0.42rem 0.75rem;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.16) 0%, rgba(180, 145, 40, 0.28) 100%);
+  color: #d4af37;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.62rem;
+  font-weight: 1000;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  animation: slideInPhilBtn 300ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+  box-shadow: 0 2px 10px rgba(212, 175, 55, 0.12);
+}
+
+.searchPillPhil:hover {
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.35) 0%, rgba(180, 145, 40, 0.5) 100%);
+  border-color: rgba(212, 175, 55, 0.8);
+  color: #fff;
+  transform: scale(1.03);
+}
+
+/* Phase 11 — persistent floating Phil orb (bottom-right) and the slim panel it opens. */
+.philOrb {
+  position: absolute;
+  right: 1.4rem;
+  bottom: 5.25rem;
+  z-index: 8;
+  width: 2.85rem;
+  height: 2.85rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(212, 175, 55, 0.6);
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 30%, #f3d97c, #d4af37 60%, #8b7223 100%);
+  color: #050505;
+  cursor: pointer;
+  box-shadow:
+    0 0 0 4px rgba(212, 175, 55, 0.18),
+    0 18px 40px rgba(0, 0, 0, 0.55);
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.philOrb:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow:
+    0 0 0 6px rgba(212, 175, 55, 0.24),
+    0 22px 48px rgba(0, 0, 0, 0.6);
+}
+
+.philOrbActive {
+  background: rgba(0, 0, 0, 0.78) !important;
+  color: #d4af37 !important;
+  border-color: rgba(212, 175, 55, 0.85) !important;
+}
+
+.philOrbPanel {
+  position: absolute;
+  right: 1.4rem;
+  bottom: 8.75rem;
+  z-index: 8;
+  width: min(22rem, calc(100vw - 3rem));
+  display: grid;
+  gap: 0.65rem;
+  padding: 1rem;
+  border: 1px solid rgba(212, 175, 55, 0.34);
+  border-radius: 1.1rem;
+  background: rgba(0, 0, 0, 0.86);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(20px);
+  color: #f5efe0;
+}
+
+.philOrbPanel header {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  color: #d4af37;
+  font-size: 0.6rem;
+  font-weight: 1000;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.philOrbHint {
+  margin: 0;
+  color: rgba(245, 239, 224, 0.7);
+  font-size: 0.7rem;
+  line-height: 1.45;
+}
+
+.philOrbInput {
+  resize: vertical;
+  min-height: 4rem;
+  padding: 0.6rem 0.65rem;
+  border: 1px solid rgba(245, 239, 224, 0.18);
+  border-radius: 0.65rem;
+  background: rgba(245, 239, 224, 0.04);
+  color: #fff;
+  font: inherit;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.philOrbInput:focus {
+  outline: none;
+  border-color: rgba(212, 175, 55, 0.7);
+  background: rgba(245, 239, 224, 0.08);
+}
+
+.philOrbSeedPrompts {
+  display: grid;
+  gap: 0.32rem;
+}
+
+.philOrbSeedPrompts button {
+  text-align: left;
+  padding: 0.42rem 0.55rem;
+  border: 1px solid rgba(245, 239, 224, 0.1);
+  border-radius: 0.55rem;
+  background: rgba(245, 239, 224, 0.04);
+  color: rgba(245, 239, 224, 0.78);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.7rem;
+  transition:
+    background 160ms ease,
+    color 160ms ease;
+}
+
+.philOrbSeedPrompts button:hover {
+  background: rgba(212, 175, 55, 0.16);
+  color: #fff;
+}
+
+.philOrbActions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.philOrbPrimary {
+  padding: 0.55rem 0.9rem;
+  border: 0;
+  border-radius: 999px;
+  background: #d4af37;
+  color: #050505;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 1000;
+  letter-spacing: 0.06em;
+}
+
+.philOrbPrimary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.philOrbSecondary {
+  padding: 0.55rem 0.9rem;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 999px;
+  background: transparent;
+  color: #d4af37;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 1000;
+  letter-spacing: 0.06em;
+}
+
+.philOrbSecondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.philPrompts div,
+.philPrompts button {
+  display: inline-flex;
+  gap: 0.35rem;
+  align-items: center;
+  white-space: nowrap;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.62rem;
+  font-weight: 1000;
+  letter-spacing: 0.08em;
+  padding: 0.42rem 0.65rem;
+  text-transform: uppercase;
+}
+
+.philPrompts div {
+  background: rgba(212, 175, 55, 0.16);
+  color: #d4af37;
+}
+
+.philPrompts button {
+  background: rgba(245, 239, 224, 0.08);
+  color: rgba(245, 239, 224, 0.76);
+  cursor: pointer;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(300px, 390px) minmax(0, 1fr) minmax(260px, 320px);
+  gap: 1rem;
+  height: 100vh;
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 5rem 1.25rem 1.25rem;
+}
+
+.standalone .content {
+  padding-top: 0;
+}
+
+.panel,
+.partnerRail,
+.selectedCard,
+.resultCard {
+  border: 1px solid rgba(245, 239, 224, 0.11);
+  background: rgba(7, 7, 7, 0.72);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(18px);
+}
+
+.panel {
+  align-self: stretch;
+  overflow: hidden;
+  border-radius: 28px;
+}
+
+.panelHeader {
+  padding: 1.25rem;
+  border-bottom: 1px solid rgba(245, 239, 224, 0.1);
+}
+
+.eyebrow {
+  margin: 0 0 0.35rem;
+  color: #d4af37;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(1.35rem, 3vw, 2.4rem);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+}
+
+.copy {
+  margin: 0.75rem 0 0;
+  color: rgba(245, 239, 224, 0.72);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.controls {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1rem 1.25rem 1.25rem;
+}
+
+.input,
+.select {
+  width: 100%;
+  border: 1px solid rgba(245, 239, 224, 0.12);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #f5efe0;
+  padding: 0.85rem 0.95rem;
+  font: inherit;
+  outline: none;
+}
+
+.select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f5efe0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 16px 16px;
+  cursor: pointer;
+}
+
+.select option {
+  color: #111;
+}
+
+.toggleRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.toggle,
+.button {
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  border-radius: 999px;
+  background: rgba(212, 175, 55, 0.08);
+  color: #f5efe0;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 0.58rem 0.8rem;
+}
+
+.toggleActive {
+  background: #d4af37;
+  color: #050505;
+}
+
+.results {
+  display: grid;
+  gap: 0.75rem;
+  max-height: calc(100vh - 28rem);
+  overflow: auto;
+  padding-right: 0.15rem;
+}
+
+.centerStage {
+  align-self: end;
+  display: grid;
+  gap: 0.85rem;
+  padding-bottom: 1rem;
+}
+
+.selectedCard,
+.resultCard {
+  border-radius: 22px;
+  padding: 1rem;
+}
+
+.resultCard {
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+}
+
+.cardTop {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+}
+
+.logo {
+  display: grid;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 14px;
+  background: rgba(212, 175, 55, 0.16);
+  color: #d4af37;
+  font-weight: 900;
+}
+
+.logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 0.18rem;
+  box-sizing: border-box;
+  background: #fff;
+}
+
+.cardTitle {
+  margin: 0;
+  color: #fff;
+  font-size: 0.98rem;
+  font-weight: 900;
+}
+
+.meta {
+  margin: 0.2rem 0 0;
+  color: rgba(245, 239, 224, 0.62);
+  font-size: 0.76rem;
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin: 0.28rem 0 0;
+}
+
+.metaPlace {
+  color: rgba(245, 239, 224, 0.62);
+  font-size: 0.76rem;
+}
+
+/* Category rendered as a pill tinted with its catalog color (--cat-color set inline). */
+.categoryPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.52rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--cat-color, #7eb5a6) 20%, transparent);
+  border: 1px solid color-mix(in srgb, var(--cat-color, #7eb5a6) 48%, transparent);
+  color: color-mix(in srgb, var(--cat-color, #7eb5a6) 78%, #ffffff);
+  font-size: 0.6rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Verified mark, anchored to the card corner. Only rendered for truly verified orgs. */
+.verifiedCorner {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 999px;
+  background: #d4af37;
+  color: #050505;
+  box-shadow:
+    0 2px 10px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.75rem;
+}
+
+.badge {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(245, 239, 224, 0.8);
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  padding: 0.28rem 0.5rem;
+  text-transform: uppercase;
+}
+
+.goldBadge {
+  background: rgba(212, 175, 55, 0.18);
+  color: #d4af37;
+}
+
+.actions {
+  display: flex;
+  gap: 0.65rem;
+  margin-top: 0.9rem;
+}
+
+.primaryAction,
+.secondaryAction {
+  flex: 1;
+  border-radius: 999px;
+  padding: 0.72rem 0.8rem;
+  text-align: center;
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+.primaryAction {
+  background: #d4af37;
+  color: #050505;
+}
+
+.secondaryAction {
+  border: 1px solid rgba(245, 239, 224, 0.16);
+  color: #f5efe0;
+}
+
+.partnerRail {
+  position: absolute;
+  right: 1rem;
+  top: 8.2rem;
+  z-index: 4;
+  width: 17.5rem;
+  max-height: calc(100vh - 17rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  overflow: hidden;
+  border-radius: 28px;
+  padding: 1rem;
+}
+
+.partnerList {
+  display: grid;
+  gap: 0.7rem;
+  overflow: auto;
+}
+
+.partnerStack {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.partnerOpenButton,
+.closeSelected {
+  border: 1px solid rgba(212, 175, 55, 0.24);
+  background: rgba(212, 175, 55, 0.1);
+  color: #d4af37;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 900;
+}
+
+.partnerOpenButton {
+  border-radius: 999px;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  padding: 0.45rem 0.7rem;
+  text-transform: uppercase;
+}
+
+.closeSelected {
+  position: absolute;
+  top: -0.65rem;
+  right: -0.45rem;
+  z-index: 2;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 999px;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+/* Mapbox positions this host — no transform/animation here (avoids antigravity). */
+.markerHost {
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.markerHost .marker {
+  pointer-events: auto;
+}
+
+/* Collision nudge wrapper — see applyMarkerDisplayOffset() in useDiscoveryIncrementalMarkers.
+   Carries the screen-space offset as a compositor `translate` so pins SLIDE to new positions
+   on zoom/pan instead of jumping. Kept OFF .marker on purpose: the Mapbox host must stay
+   untransformed (antigravity), and .marker already owns `transform` (bubble-in / hover /
+   selected scale) and `translate` (ambient float). Isolating the offset here lets all three
+   compose without fighting over a shared property. */
+.markerOffsetWrap {
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  translate: var(--marker-dx, 0) var(--marker-dy, 0);
+  transition: translate 320ms cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+/* Outer diameter synced with MARKER_OUTER_DIAMETER_PX in discoveryMapManifest.ts */
+.marker {
+  --marker-stagger: 0;
+  /* --marker-visibility is driven by DiscoveryMapCanvas's viewport tracker.
+     1 = fully present; 0 = scaled-down + transparent. Markers approaching
+     the top exclusion zone (under the search bar) or the viewport edges
+     gradually animate toward 0, so they "pop" out and back in as the user
+     pans instead of clipping abruptly. */
+  --marker-visibility: 1;
+  --marker-enter: 1;
+  display: grid;
+  width: 2.1rem;
+  height: 2.1rem;
+  place-items: center;
+  overflow: hidden;
+  border: 3px solid var(--marker-color, #7eb5a6);
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.36);
+  color: #050505;
+  cursor: pointer;
+  font-size: 0.58rem;
+  font-weight: 1000;
+  /* Reveal curve: stagger=0 (priority + center) ~86% visible at scroll=0 so the
+     globe never looks empty; stagger=1 (far from focal point) waits for scroll.
+     Standalone /map passes no markerProgress (defaults to 1) so all markers stay
+     fully visible there. Tuned alongside the distance-based stagger in
+     DiscoveryMapCanvas.tsx. The reveal curve is then multiplied by
+     --marker-visibility so the viewport tracker can fade individual markers. */
+  opacity: calc(
+    clamp(0, calc((var(--marker-reveal, 1) + 0.45 - var(--marker-stagger) * 0.65) * 1.9), 1) *
+      var(--marker-visibility, 1) * var(--marker-enter, 1)
+  );
+  /* Opacity-only viewport fade — avoids scaling the pin while Mapbox positions the host. */
+  /* Markers in the fade zone shouldn't be clickable — that keeps the search
+     bar from competing with overlapping pins behind it. */
+  pointer-events: auto;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    opacity 420ms ease;
+  /* Phase 8 — bubble in on mount and ambient float continuously. The two animations are
+     independent: bubble-in uses `transform: scale()` and runs once; ambient float uses the
+     `translate` property so it composes cleanly with the hover `transform: scale(1.18)`. */
+  /* Bubble-in only on the hit shell; the ambient float now lives on the inner coin
+     (.markerCoin) so the pointer hit target never moves and the hover preview can't
+     flicker as a stationary cursor sits over a bobbing pin. */
+  animation: markerBubbleIn 620ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  animation-delay: calc(var(--marker-stagger, 0) * 1.4s);
+}
+
+.marker[data-marker-hidden='1'] {
+  pointer-events: none;
+}
+
+@keyframes markerBubbleIn {
+  from {
+    transform: scale(0.35);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes markerBubbleFloat {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -3px;
+  }
+}
+
+.marker:hover,
+.marker:focus-visible {
+  transform: scale(1.18);
+  z-index: 10;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marker {
+    animation: none;
+  }
+  /* Snap to the nudged position instead of sliding. */
+  .markerOffsetWrap {
+    transition: none;
+  }
+}
+
+.marker img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+  object-position: center;
+  padding: 0.22rem;
+  box-sizing: border-box;
+  background: #fff;
+}
+
+/* =========================================
+   3D Marker Coins
+   =========================================
+   The pin is a minted coin: the org logo (or, with no logo, its primary
+   category icon) on a face that tilts to show thickness. Hover is a SINGLE
+   settled half-turn to the reverse face (the org logo again when one exists,
+   the gold Mind Light medallion otherwise), then stillness — never a
+   continuous spin, so the pin stays a stable target to read and click.
+   `.marker` stays the positioned shell that owns the float/scale animations
+   (antigravity rule); the rotating coin lives on the inner `.markerCoin`, so
+   the Mapbox host and the collision offset are never transformed.
+*/
+.marker {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  overflow: visible;
+  perspective: 240px;
+}
+
+.marker:hover {
+  box-shadow: none;
+}
+
+.markerCoin {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateX(-16deg);
+  transition: transform 360ms ease;
+  /* Ambient float rides the coin via the `translate` property so it composes with the
+     resting rotateX tilt and never shifts the .marker hit target above it. The staggered
+     negative delay desynchronizes neighboring coins. On hover the float PAUSES in place
+     (play-state, so nothing jumps under the cursor) while the coin settles. */
+  animation: markerBubbleFloat 6s ease-in-out infinite;
+  animation-delay: calc(var(--marker-stagger, 0) * -4s);
+}
+
+/* Hover / keyboard focus = one settled motion, then stillness: the float freezes
+   where it is, the coin makes a single half-turn to present its reverse face and
+   relaxes its tilt, and the transition HOLDS at rest — the cursor target never
+   keeps moving. The short enter delay keeps a cursor sweep across a dense
+   cluster from rippling flips; the return trip uses the base 360ms/0ms timing. */
+.marker:hover .markerCoin,
+.marker:focus-visible .markerCoin {
+  animation-play-state: paused;
+  transform: rotateX(-8deg) rotateY(180deg);
+  transition-delay: 90ms;
+  transition-duration: 480ms;
+  transition-timing-function: cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .markerCoin {
+    transform: none;
+    animation: none;
+  }
+  .marker:hover .markerCoin,
+  .marker:focus-visible .markerCoin {
+    animation: none;
+    transform: none;
+    transition: none;
+  }
+  .marker:hover .coinGlint,
+  .marker:focus-visible .coinGlint {
+    animation: none;
+  }
+}
+
+/* Stacked metallic discs form the visible coin thickness (the minted edge). */
+.coinEdge {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    #574009 0%,
+    #b9912b 27%,
+    #f8eaa6 50%,
+    #b9912b 73%,
+    #574009 100%
+  );
+}
+
+.coinFace {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  backface-visibility: hidden;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.coinFront {
+  background: radial-gradient(circle at 36% 28%, #ffffff, #e9ece9 82%);
+  border: 3px solid var(--marker-color, #7eb5a6);
+  box-shadow:
+    0 0 0 3px rgba(0, 0, 0, 0.36),
+    inset 0 2px 3px rgba(255, 255, 255, 0.9),
+    inset 0 -4px 8px rgba(0, 0, 0, 0.18);
+}
+
+.coinBack {
+  background: radial-gradient(circle at 36% 28%, #f4dd8c, #c69e2d 82%);
+  border: 3px solid #a9841a;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.36);
+}
+
+.coinFront img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  padding: 0.26rem;
+  box-sizing: border-box;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.coinIcon {
+  width: 56%;
+  height: 56%;
+}
+
+.coinBack .coinIcon {
+  width: 46%;
+  height: 46%;
+  opacity: 0.85;
+}
+
+/* Specular sweep (both faces carry one) sells the shine. On hover it runs a
+   SINGLE pass timed to the settle flip, then the coin holds still. */
+.coinGlint {
+  position: absolute;
+  top: -30%;
+  left: -65%;
+  width: 52%;
+  height: 160%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+  transform: skewX(-18deg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.marker:hover .coinGlint,
+.marker:focus-visible .coinGlint {
+  animation: markerCoinGlint 1150ms ease 150ms 1 both;
+}
+
+@keyframes markerCoinGlint {
+  0%,
+  16% {
+    left: -65%;
+    opacity: 0;
+  }
+  26% {
+    opacity: 0.9;
+  }
+  44%,
+  100% {
+    left: 125%;
+    opacity: 0;
+  }
+}
+
+.markerOffset {
+  box-shadow:
+    0 0 0 3px rgba(0, 0, 0, 0.36),
+    0 0 0 5px rgba(212, 175, 55, 0.14);
+}
+
+/* Cluster face — dominant logo + "+N" badge so org identity survives clustering.
+   overflow/position let the badge sit outside the 48px ring, which a plain .marker
+   clips. Live via useDiscoveryClusterMarkers (DISCOVERY_CLUSTERING_ENABLED). */
+.markerCluster {
+  overflow: visible;
+  position: relative;
+}
+
+.markerClusterBadge {
+  position: absolute;
+  top: -0.28rem;
+  right: -0.28rem;
+  display: grid;
+  place-items: center;
+  min-width: 1.05rem;
+  height: 1.05rem;
+  padding: 0 0.28rem;
+  border: 2px solid #050505;
+  border-radius: 999px;
+  background: #d4af37;
+  color: #050505;
+  font-family: 'Manrope', system-ui, sans-serif;
+  font-size: 0.52rem;
+  font-weight: 1000;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* Category composition ring: a thin donut around the cluster coin whose
+   conic segments are the members' category colors by share (largest first).
+   The face stays the dominant member's coin; the ring answers "what do the
+   orgs in this group DO" at a glance, which neutral mixed-tint coins never
+   did. Colors arrive inline from getDiscoveryCategoryColor via the mount;
+   nothing is hardcoded here. Masked to a ring so the face stays unobscured. */
+.markerClusterRing {
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  pointer-events: none;
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+  opacity: 0.95;
+}
+
+.logoFallback img {
+  object-fit: contain;
+  padding: 0.12rem;
+  background: #fff;
+}
+
+.logoInitials {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--marker-initials-tint, #7eb5a6) 28%, #fff) 0%,
+    #f5efe0 100%
+  );
+}
+
+.logoInitialsText,
+.logoCategoryTag {
+  font-family: 'Manrope', system-ui, sans-serif;
+  font-size: 0.58rem;
+  font-weight: 1000;
+  letter-spacing: 0.04em;
+  color: #050505;
+}
+
+.logoCategoryTag {
+  font-size: 0.5rem;
+  letter-spacing: 0.03em;
+}
+
+.heroMarker {
+  width: 2.1rem;
+  height: 2.1rem;
+  border-width: 3px;
+  box-shadow:
+    0 0 0 2px rgba(0, 0, 0, 0.32),
+    0 0 0 4px color-mix(in srgb, var(--marker-color, #7eb5a6) 38%, transparent);
+  animation:
+    markerBubbleIn 1100ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards,
+    markerBubbleFloat 6s ease-in-out infinite;
+  animation-delay: calc(var(--marker-stagger, 0) * 2.2s), calc(var(--marker-stagger, 0) * -4s);
+}
+
+/* Passive homepage hero — fixed geographic pins, calm fade-in, no float or stagger. */
+[data-marker-layout='fixed-geographic'] .heroMarker {
+  --marker-stagger: 0;
+  animation: heroMarkerFadeIn 360ms ease-out backwards;
+  transition: opacity 280ms ease;
+}
+
+[data-marker-layout='fixed-geographic'] .marker {
+  transition: opacity 280ms ease;
+}
+
+@keyframes heroMarkerFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Passive homepage globe — keep peripheral pins readable at markerReveal ≈ 0.
+   fixed-geographic mode (homepage-only, always paired with gestures-enabled
+   ="false") used to carry its own opacity override here that ignored
+   --marker-reveal entirely, so pins rendered at full opacity before the globe
+   texture painted. That override is gone; this rule now governs both. */
+[data-gestures-enabled='false'] .heroMarker {
+  opacity: calc(
+    clamp(0.2, calc((var(--marker-reveal, 1) + 0.52 - var(--marker-stagger, 0) * 0.48) * 1.75), 1) *
+      var(--marker-visibility, 1) * var(--marker-enter, 1)
+  );
+}
+
+/* Standalone /map keeps the hero LOOK (smaller bubble, soft ring) but reveals
+   immediately. The canvas root carries data-gestures-enabled="true" on the
+   interactive page; the homepage backdrop carries "false" and inherits the
+   slow reveal above so its scroll-driven moment still feels physical. */
+[data-gestures-enabled='true'] .heroMarker {
+  animation-duration: 620ms, 6s;
+  animation-delay: calc(var(--marker-stagger, 0) * 0.55s), calc(var(--marker-stagger, 0) * -4s);
+}
+
+/* Funder lens: quiet ring on followed orgs (viewer-local affordance). Box-shadow ONLY on the
+   inner .marker: no transform, no scale, no animation, no size or border change, so layout,
+   collision, and hit-testing are untouched. Gold halo vocabulary sits between .markerOffset
+   (0.14 at 5px) and .selectedMarker (0.26 at 8px). Defined after .heroMarker and before
+   .selectedMarker so the selected halo always wins on equal specificity. */
+/* Giving-ready: the lit coin. A warm gold under-glow with a slow breath says
+   "this coin takes real gifts right now" without shouting. Box-shadow ONLY on
+   the inner .marker (same contract as .markerFollowed): no transform, no size,
+   no border change, so layout, collision, and hit-testing stay untouched.
+   Defined BEFORE .markerFollowed / .selectedMarker so their rings win on equal
+   specificity when states stack. */
+.markerGivingReady {
+  box-shadow:
+    0 0 0 2px rgba(0, 0, 0, 0.32),
+    0 0 14px 3px rgba(212, 175, 55, 0.42);
+  /* Re-declare bubble-in alongside the glow: the shorthand would otherwise
+     clobber the base .marker entrance (same pattern as .eventMarker). */
+  animation:
+    markerBubbleIn 620ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards,
+    givingCoinGlow 4.2s ease-in-out infinite;
+  animation-delay: calc(var(--marker-stagger, 0) * 1.4s), 0s;
+}
+
+@keyframes givingCoinGlow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 2px rgba(0, 0, 0, 0.32),
+      0 0 14px 3px rgba(212, 175, 55, 0.42);
+  }
+  50% {
+    box-shadow:
+      0 0 0 2px rgba(0, 0, 0, 0.32),
+      0 0 20px 5px rgba(212, 175, 55, 0.24);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .markerGivingReady {
+    animation: none;
+  }
+}
+
+.markerFollowed {
+  box-shadow:
+    0 0 0 3px rgba(0, 0, 0, 0.36),
+    0 0 0 6px rgba(212, 175, 55, 0.4);
+}
+
+.selectedMarker {
+  transform: scale(1.22);
+  box-shadow:
+    0 0 0 4px rgba(0, 0, 0, 0.34),
+    0 0 0 8px rgba(212, 175, 55, 0.26);
+}
+
+/* Phase 12 — event markers are smaller, with a continuous pulsing halo so they read as
+   "happening now / happening here" rather than as another permanent pin. They still carry
+   the host nonprofit's logo (the inline <img> from the canvas marker code path). */
+.eventMarker {
+  width: 2.1rem;
+  height: 2.1rem;
+  border-width: 3px;
+  border-color: rgba(159, 211, 255, 0.95);
+  box-shadow:
+    0 0 0 2px rgba(0, 0, 0, 0.32),
+    0 0 0 5px rgba(159, 211, 255, 0.32);
+  animation:
+    markerBubbleIn 620ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards,
+    eventMarkerPulse 2.4s ease-in-out infinite;
+  animation-delay: calc(var(--marker-stagger, 0) * 1.2s), calc(var(--marker-stagger, 0) * -2s);
+}
+
+@keyframes eventMarkerPulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 2px rgba(0, 0, 0, 0.32),
+      0 0 0 5px rgba(159, 211, 255, 0.32),
+      0 0 0 9px rgba(159, 211, 255, 0);
+  }
+  50% {
+    box-shadow:
+      0 0 0 2px rgba(0, 0, 0, 0.32),
+      0 0 0 5px rgba(159, 211, 255, 0.42),
+      0 0 0 12px rgba(159, 211, 255, 0.16);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eventMarker {
+    animation: none;
+  }
+}
+
+.fallbackMap {
+  display: grid;
+  height: 100%;
+  place-items: center;
+  padding: 2rem;
+  text-align: center;
+}
+
+/*
+ * Watch overlay — full-bleed film player that takes over the map area when
+ * the user flips to the Watch tab or hits the Watch action on a preview.
+ * Sits above the rest of the chrome but underneath the floating Phil orb
+ * (z-index 8) so Phil stays reachable while a video plays.
+ */
+.watchOverlay {
+  position: absolute;
+  top: 8.5rem;
+  bottom: 5rem;
+  left: 19rem;
+  right: 1rem;
+  z-index: 7;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto auto;
+  gap: 0.75rem;
+  padding: 1.25rem 1.25rem 1rem;
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  border-radius: 1.5rem;
+  background: linear-gradient(180deg, rgba(2, 3, 2, 0.92), rgba(0, 0, 0, 0.96));
+  box-shadow: 0 36px 120px rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(24px);
+  color: #f5efe0;
+}
+
+.watchClose {
+  position: absolute;
+  top: 0.8rem;
+  right: 0.8rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid rgba(245, 239, 224, 0.16);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #f5efe0;
+  cursor: pointer;
+  transition: background 160ms ease;
+}
+
+.watchClose:hover {
+  background: rgba(212, 175, 55, 0.2);
+  color: #d4af37;
+}
+
+.watchHeader {
+  display: grid;
+  gap: 0.25rem;
+  padding-right: 2.5rem;
+}
+
+.watchTitle {
+  margin: 0;
+  font-size: clamp(1.2rem, 2.2vw, 1.8rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  color: #fff;
+}
+
+.watchPlayer {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #000;
+  aspect-ratio: 16 / 9;
+  min-height: 0;
+  max-height: 100%;
+}
+
+.watchActions {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.watchActions > * {
+  flex: 0 1 auto;
+  min-width: 9rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 1000;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.watchRail {
+  display: flex;
+  gap: 0.55rem;
+  overflow-x: auto;
+  padding: 0.35rem 0.1rem 0.45rem;
+  scrollbar-width: thin;
+}
+
+.watchThumb {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.32rem;
+  flex: 0 0 auto;
+  width: 5rem;
+  padding: 0.45rem 0.4rem 0.55rem;
+  border: 1px solid rgba(245, 239, 224, 0.1);
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(245, 239, 224, 0.78);
+  cursor: pointer;
+  font: inherit;
+  text-align: center;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease,
+    transform 160ms ease;
+}
+
+.watchThumb:hover {
+  border-color: rgba(212, 175, 55, 0.35);
+  background: rgba(212, 175, 55, 0.06);
+  transform: translateY(-2px);
+}
+
+.watchThumbActive {
+  border-color: rgba(212, 175, 55, 0.65) !important;
+  background: rgba(212, 175, 55, 0.14) !important;
+  color: #fff !important;
+}
+
+.watchThumbLogo {
+  display: grid;
+  width: 2.8rem;
+  height: 2.8rem;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(212, 175, 55, 0.16);
+  color: #d4af37;
+  font-weight: 1000;
+  font-size: 0.78rem;
+}
+
+.watchThumbLogo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.watchThumbName {
+  width: 100%;
+  font-size: 0.6rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-align: center;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.watchEmpty {
+  display: grid;
+  gap: 0.65rem;
+  place-items: center;
+  padding: 3rem 1rem;
+  text-align: center;
+  color: rgba(245, 239, 224, 0.78);
+}
+
+.watchEmpty .copy {
+  max-width: 32rem;
+}
+
+/* 1023 and under, one step under the small-laptop breakpoint (was 1100,
+   off the scale; src/styles/breakpoints.ts). */
+@media (max-width: 1023px) {
+  .content {
+    grid-template-columns: minmax(280px, 390px) minmax(0, 1fr);
+  }
+
+  .partnerRail {
+    display: none;
+  }
+
+  .floatingSearch {
+    left: calc(17rem + ((100vw - 17rem) / 2));
+    width: min(28rem, calc(100vw - 20rem));
+  }
+
+  .watchOverlay {
+    left: 19rem;
+    right: 1rem;
+  }
+}
+
+/* 767 and under, one step under the tablet floor (was 780,
+   off the scale; src/styles/breakpoints.ts). */
+@media (max-width: 767px) {
+  .homepage,
+  .shell,
+  .content {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .content {
+    grid-template-columns: 1fr;
+    padding: 4.5rem 1rem 1rem;
+  }
+
+  .sidebar {
+    position: relative;
+    inset: auto;
+    width: auto;
+    margin: 1rem;
+  }
+
+  .floatingSearch,
+  .selectedDock,
+  .hoverPreview {
+    position: relative;
+    inset: auto;
+    width: auto;
+    margin: 1rem;
+    transform: none;
+    left: auto;
+    bottom: auto;
+  }
+
+  .watchOverlay {
+    position: relative;
+    inset: auto;
+    margin: 1rem;
+    grid-template-rows: auto auto auto auto auto;
+  }
+
+  .modeToggle,
+  .philPrompts {
+    display: none;
+  }
+
+  .mapLayer {
+    opacity: 0.55;
+  }
+
+  .results {
+    max-height: 22rem;
+  }
+}
+
+/* Workspace mode — embedded in dashboard */
+.workspace {
+  height: 100%;
+  min-height: unset;
+}
+
+/* Activity pulse — recent workspace activity glow ring */
+@keyframes activityPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(46, 204, 113, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(46, 204, 113, 0);
+  }
+}
+
+.activePulse {
+  animation: activityPulse 2s ease-out infinite;
+}
+
+/* Empty Event Notification States & Badges */
+.philOrbNotificationBadge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #d4af37;
+  border: 1px solid #050505;
+  box-shadow: 0 0 8px rgba(212, 175, 55, 0.8);
+  animation: pulseGoldDot 1.5s infinite ease-in-out;
+}
+
+@keyframes pulseGoldDot {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.9);
+    opacity: 0.8;
+  }
+}
+
+.emptyEventsAlert {
+  background: rgba(212, 175, 55, 0.08);
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  border-radius: 12px;
+  padding: 0.75rem;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  margin-bottom: 0.5rem;
+  color: rgba(245, 239, 224, 0.9);
+}
+
+.emptyEventsAlert p {
+  margin: 0;
+}
+
+/*
+ * Events mode, zero events — a small floating note that sits just above the
+ * bottom mode toggle. Composes with the shared `discoveryGlassPanel` for the
+ * frosted glass chrome (bg, blur, gold rim, shadow); this block only adds the
+ * floating position, sizing, and the gold-accent inner treatment that matches
+ * `.emptyEventsAlert`. Kept small and non-blocking so it never covers the globe
+ * or the toggle.
+ */
+.eventsEmptyNote {
+  position: absolute;
+  left: 50%;
+  bottom: 4.6rem;
+  z-index: 6;
+  transform: translateX(-50%);
+  max-width: min(20rem, calc(100vw - 2.5rem));
+  padding: 0.7rem 0.95rem;
+  text-align: center;
+  pointer-events: none;
+  animation: eventsEmptyNoteIn 260ms ease both;
+}
+
+.eventsEmptyNote p {
+  margin: 0;
+  font-family: 'Manrope', system-ui, sans-serif;
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: rgba(245, 239, 224, 0.92);
+}
+
+.eventsEmptyNote strong {
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #d4af37;
+}
+
+@keyframes eventsEmptyNoteIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 6px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* 767 and under, one step under the tablet floor (was 780,
+   off the scale; src/styles/breakpoints.ts). */
+@media (max-width: 767px) {
+  .eventsEmptyNote {
+    display: none;
+  }
+}
+
+/*
+ * First-open map tour: a centered "quick tour" card over the live map. The
+ * wrap is pointer-events: none so the sidebar, search, markers, and mode
+ * toggle underneath stay fully clickable; only the card itself re-enables
+ * pointer events. Non-modal by design (see DiscoveryMapFirstOpenTour.tsx).
+ */
+.mapTourWrap {
+  position: absolute;
+  inset: 0;
+  z-index: 24;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  pointer-events: none;
+}
+
+.mapTourCard {
+  pointer-events: auto;
+  width: min(380px, calc(100vw - 3rem));
+  padding: 1.5rem 1.5rem 1.3rem;
+  color: #f5efe0;
+}
+
+.mapTourHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.mapTourBadge {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f4dd7e;
+}
+
+.mapTourClose {
+  background: none;
+  border: none;
+  color: rgba(245, 239, 224, 0.65);
+  cursor: pointer;
+  padding: 2px;
+  display: inline-flex;
+  border-radius: 6px;
+}
+
+.mapTourClose:hover {
+  color: #f5efe0;
+}
+
+.mapTourClose:focus-visible {
+  outline: 2px solid rgba(212, 175, 55, 0.65);
+  outline-offset: 2px;
+}
+
+.mapTourIllustration {
+  height: 108px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.mapTourIllustrationStill * {
+  animation: none !important;
+}
+
+.mapTourTitle {
+  font-size: 1rem;
+  font-weight: 800;
+  margin: 0 0 0.4rem;
+}
+
+.mapTourBody {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: rgba(245, 239, 224, 0.78);
+  margin: 0 0 1.1rem;
+}
+
+.mapTourDots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 1.1rem;
+}
+
+.mapTourDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.mapTourDotActive {
+  background: #d4af37;
+}
+
+.mapTourActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.mapTourSkip {
+  background: none;
+  border: none;
+  color: rgba(245, 239, 224, 0.62);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0.5rem 0;
+}
+
+.mapTourNav {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.mapTourBack {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e5e0d0;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.55rem 0.9rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.mapTourNext {
+  background: linear-gradient(135deg, #f4dd7e, #d4af37);
+  border: none;
+  color: #1a1400;
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+/* Search step: floating search-pill replica with a blinking caret. */
+.mapTourSearchDemo {
+  position: absolute;
+  top: 32px;
+  left: 20px;
+  right: 20px;
+  height: 34px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  font-size: 0.7rem;
+  color: rgba(245, 239, 224, 0.55);
+}
+
+.mapTourCaret {
+  width: 1px;
+  height: 11px;
+  background: #d4af37;
+  margin-left: 2px;
+  animation: mapTourBlink 1s step-end infinite;
+}
+
+/* Marker step: a pin with a looping click ripple and an info card fading in. */
+.mapTourMarkerDemo {
+  position: absolute;
+  inset: 0;
+}
+
+.mapTourMarkerDot {
+  position: absolute;
+  top: 22px;
+  left: 44%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #d4af37;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.3);
+}
+
+.mapTourMarkerRipple {
+  position: absolute;
+  top: 16px;
+  left: calc(44% - 3px);
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid rgba(212, 175, 55, 0.6);
+  animation: mapTourRipple 1.4s ease-out infinite;
+}
+
+.mapTourMarkerCard {
+  position: absolute;
+  top: 50px;
+  left: 20px;
+  right: 20px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+
+.mapTourMarkerCardTitle {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #f5efe0;
+}
+
+.mapTourMarkerCardMeta {
+  font-size: 0.64rem;
+  color: rgba(245, 239, 224, 0.6);
+  margin-top: 2px;
+}
+
+/* Filters step: three chips highlighting in sequence. */
+.mapTourFiltersDemo {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mapTourChip {
+  height: 20px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  animation: mapTourChipPulse 2.1s ease-in-out infinite;
+}
+
+/* Modes step: Discover / Watch / Events pills highlighting in sequence. */
+.mapTourModesDemo {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 999px;
+  padding: 4px;
+}
+
+.mapTourModePill {
+  width: 72px;
+  height: 26px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.56rem;
+  font-weight: 800;
+  color: rgba(245, 239, 224, 0.6);
+  animation: mapTourModePulse 2.7s ease-in-out infinite;
+}
+
+@keyframes mapTourBlink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes mapTourRipple {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@keyframes mapTourChipPulse {
+  0%,
+  67%,
+  100% {
+    background: rgba(255, 255, 255, 0.06);
+  }
+  17% {
+    background: rgba(212, 175, 55, 0.28);
+  }
+}
+
+@keyframes mapTourModePulse {
+  0%,
+  67%,
+  100% {
+    background: none;
+    color: rgba(245, 239, 224, 0.6);
+  }
+  17% {
+    background: linear-gradient(135deg, #f4dd7e, #d4af37);
+    color: #1a1400;
+  }
+}
+
+/* 767 and under, one step under the tablet floor (was 780,
+   off the scale; src/styles/breakpoints.ts). */
+@media (max-width: 767px) {
+  .mapTourCard {
+    padding: 1.25rem 1.25rem 1.1rem;
+  }
+}
+
+/* =========================================
+   Marker hover info card
+   =========================================
+   One SINGLETON card, re-anchored above whichever pin is hovered or keyboard
+   focused (managed by utils/markerHoverCard.ts alongside the imperative marker
+   DOM). Glass thickness comes from the shared global `discoveryGlassPanel`
+   class — these module classes add layout and typography only. The card is
+   itself hoverable (the controller's grace period bridges the coin-to-card
+   gap); clicking its body selects the org, the CTA opens the full public page.
+*/
+.markerHoverCard {
+  position: absolute;
+  z-index: 60;
+  min-width: 176px;
+  max-width: 244px;
+  padding: 0.62rem 0.75rem 0.5rem;
+  border-radius: 0.9rem;
+  font-family: 'Manrope', system-ui, sans-serif;
+  color: rgba(255, 255, 255, 0.94);
+  cursor: pointer;
+  opacity: 0;
+  translate: 0 5px;
+  pointer-events: none;
+  transition:
+    opacity 170ms ease,
+    translate 190ms ease;
+}
+
+.markerHoverCardVisible {
+  opacity: 1;
+  translate: 0 0;
+  pointer-events: auto;
+}
+
+.markerHoverCardName {
+  font-size: 0.84rem;
+  font-weight: 800;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.markerHoverCardMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.26rem 0.55rem;
+  align-items: baseline;
+  margin-top: 0.32rem;
+}
+
+.markerHoverCardCategory {
+  font-size: 0.6rem;
+  font-weight: 1000;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--marker-hover-cat, #7eb5a6);
+}
+
+.markerHoverCardPlace {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.markerHoverCardVerified {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.24rem;
+  font-size: 0.6rem;
+  font-weight: 1000;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #d4af37;
+}
+
+.markerHoverCardVerified svg {
+  width: 0.72rem;
+  height: 0.72rem;
+}
+
+/* The one CTA: full-width quiet gold row under a hairline, so the card reads
+   "glance here, click through there" without chasing a tiny target. */
+.markerHoverCardCta {
+  display: block;
+  width: calc(100% + 1.5rem);
+  margin: 0.5rem -0.75rem 0;
+  padding: 0.48rem 0.75rem 0.42rem;
+  border: none;
+  border-top: 1px solid var(--discovery-glass-border-inner);
+  background: transparent;
+  color: #d4af37;
+  font-family: inherit;
+  font-size: 0.62rem;
+  font-weight: 1000;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: start;
+  cursor: pointer;
+  transition: background 140ms ease;
+}
+
+.markerHoverCardCta:hover,
+.markerHoverCardCta:focus-visible {
+  background: rgba(212, 175, 55, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .markerHoverCard {
+    translate: 0 0;
+    transition: none;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   CRISIS ANSWER BUBBLE
+
+   Sits directly under the floating search pill, in the same column, so the
+   answer reads as a reply to what the donor just typed rather than as a new
+   panel that appeared somewhere else. Shares .floatingSearch's centering math
+   deliberately: two absolute elements in one visual column must not drift apart
+   when the viewport narrows.
+
+   Glass comes from the shared .discoveryGlassPanel token set, never from a
+   second parallel one. Everything here is layout and type.
+   ───────────────────────────────────────────────────────────────────────────── */
+.crisisPanel {
+  position: absolute;
+  top: 8.6rem;
+  left: 50%;
+  z-index: 19; /* Under the search pill (20) so the pill's menu still overlays. */
+  width: min(35rem, calc(100vw - 36rem));
+  max-height: min(52vh, 30rem);
+  overflow-y: auto;
+  padding: 0.95rem 1.05rem 1.05rem;
+  border-radius: 1.15rem;
+  transform: translateX(-50%);
+}
+
+.crisisLoading {
+  display: block;
+  padding: 0.2rem 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-family:
+    'Manrope',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.crisisHead {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.crisisHeadText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  min-width: 0;
+}
+
+.crisisHeadline {
+  margin: 0;
+  color: #fff;
+  font-family:
+    'Manrope',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.32;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+/* Attribution is not decoration here. The headline is a factual claim about a
+   live disaster, so the sources sit with it, not behind a disclosure. */
+.crisisSources {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.6);
+  font-family:
+    'Manrope',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.crisisSources a {
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.crisisSources a:hover,
+.crisisSources a:focus-visible {
+  color: #d4af37;
+}
+
+.crisisClose {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 1.55rem;
+  height: 1.55rem;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+}
+
+.crisisClose:hover,
+.crisisClose:focus-visible {
+  border-color: rgba(212, 175, 55, 0.55);
+  color: #d4af37;
+}
+
+.crisisEmpty {
+  margin: 0.75rem 0 0;
+  color: rgba(255, 255, 255, 0.72);
+  font-family:
+    'Manrope',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.crisisList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0.85rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.crisisCard {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 0.8rem;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.crisisCardMain {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: start;
+  cursor: pointer;
+}
+
+.crisisCardName {
+  overflow: hidden;
+  color: #fff;
+  font-family:
+    'Manrope',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 0.87rem;
+  font-weight: 700;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.crisisCardPlace {
+  color: rgba(255, 255, 255, 0.58);
+  font-family:
+    'Manrope',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+/* Two reasons, two weights, on purpose. "Working in the affected area" is a
+   checkable fact about a published location; "does this kind of work" is a
+   semantic judgement. The donor should be able to tell them apart at a glance. */
+.crisisReasonOnSite {
+  display: inline-flex;
+  gap: 0.22rem;
+  align-items: center;
+  margin-top: 0.1rem;
+  color: #7eb5a6;
+  font-family:
+    'Manrope',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.crisisReasonMission {
+  display: inline-flex;
+  margin-top: 0.1rem;
+  color: rgba(255, 255, 255, 0.45);
+  font-family:
+    'Manrope',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.crisisGive,
+.crisisGiveExtern {
+  display: inline-flex;
+  flex: 0 0 auto;
+  gap: 0.28rem;
+  align-items: center;
+  padding: 0.36rem 0.72rem;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  border-radius: 999px;
+  font-family:
+    'Manrope',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 0.74rem;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* Gold fill is reserved for a gift we can actually take. */
+.crisisGive {
+  background: #d4af37;
+  color: #050505;
+}
+
+/* Outline, not fill: this leaves our rail. Different affordance, different look. */
+.crisisGiveExtern {
+  background: transparent;
+  color: #d4af37;
+  text-decoration: none;
+}
+
+.crisisGive:hover,
+.crisisGive:focus-visible,
+.crisisGiveExtern:hover,
+.crisisGiveExtern:focus-visible {
+  border-color: #d4af37;
+}
+
+/* 1023 and under, one step under the small-laptop breakpoint (was 1100,
+   off the scale; src/styles/breakpoints.ts). */
+@media (max-width: 1023px) {
+  .crisisPanel {
+    width: min(35rem, calc(100vw - 2rem));
+  }
+}
+
+/* ── Tour v2: live example prompts + replay pill ─────────────────────────── */
+
+.mapTourPromptGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: -0.35rem 0 1rem;
+}
+
+.mapTourPromptChip {
+  border: 1px solid rgba(212, 175, 55, 0.38);
+  background: rgba(212, 175, 55, 0.08);
+  color: #f2e7c8;
+  border-radius: 999px;
+  padding: 0.32rem 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition:
+    background 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+.mapTourPromptChip:hover {
+  background: rgba(212, 175, 55, 0.18);
+  border-color: rgba(212, 175, 55, 0.6);
+}
+
+.mapTourPromptChip:focus-visible {
+  outline: 2px solid rgba(212, 175, 55, 0.65);
+  outline-offset: 2px;
+}
+
+.mapTourPromptChipActive {
+  background: #d4af37;
+  border-color: #d4af37;
+  color: #050505;
+}
+
+.mapTourTried {
+  flex-basis: 100%;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: rgba(245, 239, 224, 0.75);
+  margin: 0.15rem 0 0;
+}
+
+.mapTourTriedClear {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #f4dd7e;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.mapTourTriedClear:focus-visible {
+  outline: 2px solid rgba(212, 175, 55, 0.65);
+  outline-offset: 2px;
+}
+
+/* Replay entry point once the first-open card has been dismissed. Sits above
+   the Mapbox wordmark (bottom-left) and below the search chrome z-order. */
+.mapTourReplayWrap {
+  position: absolute;
+  left: 1rem;
+  bottom: 3.4rem;
+  z-index: 21;
+  pointer-events: none;
+}
+
+.mapTourReplay {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.42rem 0.85rem;
+  color: rgba(245, 239, 224, 0.88);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.mapTourReplay:hover {
+  color: #f4dd7e;
+}
+
+.mapTourReplay:focus-visible {
+  outline: 2px solid rgba(212, 175, 55, 0.65);
+  outline-offset: 2px;
+}
+
+/* Docked tour: while a search is active the results dropdown owns the center,
+   so the card steps aside to the bottom-right, compact and illustration-free.
+   Same card, same steps; only the geometry yields. */
+.mapTourWrapDocked {
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 1.5rem 1rem 5.4rem;
+}
+
+.mapTourWrapDocked .mapTourCard {
+  width: min(320px, calc(100vw - 2rem));
+  padding: 1.1rem 1.1rem 1rem;
+}
+
+.mapTourWrapDocked .mapTourIllustration {
+  display: none;
+}
+
+/* ── Network layer ──────────────────────────────────────────────────────────
+   One border colour for every pin in a network, hub and members alike. The
+   border answers exactly one question, "does this belong to the thing I just
+   clicked", so it is one colour rather than one per chapter: at 52 members
+   distinct hues stop being tellable apart and stop encoding anything.
+
+   A BORDER rather than a fill, deliberately. The fill is the organisation's
+   category colour and that meaning is not ours to overwrite: a chapter is still
+   a health org or a human-services org, and a donor scanning by cause must keep
+   seeing that. So the network reads as a ring around the category, not instead
+   of it.
+
+   Teal, chosen to sit clear of the two marks already in use: the gold dashed
+   ring on .markerGlobal and the giving-ready treatment. Solid rather than
+   dashed for the same reason, so the two never read as variants of each other.
+   Stated in one place because the marker contract forbids hardcoded hex in
+   components. */
+.markerNetworkMember {
+  box-shadow:
+    0 0 0 2.5px #2fb3bf,
+    0 0 0 4px rgba(5, 5, 5, 0.85),
+    0 6px 18px -6px rgba(0, 0, 0, 0.55);
+}
+
+/* The hub carries the same ring plus its count, so the pin that opens a network
+   is recognisable before it is clicked rather than only after. */
+.markerNetworkHub {
+  box-shadow:
+    0 0 0 2.5px #2fb3bf,
+    0 0 0 4px rgba(5, 5, 5, 0.85),
+    0 6px 18px -6px rgba(0, 0, 0, 0.55);
+}
+
+/* Mirrors .markerClusterBadge's geometry so the two never disagree about where
+   a count sits on a pin, but tinted to the network colour rather than gold:
+   a cluster is a claim about distance and this is a claim about belonging. */
+.markerNetworkBadge {
+  position: absolute;
+  top: -0.28rem;
+  right: -0.28rem;
+  display: grid;
+  place-items: center;
+  min-width: 1.05rem;
+  height: 1.05rem;
+  padding: 0 0.28rem;
+  border: 2px solid #050505;
+  border-radius: 999px;
+  background: #2fb3bf;
+  color: #041416;
+  font-family: 'Manrope', system-ui, sans-serif;
+  font-size: 0.52rem;
+  font-weight: 1000;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* ── Network open bar ───────────────────────────────────────────────────────
+   Top-centre, above the map and clear of the floating search pill, because the
+   viewer's attention is already up there after clicking a hub. The mode toggle
+   owns bottom-centre and these must never overlap.
+
+   Present ONLY while a network is open, so the ordinary map is unchanged. Glass
+   comes from discoveryGlassPanel and discoveryGlassPill; nothing here redefines
+   a token. */
+.networkOpenBar {
+  position: absolute;
+  top: 5.4rem;
+  left: 50%;
+  z-index: 6;
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.4rem 0.4rem 0.4rem 0.85rem;
+  border-radius: 999px;
+  transform: translateX(-50%);
+  max-width: min(92vw, 30rem);
+}
+
+.networkOpenLabel {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  min-width: 0;
+  overflow: hidden;
+  color: #f4f4f5;
+  font-family: 'Manrope', system-ui, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* The count is the quiet half: it explains the state without competing with the
+   organisation's name for the first read. */
+.networkOpenCount {
+  color: #2fb3bf;
+  font-size: 0.64rem;
+  font-weight: 1000;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.networkOpenClose {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: 0.3rem;
+  align-items: center;
+  padding: 0.32rem 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #e8e8ea;
+  font-family: 'Manrope', system-ui, sans-serif;
+  font-size: 0.64rem;
+  font-weight: 1000;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.networkOpenClose:hover {
+  background: #d4af37;
+  color: #050505;
+}
+
+/* The map is dark and busy, so the focus ring has to survive on top of it. */
+.networkOpenClose:focus-visible {
+  outline: 2px solid #d4af37;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .networkOpenClose {
+    transition: none;
+  }
+}

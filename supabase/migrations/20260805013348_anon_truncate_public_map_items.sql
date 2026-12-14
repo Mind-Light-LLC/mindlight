@@ -1,0 +1,75 @@
+-- 20260805013348_anon_truncate_public_map_items.sql
+--
+-- Allocated by: npm run migrations:new -- anon_truncate_public_map_items
+--
+-- Revoke the write grants anon holds on public.public_map_items.
+--
+-- WHY THIS IS URGENT, and why RLS was not covering it.
+--
+-- Verified on prod 2026-08-04 via information_schema.role_table_grants, anon held:
+--   DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+--
+-- public_map_items has RLS enabled with exactly ONE policy, a SELECT policy on
+-- is_published. So INSERT, UPDATE and DELETE were already default-deny and those
+-- grants were merely redundant.
+--
+-- TRUNCATE is different, and it is the whole point of this file.
+-- TRUNCATE is NOT subject to row level security. Postgres checks the table
+-- privilege and nothing else. No policy can deny it and no predicate is
+-- consulted. So the grant WAS the only control, and any holder of the public
+-- anon key could have emptied the public discovery map in one statement. That
+-- key ships in every browser bundle by design.
+--
+-- Same shape as the SEC-06 authority-table work: a grant whose safety argument
+-- named RLS as the backstop, for a verb RLS does not cover. This is exactly what
+-- the composition rule in .claude/rules/security-truth.md exists to catch.
+--
+-- Why no detector saw it: SEC-06 fires on write grants to AUTHORITY tables,
+-- identified by an authority column (role, owner_id, user_type).
+-- public_map_items carries none, so it sits outside that detector's population.
+-- Recorded here so the gap is visible rather than implied.
+--
+-- SELECT is deliberately KEPT. This table is the intended public surface for the
+-- discovery map, which is the reason it exists, and its SELECT policy already
+-- narrows rows to is_published = true.
+--
+-- REFERENCES and TRIGGER are left alone. Neither reads nor writes rows, and
+-- removing them is unrelated to this finding.
+--
+-- Legitimate writes are unaffected. Every real write comes from
+-- public_map_items_sync_from_location(uuid), a SECURITY DEFINER function owned
+-- by postgres and driven by a trigger on nonprofit_locations. That path does not
+-- use anon's grants. Proven live 2026-08-04 in a rolled-back transaction:
+-- inserting a published nonprofit_locations row moved public_map_items from 11
+-- rows to 12 while that function was already revoked from anon.
+--
+-- No table is created here, so the row contract does not apply.
+
+begin;
+
+revoke insert, update, delete, truncate on public.public_map_items from anon;
+
+commit;
+
+-- POST-APPLY VERIFICATION
+--
+-- 1. anon retains SELECT and holds no write verb:
+--
+--      select string_agg(privilege_type, ',' order by privilege_type)
+--        from information_schema.role_table_grants
+--       where table_schema = 'public' and table_name = 'public_map_items'
+--         and grantee = 'anon';
+--      -- expect: REFERENCES,SELECT,TRIGGER
+--
+-- 2. the sync path still works (run inside a transaction, then roll back):
+--
+--      begin;
+--        select count(*) from public.public_map_items;
+--        insert into public.nonprofit_locations(nonprofit_id, latitude, longitude, is_published)
+--          select id, 37.77, -122.41, true from public.nonprofits limit 1;
+--        select count(*) from public.public_map_items;  -- expect the count + 1
+--      rollback;
+--
+-- ROLLBACK (restores the prior state, including the hole):
+--
+--      grant insert, update, delete, truncate on public.public_map_items to anon;

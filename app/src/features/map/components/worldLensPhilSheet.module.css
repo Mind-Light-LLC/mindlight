@@ -1,0 +1,300 @@
+/* Phil's World Lens sheet, bottom right, 420px of glass; Manrope, Fraunces for the headline. */
+.sheet {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 19;
+  display: flex;
+  flex-direction: column;
+  width: min(26.25rem, calc(100vw - 2rem));
+  max-height: min(78vh, 46rem);
+  overflow: hidden;
+  border-radius: 1.25rem;
+  color: #f5efe0;
+  font-family: 'Manrope', system-ui, sans-serif;
+}
+.head {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.8rem 0.95rem 0.6rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.orb {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 30%, #f4dd8c, #c69e2d 70%, #8a6d21);
+  box-shadow: 0 0 14px rgba(212, 175, 55, 0.5);
+}
+.name {
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+.status {
+  flex: 1 1 auto;
+  color: rgba(245, 239, 224, 0.55);
+  font-size: 0.6rem;
+  font-weight: 700;
+}
+.iconButton {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(245, 239, 224, 0.1);
+  color: rgba(245, 239, 224, 0.8);
+  cursor: pointer;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.8rem 0.95rem;
+  overflow-y: auto;
+}
+.bubble {
+  align-self: flex-end;
+  max-width: 86%;
+  margin: 0;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 1rem 1rem 0.25rem 1rem;
+  background: rgba(212, 175, 55, 0.16);
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.skeleton span {
+  display: block;
+  height: 0.8rem;
+  border-radius: 0.4rem;
+  background: rgba(245, 239, 224, 0.1);
+}
+.skeleton span:nth-child(2) {
+  width: 80%;
+}
+.skeleton span:nth-child(3) {
+  width: 60%;
+}
+.error {
+  margin: 0;
+  color: rgba(245, 239, 224, 0.85);
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #d4af37;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.headline {
+  margin: 0;
+  color: #fff;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.08rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.text {
+  margin: 0;
+  color: rgba(245, 239, 224, 0.82);
+  font-size: 0.74rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.row {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 0.8rem;
+  background: rgba(255, 255, 255, 0.045);
+}
+.tag {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1.5px solid #82b1ff;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.42);
+  color: #82b1ff;
+  font-size: 0.5rem;
+  font-weight: 1000;
+}
+.rowMain {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.rowName {
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.rowMeta {
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.62rem;
+  font-weight: 700;
+}
+.basis {
+  color: #7eb5a6;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.give {
+  flex: 0 0 auto;
+  padding: 0.4rem 0.7rem;
+  border: 0;
+  border-radius: 999px;
+  background: #d4af37;
+  color: #050505;
+  font-family: inherit;
+  font-size: 0.62rem;
+  font-weight: 1000;
+  cursor: pointer;
+}
+.more {
+  padding: 0.3rem 0.65rem 0;
+  color: rgba(245, 239, 224, 0.6);
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+.receipts {
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.eyebrow {
+  margin: 0 0 0.15rem;
+  color: rgba(245, 239, 224, 0.5);
+  font-size: 0.52rem;
+  font-weight: 1000;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.receipt {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  margin: 0.25rem 0 0;
+  color: rgba(245, 239, 224, 0.75);
+  font-size: 0.64rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.receipt::before {
+  content: '';
+  flex: 0 0 auto;
+  width: 3px;
+  height: 12px;
+  margin-top: 0.2rem;
+  border-radius: 2px;
+  background: #38bdf8;
+}
+.gap::before {
+  background: rgba(245, 239, 224, 0.3);
+}
+.chips {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+}
+.chip {
+  flex: 0 0 auto;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #f5efe0;
+  font-family: inherit;
+  font-size: 0.62rem;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.foot {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.6rem 0.8rem 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  outline: 0;
+}
+.input:focus-visible {
+  border-color: rgba(212, 175, 55, 0.6);
+}
+.capsule {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 19;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.5rem 0.9rem 0.5rem 0.55rem;
+  border-radius: 999px;
+  color: #fff;
+  font-family: 'Manrope', system-ui, sans-serif;
+  cursor: pointer;
+}
+.capsule .orb {
+  width: 22px;
+  height: 22px;
+}
+.capsuleName {
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+.capsuleHint {
+  color: rgba(245, 239, 224, 0.6);
+  font-size: 0.6rem;
+  font-weight: 700;
+}

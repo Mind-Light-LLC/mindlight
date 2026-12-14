@@ -1,0 +1,151 @@
+/* The Finance card shell: glass surface, one heading row, a body. Material
+   (glass, accent border) is applied inline through accentGlass by FinanceCard;
+   this file carries the layout. Every colour is a contract token, so the card
+   follows the scene. Lived in overview.module.css until Spending adopted the
+   shell (T375). New workspace composition belongs in financeWorkspace.module.css.
+   The legacy stack and two-column classes remain only until existing tabs move
+   to the shared frame; the count pill remains part of the card vocabulary. */
+
+/* ── Tab body layout ────────────────────────────────────────────────────── */
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+/* 1.5fr beside 1fr, as the demo draws it. Below lg (1024, DR-009) the second
+   card drops under the first rather than squeezing it. */
+.twoCol {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: stretch;
+}
+@media (max-width: 1023px) {
+  .twoCol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Two equal cards, for a pair of peers (Program spend beside Program budgets). */
+.twoColEven {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: stretch;
+}
+@media (max-width: 1023px) {
+  .twoColEven {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ── Card shell ─────────────────────────────────────────────────────────── */
+
+.card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  border-radius: 1.2rem;
+  padding: 1.25rem 1.35rem;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* The icon sits on a soft accent tile and wears the dark finance green, which
+   clears the text floor on the tile; the raw accent does not. */
+.headingIcon {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--ml-workspace-accent) 22%, transparent);
+  border-radius: 8px;
+  color: var(--ml-finance-series-2);
+  background: color-mix(in srgb, var(--ml-workspace-accent) 10%, transparent);
+}
+
+.headingTitle {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--ml-color-text-primary);
+}
+
+.headingAfter {
+  display: inline-flex;
+  align-items: center;
+}
+
+.headingTrailing {
+  display: inline-flex;
+  align-items: center;
+  margin-left: auto;
+  text-align: right;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ml-color-text-muted);
+}
+
+.body {
+  min-width: 0;
+  flex: 1;
+  margin-top: 0.9rem;
+}
+
+/* A count in a heading's trailing slot: what is open, in the warning hue. */
+.countPill {
+  margin-left: auto;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid color-mix(in srgb, var(--ml-color-warning) 32%, transparent);
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 800;
+  white-space: nowrap;
+  color: var(--ml-color-warning);
+  background: color-mix(in srgb, var(--ml-color-warning) 12%, transparent);
+}
+
+/* ── Shared body parts ──────────────────────────────────────────────────── */
+
+/* One muted line under a heading: what the card reads and what it does not. */
+.utility {
+  margin: 0 0 0.9rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--ml-color-text-muted);
+}
+
+/* A row of figures: label above, value below, an optional note beneath. */
+.figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+}
+.figure span {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ml-color-text-muted);
+}
+.figure b {
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--ml-color-text-primary);
+}
+.figure small {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.74rem;
+  color: var(--ml-color-text-muted);
+}

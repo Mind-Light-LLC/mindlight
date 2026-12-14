@@ -1,0 +1,80 @@
+{
+  "compilerOptions": {
+    "ignoreDeprecations": "5.0",
+    "target": "ES2020",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+
+    /* Type checking — enable strictNullChecks / strict in stages after fixing null & schema drift */
+    "strict": false,
+    "noEmit": true,
+
+    /* Incremental typecheck. Without this every `tsc --noEmit` rebuilt the
+       whole program graph from scratch: measured 2026-08-26 at ~220 MB and
+       minutes per run, in every worktree, on every gate. Five of those at
+       once held this Mac at memory-pressure WARNING for hours.
+       The buildinfo lives under node_modules, which is gitignored and
+       per-worktree, so it is never committed and never collides with a
+       peer cell. Deleting it costs one cold run, nothing more. */
+    "incremental": true,
+    "tsBuildInfoFile": "node_modules/.cache/tsbuildinfo/app.tsbuildinfo",
+    "allowJs": true,
+    "checkJs": false,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+
+    /* Shared packages under packages/ carry explicit .ts extensions on their
+       relative imports, because Deno requires them and the edge runtime is the
+       second consumer. This flag is what lets tsc read the same source; it is
+       legal only with noEmit, which is set above. */
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+
+    /* New .ts files get full type checking */
+    /* Existing .js files are not checked (checkJs: false) */
+    /* but they CAN import from .ts files and get IntelliSense via .d.ts */
+
+    /* Paths */
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"],
+      "@features/*": ["src/features/*"],
+      "@api": ["src/api/index.ts"],
+      "@api/*": ["src/api/*"],
+      "@components/*": ["src/components/*"],
+      "@hooks/*": ["src/hooks/*"],
+      "@lib/*": ["src/lib/*"],
+      "@utils/*": ["src/utils/*"],
+      "@contexts/*": ["src/contexts/*"],
+      "@constants/*": ["src/constants/*"],
+      "@styles/*": ["src/styles/*"],
+      "@data/*": ["src/data/*"],
+      "@assets/*": ["src/assets/*"],
+      "@config/*": ["src/config/*"],
+      "@mindlight/compliance": ["packages/compliance/mod.ts"]
+    }
+  },
+  "include": [
+    "packages/**/*.ts",
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "src/**/*.js",
+    "src/**/*.jsx",
+    "src/**/*.d.ts",
+    "src/**/*.json"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "supabase/functions",
+    "**/*.test.ts",
+    "**/*.test.tsx",
+    "**/*.spec.ts",
+    "**/*.spec.tsx",
+    "src/components/marketing/**/*",
+    "src/components/showcase/**/*",
+    "src/features/showcase/**/*",
+    "src/lib/export/**/*"
+  ]
+}
