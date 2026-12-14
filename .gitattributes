@@ -1,0 +1,7 @@
+app/src/types/supabase.ts linguist-generated=true
+**/*.generated.ts linguist-generated=true
+**/*.test.ts linguist-generated=true
+**/*.test.tsx linguist-generated=true
+**/*.spec.ts linguist-generated=true
+**/*.spec.tsx linguist-generated=true
+python/**/*.py linguist-detectable=true
