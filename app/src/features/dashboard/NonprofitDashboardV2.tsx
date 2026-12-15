@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router';
 import { MotionConfig } from 'framer-motion';
 
 import { eventsApi, uploadWorkspaceFile } from '@api';
-import { readCachedWorkspaceAiMode, shouldHideInAppPhilChat } from '@lib/workspaceAiModeRuntime';
 import { computeAttentionCount } from '@lib/donorAttention';
 import { useAuth } from '@contexts/AuthContext';
 import { useStakeholderPrincipal } from '@contexts/StakeholderPrincipalContext';
@@ -131,11 +130,8 @@ const NonprofitDashboardV2 = () => {
   const [authHandoff, setAuthHandoff] = useState(() => readAuthHandoff());
   // Persisted tab wins over session handoff so InitialReady matches what DashboardViewManager renders.
   // Stale handoffs (e.g. default "phil") must not block dismissal when localStorage still says "team".
-  const fallbackLandingTab = shouldHideInAppPhilChat(readCachedWorkspaceAiMode(nonprofit?.id))
-    ? 'home'
-    : DEFAULT_DASHBOARD_TAB;
   const initialLandingTabRef = useRef(
-    normalizeDashboardTab(activeTab || authHandoff?.landingTab || fallbackLandingTab),
+    normalizeDashboardTab(activeTab || authHandoff?.landingTab || DEFAULT_DASHBOARD_TAB),
   );
   useEffect(() => {
     clearAuthHandoff();

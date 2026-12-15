@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { PhilMcpQuickConnect, PhilSettingsAgentAccess } from '@features/phil';
+import { PhilSettingsAgentAccess } from '@features/phil';
 import { TextPhilCard } from '@features/verification';
 import PhilTranscriptViewer from './PhilTranscriptViewer';
 import { PhilAIProviderSection } from './components/phil-ai/PhilAIProviderSection';
+import { PhilMcpQuickConnect } from './components/phil-ai/PhilMcpQuickConnect';
 import { PhilPrivacyTogglesGroup } from './components/phil-ai/PhilPrivacyTogglesGroup';
 import { OrgSkillsSection } from './skills/OrgSkillsSection';
 import { SettingsPanelHeader, SettingsSection, SETTINGS_THEME as T } from './shell';

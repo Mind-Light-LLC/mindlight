@@ -52,6 +52,10 @@ export function shouldHideInAppPhilChat(
   return mode === 'plain' || mode === 'mcp_only';
 }
 
+export function resolveAiAwareLandingTab(nonprofitId?: string | null, fallback = 'phil'): string {
+  return shouldHideInAppPhilChat(readCachedWorkspaceAiMode(nonprofitId)) ? 'home' : fallback;
+}
+
 export function readCachedWorkspaceAiMode(nonprofitId?: string | null): PhilWorkspaceAiMode {
   if (isDeploymentPlainModeLocked()) return 'plain';
   if (!nonprofitId || typeof window === 'undefined') return 'managed';

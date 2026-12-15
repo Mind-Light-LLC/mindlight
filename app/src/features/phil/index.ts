@@ -15,10 +15,6 @@ export {
   WorkspacePhilChatDock,
   type WorkspacePhilChatDockProps,
 } from './components/workspace-chat-dock/WorkspacePhilChatDock';
-export {
-  usePhilWorkspaceAiMode,
-  type WorkspaceAiModeRuntimeState,
-} from './hooks/usePhilWorkspaceAiMode';
 export { PhilIslandDock, type PhilIslandDockProps } from './components/island-dock/PhilIslandDock';
 export { PhilPillBar, type PhilPillBarProps } from './components/pill-bar/PhilPillBar';
 export { pillBarPlaceholder } from './components/pill-bar/pillBarCopy';
@@ -68,7 +64,6 @@ export { PhilSettingsIntegrations } from './components/PhilSettingsIntegrations'
 export { DataHonestySetting } from './components/PhilSettings';
 /** Agent and context API keys, mounted by Settings > Agents and AI. */
 export { PhilSettingsAgentAccess } from './components/PhilSettingsAgentAccess';
-export { PhilMcpQuickConnect } from './components/PhilMcpQuickConnect';
 export { useMessageQueue } from './hooks/useMessageQueue';
 export {
   usePhilOnboardingProgress,

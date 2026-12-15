@@ -20,84 +20,65 @@ function attachActiveByok(
   return byok ? { ...body, byok } : body;
 }
 
+interface PhilChatInvokeParams {
+  nonprofitId: string;
+  prompt: string;
+  history?: Array<{ role: 'user' | 'assistant' | 'system'; content: string }>;
+  conversationId?: string | null;
+  campaignId?: string | null;
+  clientDebugId?: string | null;
+  providerHint?: 'anthropic';
+  stream?: boolean;
+  locale?: string;
+  clientTimezone?: string;
+  responseLength?: string;
+  tone?: string;
+  proactivity?: string;
+  pageContext?: string;
+  pageEntityId?: string;
+  programId?: string;
+  transactionId?: string;
+  attachments?: Array<{ kind: string; mediaType: string; storagePath: string }>;
+  opportunityId?: string | null;
+  inlineSections?: Array<{ id: string; text: string; section?: string }>;
+}
+
+function invokePhilChat(params: PhilChatInvokeParams) {
+  const clientTimezone = resolveClientTimezone(params.clientTimezone);
+  return api.invoke(
+    PHIL_SUPABASE_FUNCTION,
+    attachActiveByok(params.nonprofitId, {
+      action: 'chat',
+      nonprofitId: params.nonprofitId,
+      prompt: params.prompt,
+      history: params.history,
+      conversationId: params.conversationId ?? null,
+      ...(params.campaignId ? { campaignId: params.campaignId } : {}),
+      ...(params.opportunityId ? { opportunityId: params.opportunityId } : {}),
+      ...(params.inlineSections && params.inlineSections.length > 0
+        ? { inlineSections: params.inlineSections }
+        : {}),
+      ...(params.locale ? { locale: params.locale } : {}),
+      ...(clientTimezone ? { clientTimezone } : {}),
+      ...(params.responseLength ? { responseLength: params.responseLength } : {}),
+      ...(params.tone ? { tone: params.tone } : {}),
+      ...(params.proactivity ? { proactivity: params.proactivity } : {}),
+      ...(params.pageContext ? { pageContext: params.pageContext } : {}),
+      ...(params.pageEntityId ? { pageEntityId: params.pageEntityId } : {}),
+      ...(params.programId ? { programId: params.programId } : {}),
+      ...(params.transactionId ? { transactionId: params.transactionId } : {}),
+      ...(params.attachments && params.attachments.length > 0
+        ? { attachments: params.attachments }
+        : {}),
+      clientDebugId: params.clientDebugId ?? null,
+      providerHint: params.providerHint ?? 'anthropic',
+      stream: params.stream ?? false,
+    }),
+  );
+}
+
 export function intelligenceApiMethodsPart1(get: IntelligenceApiGetter) {
-  const philChat = (params: {
-    nonprofitId: string;
-    prompt: string;
-    history?: Array<{ role: 'user' | 'assistant' | 'system'; content: string }>;
-    conversationId?: string | null;
-    campaignId?: string | null;
-    clientDebugId?: string | null;
-    providerHint?: 'anthropic';
-    stream?: boolean;
-    locale?: string;
-    clientTimezone?: string;
-    responseLength?: string;
-    /** Phil AI tone setting; bounded again at the edge before it reaches a prompt. */
-    tone?: string;
-    /** Phil AI proactivity setting; bounded at the edge. Never a permission. */
-    proactivity?: string;
-    /** Dashboard window the turn was sent from; the Edge sanitizes unknown keys. */
-    pageContext?: string;
-    /** Record open in that window; opaque pointer, sanitized by the Edge. */
-    pageEntityId?: string;
-    /** Program workspace open for this turn; scopes Phil's per-program reads. */
-    programId?: string;
-    /**
-     * Money row this turn is about (a Spending Inbox row). Opaque pointer, never a
-     * permission: the Edge accepts it only when uuid-shaped and every read stays
-     * scoped to the caller's verified org, so a foreign id resolves to nothing.
-     */
-    transactionId?: string;
-    /** Uploaded attachment refs; the Edge validates + mints signed URLs. */
-    attachments?: Array<{ kind: string; mediaType: string; storagePath: string }>;
-    /** Grant anchor for a drafting turn; the Edge forwards it to `ctx.extra.opportunityId`. */
-    opportunityId?: string | null;
-    /** Explicit sections to draft; the Edge sanitizes and bounds them. */
-    inlineSections?: Array<{ id: string; text: string; section?: string }>;
-  }) => {
-    const clientTimezone = resolveClientTimezone(params.clientTimezone);
-    return api.invoke(
-      PHIL_SUPABASE_FUNCTION,
-      attachActiveByok(params.nonprofitId, {
-        action: 'chat',
-        nonprofitId: params.nonprofitId,
-        prompt: params.prompt,
-        history: params.history,
-        conversationId: params.conversationId ?? null,
-        // Only forward campaignId when set, so non-campaign turns are unchanged.
-        ...(params.campaignId ? { campaignId: params.campaignId } : {}),
-        // Only forward the grant anchor when set (grant_draft reads it as ctx.extra).
-        ...(params.opportunityId ? { opportunityId: params.opportunityId } : {}),
-        // Only forward explicit sections when present; the edge bounds + sanitizes them.
-        ...(params.inlineSections && params.inlineSections.length > 0
-          ? { inlineSections: params.inlineSections }
-          : {}),
-        // Only forward locale when set, so a locale-less turn is unchanged.
-        ...(params.locale ? { locale: params.locale } : {}),
-        ...(clientTimezone ? { clientTimezone } : {}),
-        // Only forward responseLength when set; the edge drops unknown values.
-        ...(params.responseLength ? { responseLength: params.responseLength } : {}),
-        ...(params.tone ? { tone: params.tone } : {}),
-        ...(params.proactivity ? { proactivity: params.proactivity } : {}),
-        // Only forward pageContext when set; the edge sanitizes unknown keys.
-        ...(params.pageContext ? { pageContext: params.pageContext } : {}),
-        // Only forward pageEntityId when set; a pointer the edge re-sanitizes.
-        ...(params.pageEntityId ? { pageEntityId: params.pageEntityId } : {}),
-        // Only forward programId when a program workspace is open.
-        ...(params.programId ? { programId: params.programId } : {}),
-        // Only forward transactionId when a money row is bound to the turn.
-        ...(params.transactionId ? { transactionId: params.transactionId } : {}),
-        // Only forward attachments when present; the edge validates + signs each.
-        ...(params.attachments && params.attachments.length > 0
-          ? { attachments: params.attachments }
-          : {}),
-        clientDebugId: params.clientDebugId ?? null,
-        providerHint: params.providerHint ?? 'anthropic',
-        stream: params.stream ?? false,
-      }),
-    );
-  };
+  const philChat = invokePhilChat;
 
   return {
     /**

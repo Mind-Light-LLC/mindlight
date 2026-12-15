@@ -12,17 +12,14 @@ import {
 } from '@api';
 import { useToast } from '@components/ui/Toast';
 import { SettingsSection } from '../../shell';
+import { PhilByokKeyForm } from './PhilByokKeyForm';
 
 interface PhilAIProviderSectionProps {
   nonprofitId?: string;
   canManage: boolean;
 }
 
-const MODE_CARDS: ReadonlyArray<{
-  id: PhilWorkspaceAiMode;
-  title: string;
-  subtitle: string;
-}> = [
+const MODE_CARDS: ReadonlyArray<{ id: PhilWorkspaceAiMode; title: string; subtitle: string }> = [
   {
     id: 'managed',
     title: 'Mind Light Phil',
@@ -184,150 +181,17 @@ export const PhilAIProviderSection: React.FC<PhilAIProviderSectionProps> = ({
         </div>
 
         {mode === 'byok' ? (
-          <form
-            onSubmit={handleSaveByok}
-            data-testid="byok-key-form"
-            style={{
-              marginTop: 4,
-              padding: '0.9rem',
-              borderRadius: 10,
-              background: 'var(--ml-color-surface-muted)',
-              border: '1px solid var(--ml-color-border-subtle)',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: 10,
-            }}
-          >
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 12 }}>
-                <span style={{ fontWeight: 700, color: 'var(--ml-color-text-primary)' }}>
-                  Provider
-                </span>
-                <div role="group" aria-label="BYOK Provider" style={{ display: 'flex', gap: 6 }}>
-                  {(
-                    [
-                      ['anthropic', 'Claude'],
-                      ['openai', 'OpenAI'],
-                      ['openrouter', 'OpenRouter'],
-                    ] as const
-                  ).map(([id, label]) => {
-                    const selected = provider === id;
-                    return (
-                      <button
-                        key={id}
-                        type="button"
-                        aria-pressed={selected}
-                        onClick={() => setProvider(id)}
-                        style={{
-                          padding: '6px 10px',
-                          borderRadius: 8,
-                          border: selected
-                            ? '1px solid var(--ml-color-border-strong)'
-                            : '1px solid var(--ml-color-border-subtle)',
-                          background: selected
-                            ? 'var(--ml-glass-button-gold-bg)'
-                            : 'var(--ml-color-surface-card)',
-                          color: selected
-                            ? 'var(--ml-glass-button-gold-ink)'
-                            : 'var(--ml-color-text-primary)',
-                          fontSize: 12,
-                          fontWeight: 700,
-                          cursor: 'pointer',
-                        }}
-                      >
-                        {label}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <label
-                style={{
-                  flex: 1,
-                  minWidth: 200,
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: 4,
-                  fontSize: 12,
-                }}
-              >
-                <span style={{ fontWeight: 700, color: 'var(--ml-color-text-primary)' }}>
-                  API key (stored only on this browser)
-                </span>
-                <input
-                  type="password"
-                  value={apiKeyInput}
-                  onChange={(ev) => setApiKeyInput(ev.target.value)}
-                  placeholder={hasSavedKey ? 'Key saved (paste to replace)' : 'Paste key'}
-                  style={{
-                    padding: '6px 10px',
-                    borderRadius: 8,
-                    border: '1px solid var(--ml-color-border-subtle)',
-                    background: 'var(--ml-color-surface-card)',
-                    color: 'var(--ml-color-text-primary)',
-                    fontSize: 13,
-                  }}
-                />
-              </label>
-
-              <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 12 }}>
-                <span style={{ fontWeight: 700, color: 'var(--ml-color-text-primary)' }}>
-                  Optional model
-                </span>
-                <input
-                  type="text"
-                  value={modelInput}
-                  onChange={(ev) => setModelInput(ev.target.value)}
-                  placeholder={provider === 'openai' ? 'gpt-5.1' : 'claude-sonnet-4-5'}
-                  style={{
-                    padding: '6px 10px',
-                    borderRadius: 8,
-                    border: '1px solid var(--ml-color-border-subtle)',
-                    background: 'var(--ml-color-surface-card)',
-                    color: 'var(--ml-color-text-primary)',
-                    fontSize: 13,
-                  }}
-                />
-              </label>
-            </div>
-
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <button
-                type="submit"
-                style={{
-                  padding: '6px 14px',
-                  borderRadius: 8,
-                  border: '1px solid var(--ml-color-border-strong)',
-                  background: 'var(--ml-glass-button-gold-bg)',
-                  color: 'var(--ml-glass-button-gold-ink)',
-                  fontSize: 12,
-                  fontWeight: 700,
-                  cursor: 'pointer',
-                }}
-              >
-                Save key
-              </button>
-              {hasSavedKey ? (
-                <button
-                  type="button"
-                  onClick={handleClearByok}
-                  style={{
-                    padding: '6px 12px',
-                    borderRadius: 8,
-                    border: '1px solid var(--ml-color-border-subtle)',
-                    background: 'var(--ml-color-surface-card)',
-                    color: 'var(--ml-color-text-primary)',
-                    fontSize: 12,
-                    fontWeight: 600,
-                    cursor: 'pointer',
-                  }}
-                >
-                  Clear key
-                </button>
-              ) : null}
-            </div>
-          </form>
+          <PhilByokKeyForm
+            provider={provider}
+            onSelectProvider={setProvider}
+            apiKeyInput={apiKeyInput}
+            onChangeApiKey={setApiKeyInput}
+            modelInput={modelInput}
+            onChangeModel={setModelInput}
+            hasSavedKey={hasSavedKey}
+            onSave={handleSaveByok}
+            onClear={handleClearByok}
+          />
         ) : null}
       </div>
     </SettingsSection>

@@ -48,24 +48,6 @@ const UNCLAIMED_SENTINEL = UNRESOLVED_WORKSPACE_ID;
  */
 export const PHIL_INLINE_BROWSER_CAPABILITY = 'phil.inline_browser_chat_ui' as const;
 
-/**
- * Plain Mode capability (`phil.plain_mode`): allows an organization or self-hosted
- * deployment (`VITE_PHIL_MODE=off`) to run every governed nonprofit workflow
- * deterministically with Phil AI turned off.
- */
-export const PHIL_PLAIN_MODE_CAPABILITY = 'phil.plain_mode' as const;
-
-export function isPhilPlainModeEnabled(params: {
-  envMode?: string | null;
-  orgFlags?: Record<string, boolean | undefined>;
-  teamSettingsPlainMode?: boolean;
-}): boolean {
-  const mode = (params.envMode ?? '').trim().toLowerCase();
-  if (mode === 'off' || mode === 'plain' || mode === 'none') return true;
-  if (params.orgFlags?.[PHIL_PLAIN_MODE_CAPABILITY] === true) return true;
-  return params.teamSettingsPlainMode === true;
-}
-
 export function isPhilInlineBrowserEnabled(params: {
   nonprofitId?: string | null;
   nonprofitSlug?: string | null;
